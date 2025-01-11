@@ -1,101 +1,245 @@
-import Image from "next/image";
+
+
+import BorrowingCard from "@/components/ui/borrowingcard";
+import { Button } from "@/components/ui/button";
+import CircleFeature from "@/components/ui/circlefeature";
+import HelpCard from "@/components/ui/helpcard";
+import { Input } from "@/components/ui/input";
+import LendingCard from "@/components/ui/lendingcard";
+import OfferCard from "@/components/ui/offercard";
+import ReviewCard from "@/components/ui/reviewcard";
 
 export default function Home() {
-  return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+  const feature = [
+    {
+      id: 1,
+      name: "Buy a Car",
+      image: "/car.png",
+    },
+    {
+      id: 2,
+      name: "Refinance Your Car",
+      image: "/refinance.png",
+    },
+    {
+      id: 3,
+      name: "Have Question?",
+      image: "/question.png",
+    },
+  ];
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
+  const helpData = [
+    {
+      id: 1,
+      name: "Customer Service Center",
+      image: "/qa.png",
+      description: "Find information or manage your Sovefi auto loan Account",
+      buttonText: "Customer Service Center",
+    },
+    {
+      id: 2,
+      name: "Visit Us",
+      image: "/location.png",
+      description: "Find a Sovefi location near you and stop by to see us",
+      buttonText: "Find a Branch",
+    },
+    {
+      id: 3,
+      name: "Let's Meet",
+      image: "/meet.png",
+      description: "Set up discussion with a Sovefi Auto Loan Speciallst",
+      buttonText: "Customer Service Center",
+    },
+  ];
+
+  const offerData = [
+    {
+      id: 1,
+      title: "Get the low rate you deserve.",
+      image: "/lowRate.png",
+      description:
+        "Whether your credit is good or excellent, get a low-interest, fixed-rate loan, at amounts from $5,000 to $100,000, for practically anything you want.",
+    },
+    {
+      id: 2,
+      title:
+        "Get the loan can fund your loan as soon as the day you apply rate you deserve.",
+      image: "/time.png",
+      description:
+        "You're in control of this loan process with Sovefi. You choose your funding date, and you can even have funds deposited into your account on the same day you apply.",
+    },
+    {
+      id: 3,
+      title: "No appraisal, or restrictions on age or mileage.",
+      image: "/restriction.png",
+      description:
+        "At Sovefi, we're all about getting rid of hassles and red tape. We make it easy for you to get a great deal on the car you want.",
+    },
+    {
+      id: 4,
+      title: "Experience the refreshingly simple Sovefi loan.",
+      image: "/experience.png",
+      description:
+        "Check your rate, then apply from your smartphone, tablet or computer and get a low rate on our virtually paperless loan, from $5,000 to $100,000.",
+    },
+  ];
+
+
+  const reviewData=[
+    {
+      id: 1,
+      name: "Dallas, TX",
+      image:"/reviewImg1.png",
+      rating:'5.00',
+      review: "I applied with Sovefi for a boat loan from my phone and was approved and had the funds in my account the next day! The rate was great and the loan I am really enjoying. Thanks Sovefi!",
+    },
+    {
+      id: 2,
+      name: "Fresno, CA",
+      image:"/reviewImg2.png",
+      rating:'5.00',
+      review: "I have now used Sovefi for the financing on two items. I can't believe how quick and easy the experience was. The rate was amazing and completion of all the documents easy.",
+    },
+    {
+      id: 3,
+      name: "Atlantic City, NJ",
+      image:"/reviewImg3.png",
+      rating:'5.00',
+      review: "It's nice to have a loan company that will reward and trust you for having good credit. The loan process was very simple and straightforward. There are no prepayment penalties. Will keep them again on my next project!",
+    },
+  ];
+
+  const borrowingData=[
+    {
+        id: 1,
+        title: "Buy from a Dealer",
+        image: "/borrowImg1.png",
+        description: 'With deals in hand, you can for your next vehicle from an eligble dealer.',
+        buttonText:'Learn More About Finding Dealer',
+
+    },
+    {
+        id: 2,
+        title: "Buy Out a Lease",
+        image: "/borrowImg2.png",
+        description: 'With a vehicle lease figured into your buget, explore your options.',
+        buttonText:'Learn More About Lease Options',
+
+    },
+    {
+        id: 3,
+        title: "Buy from a Private Party",
+        image: "/borrowImg2.png",
+        description: 'When it comes time to purchase from a private party, we can help.',
+        buttonText:'Learn More About Private Party Purchase',
+
+    },
+  ];
+
+  const lendingData=[
+    {
+      id: 1,
+      planName:'Basic Plan',
+      planType:'Conservative Plan',
+      image: "/lendingImg1.png",
+      description: 'Select the perfect plan for your needs and start growing with us today.',
+      price:'20K',
+    },
+    {
+      id: 2,
+      planName:'Silver Plan',
+      planType:'Moderate Plan',
+      image: "/lendingImg2.png",
+      description: 'Select the perfect plan for your needs and start growing with us today.',
+      price:'20K',
+    },
+    {
+      id: 3,
+      planName:'Gold Plan',
+      planType:'Balanced Plan',
+      image: "/lendingImg3.png",
+      description: 'Select the perfect plan for your needs and start growing with us today.',
+      price:'20K',
+    },
+  ];
+
+  return (
+    <div className="container mx-auto py-40 min-h-screen flex flex-col items-start gap-8">
+      <div className="flex items-center justify-between gap-8">
+        {feature.map((item) => (
+          <div key={item.id}>
+            <CircleFeature name={item.name} image={item.image} />
+          </div>
+        ))}
+      </div>
+      <div className="flex items-center justify-between gap-5">
+        {helpData.map((item) => (
+          <div key={item.id}>
+            <HelpCard
+              name={item.name}
+              image={item.image}
+              description={item.description}
+              buttonText={item.buttonText}
             />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+          </div>
+        ))}
+      </div>
+      <div className="flex flex-col items-start justify-between gap-5">
+        {offerData.map((item) => (
+          <div key={item.id}>
+            <OfferCard
+              title={item.title}
+              image={item.image}
+              description={item.description}
+            />
+          </div>
+        ))}
+      </div>
+      <div className="flex items-center justify-between gap-5">
+        {reviewData.map((item) => (
+          <div key={item.id}>
+            <ReviewCard
+              name={item.name}
+              image={item.image}
+              rating={item.rating}
+              review={item.review}
+            />
+          </div>
+        ))}
+      </div>
+      <div className="w-1/4">
+      <Input type="text" placeholder="Enter your name" />
+      </div>
+      <div className="flex items-center justify-between gap-5">
+        {borrowingData.map((item) => (
+          <div key={item.id}>
+            <BorrowingCard
+              title={item.title}
+              image={item.image}
+              description={item.description}
+              buttonText={item.buttonText}
+            />
+          </div>
+        ))}
+      </div>
+      <Button variant='primary' size='primary_sm'>Select Plan</Button>
+      <Button variant='primary' size='primary_md'>APPLY NOW</Button>
+      <Button variant='primary' size='primary_lg'>Customer Service Center</Button>
+      <Button variant='secondary' size='secondary_lg'>join our landing community</Button>
+
+      <div className="flex items-center justify-between gap-10">
+        {lendingData.map((item) => (
+          <div key={item.id}>
+            <LendingCard
+               planName={item.planName}
+               planType={item.planType}
+               image={item.image}
+               price={item.price}
+               description={item.description}
+            />
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
