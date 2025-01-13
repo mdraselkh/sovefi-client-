@@ -15,7 +15,7 @@ const BorrowingCard: React.FC<BorrowingDataProps> = ({
   buttonText,
 }) => {
   return (
-    <div className="w-[385px] h-[395px] bg-gray-100 py-8 flex flex-col items-start gap-16">
+    <div className="w-[385px] h-[395px] bg-gray-100 py-8 flex flex-col items-start gap-16 shadow-md">
       <div className="flex items-start justify-between w-full">
         <div className="w-[185px] h-[65px] bg-gradient-to-l from-[#DAE8FF] to-[#BED5FC]"></div>
         <Image

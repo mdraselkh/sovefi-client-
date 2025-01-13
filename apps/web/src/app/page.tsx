@@ -1,5 +1,12 @@
-
-
+import BorrowingSection from "@/components/pageComponents/BorrowingSection";
+import FeatureSection from "@/components/pageComponents/FeatureSection";
+import HeroSection from "@/components/pageComponents/HeroSection";
+import LendingSection from "@/components/pageComponents/LendingSection";
+import LoanCalculator from "@/components/pageComponents/LoanCalculator";
+import OfferSection from "@/components/pageComponents/OfferSection";
+import QuestionSection from "@/components/pageComponents/QuestionSection";
+import RefinanceSection from "@/components/pageComponents/RefinanceSection";
+import ReviewSection from "@/components/pageComponents/ReviewSection";
 import BorrowingCard from "@/components/ui/borrowingcard";
 import { Button } from "@/components/ui/button";
 import CircleFeature from "@/components/ui/circlefeature";
@@ -84,88 +91,103 @@ export default function Home() {
     },
   ];
 
-
-  const reviewData=[
+  const reviewData = [
     {
       id: 1,
       name: "Dallas, TX",
-      image:"/reviewImg1.png",
-      rating:'5.00',
-      review: "I applied with Sovefi for a boat loan from my phone and was approved and had the funds in my account the next day! The rate was great and the loan I am really enjoying. Thanks Sovefi!",
+      image: "/reviewImg1.png",
+      rating: "5.00",
+      review:
+        "I applied with Sovefi for a boat loan from my phone and was approved and had the funds in my account the next day! The rate was great and the loan I am really enjoying. Thanks Sovefi!",
     },
     {
       id: 2,
       name: "Fresno, CA",
-      image:"/reviewImg2.png",
-      rating:'5.00',
-      review: "I have now used Sovefi for the financing on two items. I can't believe how quick and easy the experience was. The rate was amazing and completion of all the documents easy.",
+      image: "/reviewImg2.png",
+      rating: "5.00",
+      review:
+        "I have now used Sovefi for the financing on two items. I can't believe how quick and easy the experience was. The rate was amazing and completion of all the documents easy.",
     },
     {
       id: 3,
       name: "Atlantic City, NJ",
-      image:"/reviewImg3.png",
-      rating:'5.00',
-      review: "It's nice to have a loan company that will reward and trust you for having good credit. The loan process was very simple and straightforward. There are no prepayment penalties. Will keep them again on my next project!",
+      image: "/reviewImg3.png",
+      rating: "5.00",
+      review:
+        "It's nice to have a loan company that will reward and trust you for having good credit. The loan process was very simple and straightforward. There are no prepayment penalties. Will keep them again on my next project!",
     },
   ];
 
-  const borrowingData=[
-    {
-        id: 1,
-        title: "Buy from a Dealer",
-        image: "/borrowImg1.png",
-        description: 'With deals in hand, you can for your next vehicle from an eligble dealer.',
-        buttonText:'Learn More About Finding Dealer',
-
-    },
-    {
-        id: 2,
-        title: "Buy Out a Lease",
-        image: "/borrowImg2.png",
-        description: 'With a vehicle lease figured into your buget, explore your options.',
-        buttonText:'Learn More About Lease Options',
-
-    },
-    {
-        id: 3,
-        title: "Buy from a Private Party",
-        image: "/borrowImg2.png",
-        description: 'When it comes time to purchase from a private party, we can help.',
-        buttonText:'Learn More About Private Party Purchase',
-
-    },
-  ];
-
-  const lendingData=[
+  const borrowingData = [
     {
       id: 1,
-      planName:'Basic Plan',
-      planType:'Conservative Plan',
-      image: "/lendingImg1.png",
-      description: 'Select the perfect plan for your needs and start growing with us today.',
-      price:'20K',
+      title: "Buy from a Dealer",
+      image: "/borrowImg1.png",
+      description:
+        "With deals in hand, you can for your next vehicle from an eligble dealer.",
+      buttonText: "Learn More About Finding Dealer",
     },
     {
       id: 2,
-      planName:'Silver Plan',
-      planType:'Moderate Plan',
-      image: "/lendingImg2.png",
-      description: 'Select the perfect plan for your needs and start growing with us today.',
-      price:'20K',
+      title: "Buy Out a Lease",
+      image: "/borrowImg2.png",
+      description:
+        "With a vehicle lease figured into your buget, explore your options.",
+      buttonText: "Learn More About Lease Options",
     },
     {
       id: 3,
-      planName:'Gold Plan',
-      planType:'Balanced Plan',
+      title: "Buy from a Private Party",
+      image: "/borrowImg2.png",
+      description:
+        "When it comes time to purchase from a private party, we can help.",
+      buttonText: "Learn More About Private Party Purchase",
+    },
+  ];
+
+  const lendingData = [
+    {
+      id: 1,
+      planName: "Basic Plan",
+      planType: "Conservative Plan",
+      image: "/lendingImg1.png",
+      description:
+        "Select the perfect plan for your needs and start growing with us today.",
+      price: "20K",
+    },
+    {
+      id: 2,
+      planName: "Silver Plan",
+      planType: "Moderate Plan",
+      image: "/lendingImg2.png",
+      description:
+        "Select the perfect plan for your needs and start growing with us today.",
+      price: "20K",
+    },
+    {
+      id: 3,
+      planName: "Gold Plan",
+      planType: "Balanced Plan",
       image: "/lendingImg3.png",
-      description: 'Select the perfect plan for your needs and start growing with us today.',
-      price:'20K',
+      description:
+        "Select the perfect plan for your needs and start growing with us today.",
+      price: "20K",
     },
   ];
 
   return (
-    <div className="container mx-auto py-40 min-h-screen flex flex-col items-start gap-8">
-      <div className="flex items-center justify-between gap-8">
+    <div>
+      <HeroSection />
+      <FeatureSection />
+      <LoanCalculator />
+      <LendingSection/>
+      <BorrowingSection/>
+      <RefinanceSection/>
+      <QuestionSection/>
+      <OfferSection/>
+      <ReviewSection/>
+
+      {/* <div className="flex items-center justify-between gap-8">
         {feature.map((item) => (
           <div key={item.id}>
             <CircleFeature name={item.name} image={item.image} />
@@ -239,7 +261,7 @@ export default function Home() {
             />
           </div>
         ))}
-      </div>
+      </div> */}
     </div>
   );
 }

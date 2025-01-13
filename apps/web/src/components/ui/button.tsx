@@ -24,7 +24,7 @@ const buttonVariants = cva(
       size: {
         default: "h-9 px-4 py-2",
         primary_lg: "p-2 w-[200px]",
-        primary_md: "p-1 w-[150px] text-xl font-semibold",
+        primary_md: "p-1 w-[150px] text-2xl font-semibold hover:scale-95 transition-all duration-300",
         primary_sm: "p-2 w-[105px]",
         secondary_lg: "p-2 w-[500px] text-xl font-semibold",
         ternary_lg: "p-2 w-[330px] text-lg font-semibold ",

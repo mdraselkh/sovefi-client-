@@ -18,7 +18,7 @@ const LendingCard: React.FC<LendingDataProps> = ({
   description,
 }) => {
   return (
-    <div className="w-[365px] h-[395px] rounded border border-gray-100 shadow-md pt-6 flex flex-col items-start gap-2">
+    <div className="w-[400px] h-[395px] rounded border border-gray-100 shadow-md pt-6 flex flex-col items-start gap-2 relative">
       <div className="flex flex-col items-start px-10 gap-1">
         <h3 className="text-lg font-semibold">{planName}</h3>
         <p className="text-text-gray text-sm">{planType}</p>
@@ -31,7 +31,7 @@ const LendingCard: React.FC<LendingDataProps> = ({
         <Button variant="primary" size="primary_sm" className="mt-10">
           Select Plan
         </Button>
-        <Image src={image} alt="image" width={250} height={200} />
+        <Image src={image} alt="image" width={250} height={200} className="absolute bottom-0 -right-10"/>
       </div>
     </div>
   );
