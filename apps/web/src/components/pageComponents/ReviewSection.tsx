@@ -31,27 +31,35 @@ const ReviewSection = () => {
   ];
 
   return (
-    <div className="py-10">
-      <div className="flex flex-col items-center justify-center w-full gap-1">
-        <h1 className="text-black text-center font-semibold text-3xl">
+    <section className="w-full pt-8 md:pt-10">
+      {/* Header Section */}
+      <div className="flex flex-col items-center justify-center w-full gap-2 mb-8 md:mb-10">
+        <h1 className="text-black text-center font-semibold text-2xl md:text-3xl lg:text-4xl">
           Our <span className="text-text-darkblue">Customers Love Us</span>
         </h1>
-
-        <p className="text-xl  text-center text-black"> Find Out Why</p>
+        <p className="text-lg md:text-xl text-center text-black">
+          Find Out Why
+        </p>
       </div>
-      <div className="relative w-full mt-5">
-        <Image
-          src="/reviewBg.png"
-          alt="Hero Background"
-          className="z-0 w-full h-[390px] object-cover"
-          width={500}
-          height={500}
-        />
-        <div className="absolute inset-0 bg-[#051B3C] bg-opacity-70 z-5"></div>
 
-        <div className="absolute top-16 left-0 w-full h-full flex items-center justify-center z-10">
-          <div className="container mx-auto  flex  items-center justify-between gap-5 px-8 xl:px-0">
-            <div className="flex items-center justify-between gap-40">
+      {/* Review Section with Background */}
+      <div className="relative w-full">
+        {/* Background Image */}
+        <div className="absolute inset-0  w-full h-[390px]">
+          <Image
+            src="/reviewBg.png"
+            alt="Hero Background"
+            className="z-0 w-full h-[390px] object-cover"
+            width={500}
+            height={500}
+          />
+          <div className="w-full absolute inset-0 bg-[#051B3C] bg-opacity-70"></div>
+        </div>
+
+        {/* Reviews Container */}
+        <div className="relative flex items-center justify-center">
+          <div className="container mx-auto px-5 py-6 md:py-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6 md:gap-8 lg:gap-16">
               {reviewData.map((item) => (
                 <div key={item.id}>
                   <ReviewCard
@@ -66,7 +74,7 @@ const ReviewSection = () => {
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

@@ -180,88 +180,12 @@ export default function Home() {
       <HeroSection />
       <FeatureSection />
       <LoanCalculator />
-      <LendingSection/>
-      <BorrowingSection/>
-      <RefinanceSection/>
-      <QuestionSection/>
-      <OfferSection/>
-      <ReviewSection/>
-
-      {/* <div className="flex items-center justify-between gap-8">
-        {feature.map((item) => (
-          <div key={item.id}>
-            <CircleFeature name={item.name} image={item.image} />
-          </div>
-        ))}
-      </div>
-      <div className="flex items-center justify-between gap-5">
-        {helpData.map((item) => (
-          <div key={item.id}>
-            <HelpCard
-              name={item.name}
-              image={item.image}
-              description={item.description}
-              buttonText={item.buttonText}
-            />
-          </div>
-        ))}
-      </div>
-      <div className="flex flex-col items-start justify-between gap-5">
-        {offerData.map((item) => (
-          <div key={item.id}>
-            <OfferCard
-              title={item.title}
-              image={item.image}
-              description={item.description}
-            />
-          </div>
-        ))}
-      </div>
-      <div className="flex items-center justify-between gap-5">
-        {reviewData.map((item) => (
-          <div key={item.id}>
-            <ReviewCard
-              name={item.name}
-              image={item.image}
-              rating={item.rating}
-              review={item.review}
-            />
-          </div>
-        ))}
-      </div>
-      <div className="w-1/4">
-      <Input type="text" placeholder="Enter your name" />
-      </div>
-      <div className="flex items-center justify-between gap-5">
-        {borrowingData.map((item) => (
-          <div key={item.id}>
-            <BorrowingCard
-              title={item.title}
-              image={item.image}
-              description={item.description}
-              buttonText={item.buttonText}
-            />
-          </div>
-        ))}
-      </div>
-      <Button variant='primary' size='primary_sm'>Select Plan</Button>
-      <Button variant='primary' size='primary_md'>APPLY NOW</Button>
-      <Button variant='primary' size='primary_lg'>Customer Service Center</Button>
-      <Button variant='secondary' size='secondary_lg'>join our landing community</Button>
-
-      <div className="flex items-center justify-between gap-10">
-        {lendingData.map((item) => (
-          <div key={item.id}>
-            <LendingCard
-               planName={item.planName}
-               planType={item.planType}
-               image={item.image}
-               price={item.price}
-               description={item.description}
-            />
-          </div>
-        ))}
-      </div> */}
+      <LendingSection />
+      <BorrowingSection />
+      <RefinanceSection />
+      <QuestionSection />
+      <OfferSection />
+      <ReviewSection />
     </div>
   );
 }

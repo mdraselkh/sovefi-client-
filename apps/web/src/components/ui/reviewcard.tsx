@@ -22,7 +22,7 @@ const ReviewCard: React.FC<ReviewDataProps> = ({
   };
 
   return (
-    <div className="w-[400px] h-[440px] bg-gray-100 flex flex-col items-center justify-start gap-3 px-12 py-8 shadow-lg">
+    <div className="lg:w-[400px] lg:h-[440px] bg-gray-100 flex flex-col items-center justify-start gap-3 px-12 py-8 shadow-lg">
       <div className="rounded-full border-2 border-blue-300 ">
         <Image
           src={image}

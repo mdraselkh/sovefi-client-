@@ -18,7 +18,7 @@ const CircleFeature: React.FC<CircleFeatureProps> = ({ name, image }) => {
           className="object-cover"
         />
       </div>
-      <p className="text-black">{name}</p>
+      <p className="text-black text-center">{name}</p>
     </div>
   );
 };

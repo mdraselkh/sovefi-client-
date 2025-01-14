@@ -30,32 +30,27 @@ const BorrowingSection = () => {
   ];
 
   return (
-    <div className="container mx-auto py-10">
-      <div className="flex flex-col items-start w-full gap-3">
-        <h1 className="text-black text-center font-bold text-5xl ">
-          Join Our Borrowing Community
-        </h1>
-        <p className="text-base tracking-wider text-left max-w-3xl text-text-gray">
-          {" "}
-          Shop new or used cars, with the right lending solution for you, Apply
-          today for an loan online, or at a branch.
-        </p>
-      </div>
-      <div className="w-full flex items-center justify-center absolute z-30  left-0 right-0">
-        <div className="flex items-center justify-between gap-28  mt-5">
-          {borrowingData.map((item) => (
-            <div key={item.id}>
-              <BorrowingCard
-                title={item.title}
-                image={item.image}
-                description={item.description}
-                buttonText={item.buttonText}
-              />
-            </div>
-          ))}
-        </div>
-      </div>
+    <div className="relative z-30 container mx-auto py-10 px-4 sm:px-6 lg:px-8">
+    <div className="flex flex-col items-center md:items-start w-full gap-5 text-left">
+      <h1 className="text-black font-bold text-3xl sm:text-4xl lg:text-5xl text-center md:text-left">
+        Join Our Borrowing Community
+      </h1>
+      <p className="text-base sm:text-lg lg:text-xl tracking-wider max-w-3xl text-gray-600 text-center md:text-left">
+        Shop new or used cars, with the right lending solution for you. Apply today for a loan online or at a branch.
+      </p>
     </div>
+    <div className="mt-10 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 md:gap-10 lg:gap-12 place-items-center md:place-items-start">
+      {borrowingData.map((item) => (
+        <BorrowingCard
+          key={item.id}
+          title={item.title}
+          image={item.image}
+          description={item.description}
+          buttonText={item.buttonText}
+        />
+      ))}
+    </div>
+  </div>
   );
 };
 

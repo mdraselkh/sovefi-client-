@@ -2,7 +2,6 @@
 import Image from "next/image";
 import React, { useState, useEffect } from "react";
 import { Button } from "../ui/button";
-import CircleFeature from "../ui/circlefeature";
 
 const slides = [
   {
@@ -34,21 +33,21 @@ const HeroSection = () => {
   }, []);
 
   return (
-    <div className="relative w-full h-[900px]">
+    <div className="relative w-full h-[800px] md:h-[900px]">
       {/* Slides */}
-      <div className="overflow-hidden">
+      
       {slides.map((slide, index) => {
         return (
           <div
             key={slide.id}
-            className={`absolute top-0 left-0 w-full  transition-opacity duration-1000 overflow-hidden ${
-              index === currentSlide ? "opacity-100 z-20" : "opacity-0 z-10"
+            className={`absolute top-0 left-0 w-full h-full  transition-opacity duration-1000 overflow-hidden ${
+              index === currentSlide ? "opacity-100 z-30" : "opacity-0 z-10"
             }`}
           >
             <Image
               src={slide.image}
               alt={`Slide ${slide.id}`}
-              className="w-full object-cover h-auto md:h-screen"
+              className="w-full object-cover h-full z-0"
               width={500}
               height={500}
             />
@@ -56,25 +55,26 @@ const HeroSection = () => {
             {/* Hero Section Content */}
             <div className="absolute top-0 left-0 w-full h-full flex items-center justify-center z-30">
               <div className="container mx-auto max-w-7xl flex flex-col items-start justify-center gap-5 px-8 xl:px-0">
-                <h3 className="text-white font-semibold text-5xl max-w-xl leading-[1.5]">
+                <h3 className="text-white font-semibold text-4xl md:text-6xl max-w-2xl leading-[1.5]">
                   {slide.heading}
                 </h3>
-                <p className="text-white max-w-xl">{slide.desc}</p>
+                <p className="text-white text-base md:text-lg max-w-xl">{slide.desc}</p>
                 <Button
                   variant="secondary"
                   size="ternary_lg"
                   className={`mt-5 text-2xl ${slide.buttonText==='APPLY NOW' ? 'w-[220px]' : 'w-[360px]'} `}
+                  // onClick={() => console.log('Button clicked')}
                 >
                   {slide.buttonText}
                 </Button>
               </div>
             </div>
             {/* Bottom Gradient Layer */}
-            <div className="absolute bottom-0 left-0 w-full h-[500px] bg-gradient-to-t from-[#292929]/100 to-[#292929]/0 z-5"></div>
+            <div className="absolute bottom-0 left-0 w-full h-[700px] bg-gradient-to-t from-[#292929]/95 to-[#292929]/1 pointer-events-none z-5"></div>
           </div>
         );
       })}
-      </div>
+     
 
      
     </div>

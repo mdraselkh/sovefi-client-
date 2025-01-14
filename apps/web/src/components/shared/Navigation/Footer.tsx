@@ -27,9 +27,9 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="mt-24 w-full bg-bg-footer">
+    <footer className="mt-10 w-full bg-bg-footer">
       <div className="flex flex-col items-center justify-between gap-16 pt-20 py-10 container mx-auto">
-        <div className="flex items-start justify-between w-full">
+        <div className="flex items-start flex-col md:flex-row justify-between w-full gap-10 px-5">
           <div className="flex flex-col items-start gap-5">
             <Link href="/">
               <Image
@@ -97,10 +97,10 @@ const Footer = () => {
           </div>
         </div>
         <div className="flex flex-col items-center justify-center gap-4">
-          <p className="text-white">
+          <p className="text-[#F2EBEB]">
             Designed & Managed By Radyan-IT Inc, USA.
           </p>
-          <p className="text-white">© 2025 Sovefi. All rights reserved.</p>
+          <p className="text-[#F2EBEB]">© 2025 Sovefi. All rights reserved.</p>
         </div>
       </div>
     </footer>

@@ -37,48 +37,74 @@ const OfferSection = () => {
   ];
 
   return (
-    <div className="relative w-full my-5">
-      <Image
-        src="/offerBg.png"
-        alt="Hero Background"
-        className="z-0 w-full h-auto lg:h-[900px] object-cover"
-        width={500}
-        height={500}
-      />
-      <div className="absolute inset-0 bg-bg-ternary bg-opacity-40 z-5"></div>
+    <section className="relative w-full my-5">
+      {/* Background Image Container */}
+      <div className="relative w-full h-[1400px] xl:h-[900px]">
+        <Image
+          src="/offerBg.png"
+          alt="Offer Background"
+          fill
+          className="object-cover"
+          priority
+        />
+        <div className="absolute inset-0 bg-bg-ternary bg-opacity-40"></div>
+      </div>
 
-      <div className="absolute top-0 left-0 w-full h-full flex items-center justify-center z-10">
-        <div className="container mx-auto  flex  items-center justify-between gap-8 px-8 xl:px-0">
-          <div className="flex items-center gap-5">
-            <div className="flex flex-col items-start gap-3">
-              <h3 className="text-white w-[400px] font-semibold text-4xl">
-                Fits your needs and Budget Plus
-              </h3>
-              <Image
-                src="/budgetImg.png"
-                alt="Hero Background"
-                className="object-cover"
-                width={400}
-                height={400}
-              />
-            </div>
-            <p className=" text-3xl text-white max-w-md font-normal">We offer competitive financing options to make your dream car a reality</p>
-          </div>
-          <div className="flex flex-col items-start justify-between gap-5">
-            {offerData.map((item) => (
-              <div key={item.id}>
-                <OfferCard
-                  title={item.title}
-                  image={item.image}
-                  description={item.description}
-                />
+      {/* Content Container */}
+      <div className="absolute inset-0 flex items-center justify-center">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <div className="flex flex-col xl:flex-row items-start xl:items-center justify-between gap-8 2xl:gap-12">
+            <div className="flex flex-col lg:flex-row items-center gap-5">
+              <div className="flex flex-col items-start gap-3">
+              <h3 className="text-white font-semibold text-2xl sm:text-3xl md:text-4xl max-w-[400px]">
+                  Fits your needs and Budget Plus
+                </h3>
+                <div className="relative w-full max-w-[400px] h-[300px] sm:h-[350px] md:h-[400px]">
+                  <Image
+                    src="/budgetImg.png"
+                    alt="Budget Image"
+                    fill
+                    className="object-contain"
+                  />
+                </div>
               </div>
-            ))}
-            <div className="text-white"><Link href='#' className=" text-white underline hover:bg-bg-ternary hover:bg-opacity-50 px-1 w-8">Apply</Link> <span className="hover:underline">today and get up to $100 off your monthly payment!</span></div>
+              <p className="text-xl md:text-2xl lg:text-3xl text-white max-w-md font-normal">
+                We offer competitive financing options to make your dream car a
+                reality
+              </p>
+            </div>
+
+            {/* Right Section */}
+            <div className="flex flex-col items-start justify-between gap-5 w-full lg:w-auto">
+              <div className="grid grid-cols-1 gap-5 w-full">
+                {offerData.map((item) => (
+                  <div key={item.id} className="w-full">
+                    <OfferCard
+                      title={item.title}
+                      image={item.image}
+                      description={item.description}
+                    />
+                  </div>
+                ))}
+              </div>
+
+              {/* Apply Link Section */}
+              <div className="text-white text-center sm:text-left text-sm sm:text-base md:text-lg">
+                <Link
+                  href="#"
+                  className="text-white underline hover:bg-bg-ternary hover:bg-opacity-50 px-1"
+                >
+                  Apply
+                </Link>{" "}
+                <span className="hover:underline cursor-pointer">
+                  today and get up to $100 off your monthly payment!
+                </span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

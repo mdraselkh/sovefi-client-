@@ -52,19 +52,19 @@ const LoanCalculator = () => {
   }, [activeTab, loanAmount, creditScore, termLength]);
 
   return (
-    <div className="container mx-auto py-8 mt-56">
+    <div className="container mx-auto py-8 mt-36">
       <div className="flex flex-col items-center justify-center w-full gap-3">
-        <h1 className="text-white text-center font-bold text-6xl px-8 py-2 bg-bg-secondary">
+        <h1 className="text-white text-center font-bold text-3xl md:text-6xl px-8 py-2 bg-bg-secondary">
           Welcome To Sovefi
         </h1>
-        <p className="text-3xl tracking-wider text-center text-text-gray">
+        <p className="text-xl md:text-3xl tracking-wider text-center text-text-gray">
           {" "}
           (A Marketplace For Meeting Borrowers & Lenders).
         </p>
       </div>
-      <div className="flex items-center justify-between w-full mt-8">
-        <div className="flex flex-col items-start justify-between gap-4 w-[45%]">
-          <div className="flex flex-col items-start gap-2">
+      <div className="flex flex-col lg:flex-row items-center justify-between gap-10 xl:gap-0 w-full mt-8 px-5 lg:px-0">
+        <div className="flex flex-col items-start justify-between gap-4 w-full lg:w-[45%]">
+          <div className="flex flex-col items-start gap-2 w-full lg:w-auto">
             <h1 className="font-semibold text-black text-3xl">Auto Loan Calculator</h1>
             <p className="text-xs text-text-graylight">
               Estimated rates, payment, and loan amounts are based on figures
@@ -132,14 +132,14 @@ const LoanCalculator = () => {
             </div>
           </div>
         </div>
-        <div className="flex w-[55%] bg-bg-secondary items-center px-10 py-12 flex-col justify-between gap-8">
+        <div className="flex w-full lg:w-[55%] bg-bg-secondary items-center p-5 md:px-10 md:py-12 flex-col justify-between gap-8">
           <div className="flex items-start w-full">
             <p className="text-xl font-semibold text-white">Estimated Monthly Payment</p>
           </div>
           <div className="flex items-start w-full">
             <p className="text-3xl font-semibold text-white">${monthlyPayment}</p>
           </div>
-          <div className="w-full flex flex-col gap-1">
+          <div className="w-full flex flex-col gap-1 text-sm md:text-base">
             <p className="text-gray-300 text-left">Estimated APR: {apr}%</p>
             <span className="flex items-center justify-between">
               <p className="text-gray-300 text-left">Principle</p>
@@ -151,7 +151,7 @@ const LoanCalculator = () => {
             </span>
             <div className="flex items-start justify-between">
               <p className="text-gray-300 text-left">Total Interest</p>
-              <button className="w-[240px] font-semibold py-2 bg-white text-text-darkblue">
+              <button className="w-[120px] sm:w-[160px] lg:w-[240px] font-semibold py-2 bg-white text-text-darkblue">
                 Apply Now
               </button>
               <p className="text-gray-300 text-left">${totalInterest}</p>

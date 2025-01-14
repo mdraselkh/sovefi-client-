@@ -29,21 +29,21 @@ const QuestionSection = () => {
       ];
 
   return (
-    <div className="container mx-auto  py-10 flex items-end gap-14">
+    <div className="container mx-auto py-10 flex flex-wrap xl:flex-nowrap items-end gap-14 px-5 xl:px-0">
       <div className=" relative">
         <Image
           src="/questionBg.png"
           alt="question image"
           width={500}
           height={500}
-          className="object-cover z-10 relative"
+          className="object-cover w-[380px] h-[480px] sm:w-[400px] sm:h-[580px] md:w-[500px] md:h-[620px] z-10 relative"
         />
-        <div className="absolute z-20 mt-28 top-0 -right-1/3 bg-bg-secondary px-8 py-6 flex flex-col items-center justify-center gap-1">
-          <h2 className="text-4xl text-white font-semibold">Have Question?</h2>
-          <p className="text-white">We're here to help</p>
+        <div className="absolute z-20 mt-20 sm:mt-28 top-0 -right-5 sm:-right-1/3 bg-bg-secondary p-5 sm:px-8 sm:py-6 flex flex-col items-center justify-center gap-1">
+          <h2 className="text-2xl sm:text-4xl text-white font-semibold">Have Question?</h2>
+          <p className="text-white">We&apos;re here to help</p>
         </div>
       </div>
-      <div className="flex items-center justify-between gap-24 ">
+      <div className="flex flex-wrap xl:flex-nowrap items-center justify-center sm:justify-between gap-5 2xl:gap-24 ">
         {helpData.map((item) => (
           <div key={item.id}>
             <HelpCard
