@@ -2,6 +2,7 @@ import LendingSection from "@/components/pageComponents/LendingSection";
 import Image from "next/image";
 import React from "react";
 import DiscoverCard from "./components/DiscoverCard";
+import ContactSection from "./components/ContactSection";
 
 const page = () => {
   const cardData = [
@@ -38,30 +39,7 @@ const page = () => {
   return (
     <div className="mt-24">
       <LendingSection />
-      <div className="flex flex-col sm:flex-row items-center justify-center gap-12">
-        <div className="flex flex-col items-center justify-center gap-1">
-          <Image
-            src="/call.png"
-            alt="call"
-            width={60}
-            height={60}
-            className="object-cover"
-          />
-          <p className="text-2xl text-text-graylight">Call us at</p>
-          <p className="text-2xl text-text-gray">214-304-2970</p>
-        </div>
-        <div className="flex flex-col items-center justify-center gap-1">
-          <Image
-            src="/address.png"
-            alt="address"
-            width={60}
-            height={60}
-            className="object-cover"
-          />
-          <p className="text-2xl text-text-graylight">Find a location</p>
-          <p className="text-2xl text-text-gray">Midland, Texas, USA</p>
-        </div>
-      </div>
+      <ContactSection/>
       <div className="mt-10 px-5 lg:px-0">
         <div className="flex flex-col items-center  w-full gap-3 ">
           <h1 className="text-black font-bold text-3xl sm:text-4xl lg:text-5xl text-center ">
