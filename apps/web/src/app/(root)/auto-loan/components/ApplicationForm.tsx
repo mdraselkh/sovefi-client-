@@ -1,7 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import LoanInfoForm from "./LoanInfoForm";
-import next from "next";
+
 
 type TabName = "loan-info" | "personal-info" | "security-info" | "confirm";
 

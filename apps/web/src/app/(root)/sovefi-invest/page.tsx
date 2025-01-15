@@ -1,5 +1,4 @@
 import LendingSection from "@/components/pageComponents/LendingSection";
-import Image from "next/image";
 import React from "react";
 import DiscoverCard from "./components/DiscoverCard";
 import ContactSection from "./components/ContactSection";
