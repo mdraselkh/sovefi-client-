@@ -1,6 +1,9 @@
 "use client";
 import React, { useState } from "react";
 import LoanInfoForm from "./LoanInfoForm";
+import PersonalInfoForm from "./PersonalInfoForm";
+import SecurityInfoForm from "./SecurityInfoForm";
+import Confirm from "./Confirm";
 
 
 type TabName = "loan-info" | "personal-info" | "security-info" | "confirm";
@@ -80,6 +83,9 @@ const handleNextTab = (currentTab: TabName) => {
 
      
       {activeTab === "loan-info" && <LoanInfoForm setActiveTab={handleNextTab} />}
+      {activeTab === "personal-info" && <PersonalInfoForm setActiveTab={handleNextTab} />}
+      {activeTab === "security-info" && <SecurityInfoForm setActiveTab={handleNextTab} />}
+      {activeTab === "confirm" && <Confirm  />}
       
      
     </div>

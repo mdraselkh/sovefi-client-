@@ -1,3 +1,4 @@
+'use client';
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
@@ -9,10 +10,14 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import React, { useState } from "react";
+import { RootState } from "@/redux/store";
+import { updateForm } from "@/redux/store/loanFormSlice";
+import React, { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import { z } from "zod";
+import BasicRequirement from "./BasicRequirement";
 
-type TabName = "personal-info" | "loan-info";
+type TabName = "personal-info" | "loan-info" | "security-info" | "confirm";
 
 interface LoanInfoFormProps {
   setActiveTab: (tab: TabName) => void;
@@ -36,15 +41,14 @@ const loanInfoSchema = z.object({
 
 const LoanInfoForm: React.FC<LoanInfoFormProps> = ({ setActiveTab }) => {
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [formData, setFormData] = useState({
-    applicationType: "",
-    loanPurpose: "",
-    source: "",
-    paymentMethod: "autopay",
-    specificDetails: "",
-    loanAmount: "",
-    loanTerm: "",
-  });
+  const dispatch = useDispatch();
+  const [isMounted, setIsMounted] = useState(false);
+  const formData = useSelector((state: RootState) => state.loanForm);
+  console.log(formData);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   const handleChange = (
     e: React.ChangeEvent<
@@ -52,24 +56,15 @@ const LoanInfoForm: React.FC<LoanInfoFormProps> = ({ setActiveTab }) => {
     >
   ) => {
     const { name, value } = e.target;
-    setFormData((prevState) => ({
-      ...prevState,
-      [name]: value,
-    }));
+    dispatch(updateForm({ [name]: value }));
   };
 
   const handleSelectChange = (name: string, value: string) => {
-    setFormData((prevState) => ({
-      ...prevState,
-      [name]: value,
-    }));
+    dispatch(updateForm({ [name]: value }));
   };
 
   const handleRadioChange = (value: string) => {
-    setFormData((prevState) => ({
-      ...prevState,
-      paymentMethod: value,
-    }));
+    dispatch(updateForm({ paymentMethod: value }));
   };
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
@@ -92,28 +87,13 @@ const LoanInfoForm: React.FC<LoanInfoFormProps> = ({ setActiveTab }) => {
     setActiveTab("loan-info");
   };
 
+  if (!isMounted) {
+    return null;
+  }
+
   return (
     <div className="flex flex-col items-center justify-center gap-10 w-full">
-      <div className="w-full bg-bg-secondary flex flex-col items-start gap-4 rounded-xl px-5">
-        <p className="text-lg font-semibold text-black bg-white p-2 rounded-b-xl">
-          Basic Requirements
-        </p>
-        <p className=" text-lg text-white">
-          <span className="font-semibold">Qualification Criteria: </span>
-          Applicants must demonstrate a strong credit profile, including
-          sufficient income and assets to support existing debt obligations and
-          the requested loan amount. At Sovefi, we believe in a competitive
-          market and maximizing customer value, thereby driving interest rates
-          low.
-        </p>
-        <p className=" text-lg text-white mb-5">
-          <span className="font-semibold">Approval Process: </span> Upon
-          successful application approval, applicants are required to provide a
-          valid Visa or MasterCard credit card for verification purposes. Please
-          note that no charges will be applied to this card; it is solely for
-          identity verification prior to the disbursement of loan proceeds.
-        </p>
-      </div>
+      <BasicRequirement/>
       <div className="w-full">
         <form
           onSubmit={handleSubmit}

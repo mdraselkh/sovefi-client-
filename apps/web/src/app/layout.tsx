@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Navbar from "@/components/shared/Navigation/Navbar";
 import Footer from "@/components/shared/Navigation/Footer";
+import { Providers } from "./provider/providers";
 
 export const metadata: Metadata = {
   title: "Sovefi",
@@ -16,10 +17,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <Navbar/>
-        {children}
-        <Footer/>
-        </body>
+        <Navbar />
+        <Providers>{children}</Providers>
+        <Footer />
+      </body>
     </html>
   );
 }

@@ -15,7 +15,7 @@ const HelpCard:React.FC<HelpDataProps> = ({ name, image, description, buttonText
       <Image src={image} alt="Help Images" width={40} height={40} />
       <h2 className="mt-3 text-lg font-semibold">{name}</h2>
       <p className="mt-1 text-sm text-[#3F3F46] text-center">{description}</p>
-      <Button variant='primary' className="mt-5">
+      <Button variant='primary' size='primary_lg' className="mt-5">
         {buttonText}
       </Button>
     </div>

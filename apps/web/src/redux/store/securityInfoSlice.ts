@@ -1,0 +1,47 @@
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+
+interface SecurityInfo {
+    nid: string;
+    driverLicense: string;
+    bankState: string;
+    taxId: string;
+    sign: string;
+  }
+
+const defaultState: SecurityInfo = {
+    nid: "",
+    driverLicense: "",
+    bankState: "",
+    taxId: "",
+    sign: "",
+};
+
+const loadInitialState = (): SecurityInfo => {
+  if (typeof window !== "undefined") {
+    const savedState = localStorage.getItem("securityInfo");
+    return savedState ? JSON.parse(savedState) : defaultState;
+  }
+  return defaultState;
+};
+
+const securityFormSlice = createSlice({
+  name: "securityInfo",
+  initialState: loadInitialState(),
+  reducers: {
+    updateForm(state, action: PayloadAction<Partial<SecurityInfo>>) {
+      Object.assign(state, action.payload);
+      if (typeof window !== "undefined") {
+        localStorage.setItem("securityInfo", JSON.stringify(state)); // Save to localStorage in the browser
+      }
+    },
+    resetForm() {
+      if (typeof window !== "undefined") {
+        localStorage.removeItem("personalInfo"); 
+      }
+      return defaultState; 
+    },
+  },
+});
+
+export const { updateForm } = securityFormSlice.actions;
+export default securityFormSlice.reducer;
