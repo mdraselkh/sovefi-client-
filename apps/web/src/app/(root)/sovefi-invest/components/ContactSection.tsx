@@ -13,7 +13,7 @@ const ContactSection = () => {
             className="object-cover"
           />
           <p className="text-2xl text-text-graylight">Call us at</p>
-          <p className="text-2xl text-text-gray">214-304-2970</p>
+          <p className="text-2xl text-text-gray">214-385-2970</p>
         </div>
         <div className="flex flex-col items-center justify-center gap-1">
           <Image

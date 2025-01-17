@@ -71,7 +71,7 @@ const Navbar = () => {
         <div className="flex items-start">
           <Link href="/">
             <Image
-              src="/logo.png"
+              src="/sovefi.png"
               alt="Sovefi Logo"
               width={140}
               height={40}

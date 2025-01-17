@@ -21,6 +21,7 @@ type TabName = "personal-info" | "loan-info" | "security-info" | "confirm";
 
 interface LoanInfoFormProps {
   setActiveTab: (tab: TabName) => void;
+  activeTab?: string;
 }
 
 const loanInfoSchema = z.object({
@@ -36,7 +37,10 @@ const loanInfoSchema = z.object({
   loanTerm: z.string().nonempty("Loan term is required"),
 });
 
-const LoanInfoForm: React.FC<LoanInfoFormProps> = ({ setActiveTab }) => {
+const LoanInfoForm: React.FC<LoanInfoFormProps> = ({
+  setActiveTab,
+  activeTab,
+}) => {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const dispatch = useDispatch();
   const [isMounted, setIsMounted] = useState(false);
@@ -90,7 +94,6 @@ const LoanInfoForm: React.FC<LoanInfoFormProps> = ({ setActiveTab }) => {
 
   return (
     <div className="flex flex-col items-center justify-center gap-10 w-full">
-      <BasicRequirement />
       <div className="w-full">
         <form
           onSubmit={handleSubmit}
@@ -254,36 +257,27 @@ const LoanInfoForm: React.FC<LoanInfoFormProps> = ({ setActiveTab }) => {
             >
               <div className="flex items-center space-x-5">
                 <RadioGroupItem value="autopay" id="autopay" />
-                <Label
-                  htmlFor="autopay"
-                  
-                >
-                  AutoPay
-                </Label>
+                <Label htmlFor="autopay">AutoPay</Label>
               </div>
               <div className="flex items-center space-x-5">
                 <RadioGroupItem value="invoice" id="invoice" />
-                <Label
-                  htmlFor="invoice"
-                  
-                >
-                  Invoice
-                </Label>
+                <Label htmlFor="invoice">Invoice</Label>
               </div>
             </RadioGroup>
             {errors.paymentMethod && (
               <p className="text-red-500 text-sm">{errors.paymentMethod}</p>
             )}
           </div>
-
-          <div className="w-full">
-            <button
-              type="submit"
-              className="rounded-md bg-[#2563EB] text-center py-[8px] w-full text-xl text-white font-semibold"
-            >
-              Save and Next
-            </button>
-          </div>
+          {activeTab !== "confirm" && (
+            <div className="w-full">
+              <button
+                type="submit"
+                className="rounded-md bg-[#2563EB] text-center py-[8px] w-full text-xl text-white font-semibold"
+              >
+                Save and Next
+              </button>
+            </div>
+          )}
         </form>
       </div>
     </div>

@@ -2,7 +2,7 @@ import React from "react";
 
 const BasicRequirement = () => {
   return (
-    <div className="w-full bg-bg-secondary flex flex-col items-start gap-4 rounded-xl px-5">
+    <div className="w-full bg-bg-secondary flex flex-col items-start gap-4 rounded-xl px-5 mb-10">
       <p className="text-lg font-semibold text-black bg-white p-2 rounded-b-xl">
         Basic Requirements
       </p>

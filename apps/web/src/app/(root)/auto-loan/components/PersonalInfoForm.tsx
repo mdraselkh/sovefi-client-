@@ -13,6 +13,7 @@ type TabName = "personal-info" | "loan-info" | "security-info" | "confirm";
 
 interface personalInfoFormProps {
   setActiveTab: (tab: TabName) => void;
+  activeTab?:string;
 }
 
 const personalInfoSchema = z.object({
@@ -50,7 +51,7 @@ const personalInfoSchema = z.object({
 });
 
 const PersonalInfoForm: React.FC<personalInfoFormProps> = ({
-  setActiveTab,
+  setActiveTab,activeTab
 }) => {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const dispatch = useDispatch();
@@ -92,9 +93,6 @@ const PersonalInfoForm: React.FC<personalInfoFormProps> = ({
 
   return (
     <div className="w-full">
-      <BasicRequirement />
-
-      <div className="w-full py-10">
         <form
           onSubmit={handleSubmit}
           className="flex flex-col  items-center w-full justify-between gap-6"
@@ -180,7 +178,7 @@ const PersonalInfoForm: React.FC<personalInfoFormProps> = ({
               name="maritalStatus"
               value={formData.maritalStatus}
               onValueChange={handleRadioChange}
-              className="py-3  w-full flex items-center justify-between"
+              className="py-3  w-full flex flex-col items-start sm:flex-row sm:items-center justify-between"
             >
               <div className="flex items-center space-x-5">
                 <RadioGroupItem value="single" id="single" />
@@ -341,7 +339,7 @@ const PersonalInfoForm: React.FC<personalInfoFormProps> = ({
                 value={formData.grossIncome}
                 onChange={handleChange}
                 placeholder="Enter your monthly gross income"
-                className="w-fulpy-6"
+                className="w-full py-6"
               />
               {errors.grossIncome && (
                 <p className="text-red-500 text-sm">{errors.grossIncome}</p>
@@ -357,7 +355,7 @@ const PersonalInfoForm: React.FC<personalInfoFormProps> = ({
                 value={formData.yearlyIncome}
                 onChange={handleChange}
                 placeholder="Enter your yearly income"
-                className="w-fulpy-6"
+                className="w-full py-6"
               />
               {errors.yearlyIncome && (
                 <p className="text-red-500 text-sm">{errors.yearlyIncome}</p>
@@ -365,16 +363,18 @@ const PersonalInfoForm: React.FC<personalInfoFormProps> = ({
             </div>
           </div>
 
-          <div className="w-full">
-            <button
-              type="submit"
-              className="rounded-md bg-[#2563EB] text-center py-[8px] w-full text-xl text-white font-semibold"
-            >
-              Save and Next
-            </button>
-          </div>
+          {activeTab !== "confirm" && (
+            <div className="w-full">
+              <button
+                type="submit"
+                className="rounded-md bg-[#2563EB] text-center py-[8px] w-full text-xl text-white font-semibold"
+              >
+                Save and Next
+              </button>
+            </div>
+          )}
         </form>
-      </div>
+      
     </div>
   );
 };

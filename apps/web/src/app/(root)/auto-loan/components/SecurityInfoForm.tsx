@@ -13,6 +13,7 @@ type TabName = "personal-info" | "loan-info" | "security-info" | "confirm";
 
 interface securityInfoFormProps {
   setActiveTab: (tab: TabName) => void;
+  activeTab?: string;
 }
 
 const securityInfoSchema = z.object({
@@ -31,6 +32,7 @@ const securityInfoSchema = z.object({
 
 const SecurityInfoForm: React.FC<securityInfoFormProps> = ({
   setActiveTab,
+  activeTab,
 }) => {
   const [errors, setErrors] = useState<Record<string, string>>({});
 
@@ -73,9 +75,7 @@ const SecurityInfoForm: React.FC<securityInfoFormProps> = ({
 
   return (
     <div className="w-full">
-      <BasicRequirement />
-
-      <div className="w-full py-10">
+     
         <form
           onSubmit={handleSubmit}
           className="flex flex-col items-center w-full justify-between gap-6"
@@ -89,7 +89,7 @@ const SecurityInfoForm: React.FC<securityInfoFormProps> = ({
               name="collateralType"
               value={formData.collateralType}
               onValueChange={handleRadioChange}
-              className="py-3 w-full flex items-center justify-between font-normal"
+              className="py-3 w-full flex flex-col items-start sm:flex-row  sm:items-center justify-between font-normal"
             >
               <div className="flex items-center space-x-5">
                 <RadioGroupItem value="property" id="property" />
@@ -128,7 +128,7 @@ const SecurityInfoForm: React.FC<securityInfoFormProps> = ({
           </div>
           <div className="w-full flex flex-col items-start gap-1">
             <Label htmlFor="estimatedValue" className="text-lg font-normal">
-            Estimated Value of Collateral
+              Estimated Value of Collateral
             </Label>
             <Input
               id="estimatedValue"
@@ -144,7 +144,7 @@ const SecurityInfoForm: React.FC<securityInfoFormProps> = ({
           </div>
           <div className="w-full flex flex-col items-start gap-1">
             <Label htmlFor="guarantorName" className="text-lg font-normal">
-            Guarantor's Full Name
+              Guarantor&apos;s Full Name
             </Label>
             <Input
               id="guarantorName"
@@ -160,7 +160,7 @@ const SecurityInfoForm: React.FC<securityInfoFormProps> = ({
           </div>
           <div className="w-full flex flex-col items-start gap-1">
             <Label htmlFor="contactInfo" className="text-lg font-normal">
-            Guarantor's Contact Information
+              Guarantor&apos;s Contact Information
             </Label>
             <Input
               id="contactInfo"
@@ -176,7 +176,7 @@ const SecurityInfoForm: React.FC<securityInfoFormProps> = ({
           </div>
           <div className="w-full flex flex-col items-start gap-1">
             <Label htmlFor="guarantorRel" className="text-lg font-normal">
-            Guarantor's Relationship to Applicant
+              Guarantor&apos;s Relationship to Applicant
             </Label>
             <Input
               id="guarantorRel"
@@ -191,16 +191,18 @@ const SecurityInfoForm: React.FC<securityInfoFormProps> = ({
             )}
           </div>
 
-          <div className="w-full">
-            <button
-              type="submit"
-              className="rounded-md bg-[#2563EB] text-center py-[8px] w-full text-xl text-white font-semibold"
-            >
-              Save and Next
-            </button>
-          </div>
+          {activeTab !== "confirm" && (
+            <div className="w-full">
+              <button
+                type="submit"
+                className="rounded-md bg-[#2563EB] text-center py-[8px] w-full text-xl text-white font-semibold"
+              >
+                Save and Next
+              </button>
+            </div>
+          )}
         </form>
-      </div>
+      
     </div>
   );
 };

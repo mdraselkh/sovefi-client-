@@ -4,6 +4,7 @@ import LoanInfoForm from "./LoanInfoForm";
 import PersonalInfoForm from "./PersonalInfoForm";
 import SecurityInfoForm from "./SecurityInfoForm";
 import Confirm from "./Confirm";
+import BasicRequirement from "./BasicRequirement";
 
 
 type TabName = "loan-info" | "personal-info" | "security-info" | "confirm";
@@ -80,6 +81,7 @@ const handleNextTab = (currentTab: TabName) => {
           Confirm Submission
         </button>
       </div>
+      <BasicRequirement />
 
      
       {activeTab === "loan-info" && <LoanInfoForm setActiveTab={handleNextTab} />}
