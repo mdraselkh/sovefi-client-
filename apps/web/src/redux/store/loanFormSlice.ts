@@ -5,7 +5,7 @@ interface LoanFormState {
   loanPurpose: string;
   source: string;
   paymentMethod: string;
-  specificDetails?: string;
+  rateType: string;
   loanAmount: string;
   loanTerm: string;
 }
@@ -15,7 +15,7 @@ const initialState: LoanFormState = {
   loanPurpose: '',
   source: '',
   paymentMethod: 'autopay',
-  specificDetails: '',
+  rateType: '',
   loanAmount: '',
   loanTerm: '',
 };
@@ -36,12 +36,18 @@ const loanFormSlice = createSlice({
     updateForm: (state, action: PayloadAction<Partial<LoanFormState>>) => {
       Object.assign(state, action.payload);
       if (typeof window !== 'undefined' && typeof localStorage !== 'undefined') {
-        localStorage.setItem('loanForm', JSON.stringify(state)); // Persist to localStorage
+        localStorage.setItem('loanForm', JSON.stringify(state));
       }
+    },
+    resetLoanForm: () => {
+      if (typeof window !== 'undefined' && typeof localStorage !== 'undefined') {
+        localStorage.removeItem('loanForm'); 
+      }
+      return initialState; 
     },
   },
 });
 
-export const { updateForm } = loanFormSlice.actions;
+export const { updateForm, resetLoanForm } = loanFormSlice.actions;
 
 export default loanFormSlice.reducer;

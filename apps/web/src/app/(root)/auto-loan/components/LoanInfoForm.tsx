@@ -1,4 +1,4 @@
-'use client';
+"use client";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
@@ -28,15 +28,12 @@ const loanInfoSchema = z.object({
   loanPurpose: z.string().nonempty("Loan purpose is required"),
   source: z.string().nonempty("Source is required"),
   paymentMethod: z.string().nonempty("Payment method is required"),
-  specificDetails: z.string().optional(),
+  rateType: z.string().nonempty("Preferred Interest Rate Type is required"),
   loanAmount: z
     .string()
     .nonempty("Loan amount is required")
     .refine((value) => !isNaN(Number(value)), "Loan amount must be a number"),
-  loanTerm: z
-    .string()
-    .nonempty("Loan term is required")
-    .refine((value) => !isNaN(Number(value)), "Loan term must be a number"),
+  loanTerm: z.string().nonempty("Loan term is required"),
 });
 
 const LoanInfoForm: React.FC<LoanInfoFormProps> = ({ setActiveTab }) => {
@@ -93,47 +90,101 @@ const LoanInfoForm: React.FC<LoanInfoFormProps> = ({ setActiveTab }) => {
 
   return (
     <div className="flex flex-col items-center justify-center gap-10 w-full">
-      <BasicRequirement/>
+      <BasicRequirement />
       <div className="w-full">
         <form
           onSubmit={handleSubmit}
-          className="flex flex-col md:flex-row items-center w-full justify-between gap-5 md:gap-16"
+          className="flex flex-col items-center w-full justify-between gap-6"
         >
-          <div className="flex flex-col w-full md:w-1/2 items-start gap-4">
+          <div className="w-full flex flex-col items-start gap-1">
+            <Label htmlFor="applicationType" className="text-lg  font-normal">
+              Application Type
+            </Label>
+            <Select
+              name="applicationType"
+              value={formData.applicationType}
+              onValueChange={(value) =>
+                handleSelectChange("applicationType", value)
+              }
+            >
+              <SelectTrigger className="w-full py-6">
+                <SelectValue placeholder="Select application type" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectGroup>
+                  <SelectItem value="individual">Individual</SelectItem>
+                  <SelectItem value="joint">Joint</SelectItem>
+                </SelectGroup>
+              </SelectContent>
+            </Select>
+            {errors.applicationType && (
+              <p className="text-red-500 text-sm">{errors.applicationType}</p>
+            )}
+          </div>
+          <div className="flex flex-col md:flex-row w-full  items-center justify-between gap-6  md:gap-10">
             <div className="w-full flex flex-col items-start gap-1">
-              <Label
-                htmlFor="applicationType"
-                className="text-xl font-semibold text-text-gray"
-              >
-                Application Type
+              <Label htmlFor="loanAmount" className="text-lg  font-normal">
+                Loan Amount
               </Label>
-              <Select
-                name="applicationType"
-                value={formData.applicationType}
-                onValueChange={(value) =>
-                  handleSelectChange("applicationType", value)
-                }
-              >
-                <SelectTrigger className="w-full bg-blue-50 rounded-none py-6 text-base text-text-gray">
-                  <SelectValue placeholder="Select application type" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectGroup>
-                    <SelectItem value="individual">Individual</SelectItem>
-                    <SelectItem value="joint">Joint</SelectItem>
-                  </SelectGroup>
-                </SelectContent>
-              </Select>
-              {errors.applicationType && (
-                <p className="text-red-500 text-sm">{errors.applicationType}</p>
+              <Input
+                id="loan-amount"
+                name="loanAmount"
+                value={formData.loanAmount}
+                onChange={handleChange}
+                placeholder="Type Here"
+                className="w-full  py-6 "
+              />
+              {errors.loanAmount && (
+                <p className="text-red-500 text-sm">{errors.loanAmount}</p>
               )}
             </div>
 
             <div className="w-full flex flex-col items-start gap-1">
-              <Label
-                htmlFor="loanPurpose"
-                className="text-xl font-semibold text-text-gray"
+              <Label htmlFor="loanTerm" className="text-lg  font-normal">
+                Loan Term
+              </Label>
+              <Select
+                name="loanTerm"
+                value={formData.loanTerm}
+                onValueChange={(value) => handleSelectChange("loanTerm", value)}
               >
+                <SelectTrigger className="w-full  py-6 ">
+                  <SelectValue placeholder="Select Term" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectGroup>
+                    <SelectItem value="daily">Daily</SelectItem>
+                    <SelectItem value="weekly">Weekly</SelectItem>
+                    <SelectItem value="monthly">Monthly</SelectItem>
+                    <SelectItem value="annually">Annually</SelectItem>
+                  </SelectGroup>
+                </SelectContent>
+              </Select>
+              {errors.loanTerm && (
+                <p className="text-red-500 text-sm">{errors.loanTerm}</p>
+              )}
+            </div>
+          </div>
+          <div className="flex flex-col md:flex-row w-full  items-center justify-between gap-6 md:gap-10">
+            <div className="w-full flex flex-col items-start gap-1">
+              <Label htmlFor="rateType" className="text-lg font-normal">
+                Preferred Interest Rate Type
+              </Label>
+              <Input
+                id="rateType"
+                name="rateType"
+                value={formData.rateType}
+                onChange={handleChange}
+                placeholder="Type Rate"
+                className="w-full  py-6 "
+              />
+
+              {errors.rateType && (
+                <p className="text-red-500 text-sm">{errors.rateType}</p>
+              )}
+            </div>
+            <div className="w-full flex flex-col items-start gap-1">
+              <Label htmlFor="loanPurpose" className="text-lg  font-normal">
                 Primary Loan Purpose
               </Label>
               <Select
@@ -143,12 +194,12 @@ const LoanInfoForm: React.FC<LoanInfoFormProps> = ({ setActiveTab }) => {
                   handleSelectChange("loanPurpose", value)
                 }
               >
-                <SelectTrigger className="w-full bg-blue-50 rounded-none py-6 text-base text-text-gray">
-                  <SelectValue placeholder="Select loan purpose" />
+                <SelectTrigger className="w-full py-6">
+                  <SelectValue placeholder="Type Purpose" />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectGroup>
-                    <SelectItem value="auto-loan">
+                    <SelectItem value="auto-loan-refinance">
                       Auto Loan Refinance
                     </SelectItem>
                     <SelectItem value="home-improvement">
@@ -164,142 +215,74 @@ const LoanInfoForm: React.FC<LoanInfoFormProps> = ({ setActiveTab }) => {
                 <p className="text-red-500 text-sm">{errors.loanPurpose}</p>
               )}
             </div>
-
-            <div className="w-full flex flex-col items-start gap-1">
-              <Label
-                htmlFor="source"
-                className="text-xl font-semibold text-text-gray"
-              >
-                How did you hear about us?
-              </Label>
-              <Select
-                name="source"
-                value={formData.source}
-                onValueChange={(value) => handleSelectChange("source", value)}
-              >
-                <SelectTrigger className="w-full bg-blue-50 rounded-none py-6 text-base text-text-gray">
-                  <SelectValue placeholder="Select source" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectGroup>
-                    <SelectItem value="search-engine">Search Engine</SelectItem>
-                    <SelectItem value="social-media">Social Media</SelectItem>
-                    <SelectItem value="friend-family">Friend/Family</SelectItem>
-                  </SelectGroup>
-                </SelectContent>
-              </Select>
-              {errors.source && (
-                <p className="text-red-500 text-sm">{errors.source}</p>
-              )}
-            </div>
-
-            <div className="w-full flex flex-col items-start gap-1">
-              <Label
-                htmlFor="paymentMethod"
-                className="text-xl font-semibold text-text-gray"
-              >
-                Payment Method
-              </Label>
-              <RadioGroup
-                name="paymentMethod"
-                value={formData.paymentMethod}
-                onValueChange={handleRadioChange}
-                className="py-3 bg-blue-50 w-full flex items-start px-8 gap-10 sm:gap-16"
-              >
-                <div className="flex items-center space-x-5">
-                  <RadioGroupItem value="autopay" id="autopay" />
-                  <Label
-                    htmlFor="autopay"
-                    className="text-lg text-text-gray font-semibold"
-                  >
-                    AutoPay
-                  </Label>
-                </div>
-                <div className="flex items-center space-x-5">
-                  <RadioGroupItem value="invoice" id="invoice" />
-                  <Label
-                    htmlFor="invoice"
-                    className="text-lg text-text-gray font-semibold"
-                  >
-                    Invoice
-                  </Label>
-                </div>
-              </RadioGroup>
-              {errors.paymentMethod && (
-                <p className="text-red-500 text-sm">{errors.paymentMethod}</p>
-              )}
-            </div>
           </div>
 
-          <div className="flex flex-col w-full md:w-1/2 items-start gap-5">
-            <div className="w-full flex flex-col items-start gap-1">
-              <Label
-                htmlFor="specificDetails"
-                className="text-xl font-semibold text-text-gray"
-              >
-                More Specific, If Applicable
-              </Label>
-              <Input
-                id="specific-details"
-                name="specificDetails"
-                value={formData.specificDetails}
-                onChange={handleChange}
-                placeholder="Enter details (Optional)"
-                className="w-full bg-blue-50 py-6 rounded-none text-base"
-              />
-              {errors.specificDetails && (
-                <p className="text-red-500 text-sm">{errors.specificDetails}</p>
-              )}
-            </div>
+          <div className="w-full flex flex-col items-start gap-1">
+            <Label htmlFor="source" className="text-lg  font-normal">
+              How Did You Hear About Us?
+            </Label>
+            <Select
+              name="source"
+              value={formData.source}
+              onValueChange={(value) => handleSelectChange("source", value)}
+            >
+              <SelectTrigger className="w-full py-6">
+                <SelectValue placeholder="Select" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectGroup>
+                  <SelectItem value="website">Website</SelectItem>
+                  <SelectItem value="facebook">Facebook</SelectItem>
+                  <SelectItem value="other">Other</SelectItem>
+                </SelectGroup>
+              </SelectContent>
+            </Select>
+            {errors.source && (
+              <p className="text-red-500 text-sm">{errors.source}</p>
+            )}
+          </div>
 
-            <div className="w-full flex flex-col items-start gap-1">
-              <Label
-                htmlFor="loanAmount"
-                className="text-xl font-semibold text-text-gray"
-              >
-                Loan Amount
-              </Label>
-              <Input
-                id="loan-amount"
-                name="loanAmount"
-                value={formData.loanAmount}
-                onChange={handleChange}
-                placeholder="Enter loan amount"
-                className="w-full bg-blue-50 py-6 rounded-none text-base"
-              />
-              {errors.loanAmount && (
-                <p className="text-red-500 text-sm">{errors.loanAmount}</p>
-              )}
-            </div>
+          <div className="w-full flex flex-col items-start gap-1">
+            <Label htmlFor="paymentMethod" className="text-lg  font-normal">
+              Payment Method
+            </Label>
+            <RadioGroup
+              name="paymentMethod"
+              value={formData.paymentMethod}
+              onValueChange={handleRadioChange}
+              className="py-3  w-full flex items-start gap-10 sm:gap-16"
+            >
+              <div className="flex items-center space-x-5">
+                <RadioGroupItem value="autopay" id="autopay" />
+                <Label
+                  htmlFor="autopay"
+                  className="text-lg text-text-gray font-semibold"
+                >
+                  AutoPay
+                </Label>
+              </div>
+              <div className="flex items-center space-x-5">
+                <RadioGroupItem value="invoice" id="invoice" />
+                <Label
+                  htmlFor="invoice"
+                  className="text-lg text-text-gray font-semibold"
+                >
+                  Invoice
+                </Label>
+              </div>
+            </RadioGroup>
+            {errors.paymentMethod && (
+              <p className="text-red-500 text-sm">{errors.paymentMethod}</p>
+            )}
+          </div>
 
-            <div className="w-full flex flex-col items-start gap-1">
-              <Label
-                htmlFor="loanTerm"
-                className="text-xl font-semibold text-text-gray"
-              >
-                Loan Term (months)
-              </Label>
-              <Input
-                id="loan-term"
-                name="loanTerm"
-                value={formData.loanTerm}
-                onChange={handleChange}
-                placeholder="Enter term in months"
-                className="w-full bg-blue-50 py-6 rounded-none text-base"
-              />
-              {errors.loanTerm && (
-                <p className="text-red-500 text-sm">{errors.loanTerm}</p>
-              )}
-            </div>
-
-            <div className="w-full mt-5">
-              <button
-                type="submit"
-                className="bg-bg-secondary text-center py-[11px] w-full text-2xl text-white font-semibold"
-              >
-                Continue
-              </button>
-            </div>
+          <div className="w-full">
+            <button
+              type="submit"
+              className="rounded-md bg-[#2563EB] text-center py-[8px] w-full text-xl text-white font-semibold"
+            >
+              Save and Next
+            </button>
           </div>
         </form>
       </div>

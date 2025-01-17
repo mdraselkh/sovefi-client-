@@ -3,29 +3,35 @@ import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 interface PersonalInfoForm {
   fname: string;
   dob: string;
-  socialSecurity: string;
-  address: string;
   email: string;
   phone: string;
-  empDetails: string;
+  maritalStatus:string;
+  address: string;
+  streetAddress: string;
+  city: string;
+  zipCode: string;
+  livingYear: string;
+  presentEmp: string;
+  occupation: string;
   grossIncome: string;
-  otherIncome: string;
-  bankInfo: string;
-  amount: string;
+  yearlyIncome: string;
 }
 
 const defaultState: PersonalInfoForm = {
   fname: "",
   dob: "",
-  socialSecurity: "",
-  address: "",
   email: "",
   phone: "",
-  empDetails: "",
+  maritalStatus:"single",
+  address: "",
+  streetAddress: "",
+  city: "",
+  zipCode: "",
+  livingYear: "",
+  presentEmp: "",
+  occupation: "",
   grossIncome: "",
-  otherIncome: "",
-  bankInfo: "",
-  amount: "",
+  yearlyIncome: "",
 };
 
 const loadInitialState = (): PersonalInfoForm => {
@@ -46,7 +52,7 @@ const personalFormSlice = createSlice({
         localStorage.setItem("personalInfo", JSON.stringify(state)); // Save to localStorage in the browser
       }
     },
-    resetForm() {
+    resetPersonalForm() {
       if (typeof window !== "undefined") {
         localStorage.removeItem("personalInfo"); 
       }
@@ -55,5 +61,5 @@ const personalFormSlice = createSlice({
   },
 });
 
-export const { updateForm } = personalFormSlice.actions;
+export const { updateForm,resetPersonalForm } = personalFormSlice.actions;
 export default personalFormSlice.reducer;

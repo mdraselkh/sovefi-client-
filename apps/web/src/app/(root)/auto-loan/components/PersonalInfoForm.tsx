@@ -7,6 +7,7 @@ import BasicRequirement from "./BasicRequirement";
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
 import { updateForm } from "@/redux/store/personalInfoSlice";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
 type TabName = "personal-info" | "loan-info" | "security-info" | "confirm";
 
@@ -20,32 +21,32 @@ const personalInfoSchema = z.object({
     .string()
     .nonempty("Date Of Birth is required")
     .refine((val) => !isNaN(Date.parse(val)), "Invalid date of birth"),
-  socialSecurity: z
-    .string()
-    .nonempty("Social Security Number is required")
-    .regex(/^\d{9}$/, "Social Security Number should be exactly 9 digits"),
 
-  address: z.string().nonempty("Address is required"),
   email: z.string().nonempty("Email is required").email("Invalid email format"),
   phone: z
     .string()
     .nonempty("Phone is required")
     .regex(/^\+?[0-9]{10,15}$/, "Invalid phone number"),
-  empDetails: z.string().nonempty("Employment details is required"),
+  maritalStatus: z.string().nonempty("Marital Status is required"),
+  address: z.string().nonempty("Address is required"),
+  streetAddress: z.string().nonempty("Street Address is required"),
+
+  city: z.string().nonempty("City is required"),
+  zipCode: z.string().nonempty("ZIP Code is required"),
+  livingYear: z
+    .string()
+    .nonempty("Please fill up the year you have been living in this address"),
+  presentEmp: z.string().nonempty("Present Employer is required"),
+  occupation: z.string().nonempty("Occupation is required"),
 
   grossIncome: z
     .string()
     .nonempty("Monthly Gross Income is required")
     .regex(/^\d+$/, "Monthly Gross Income should be a number"),
-  otherIncome: z
+  yearlyIncome: z
     .string()
-    .nonempty("Other Sources of Income is required")
-    .regex(/^\d+$/, "Other Sources of Income should be a number"),
-  bankInfo: z.string().nonempty("Banking Information is required"),
-  amount: z
-    .string()
-    .nonempty("Down Payment Amount is required")
-    .regex(/^\d+$/, "Down Payment Amount should be a number"),
+    .nonempty("Yearly Income is required")
+    .regex(/^\d+$/, "Yearly Income should be a number"),
 });
 
 const PersonalInfoForm: React.FC<personalInfoFormProps> = ({
@@ -63,6 +64,10 @@ const PersonalInfoForm: React.FC<personalInfoFormProps> = ({
   ) => {
     const { name, value } = e.target;
     dispatch(updateForm({ [name]: value }));
+  };
+
+  const handleRadioChange = (value: string) => {
+    dispatch(updateForm({ maritalStatus: value }));
   };
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
@@ -92,14 +97,11 @@ const PersonalInfoForm: React.FC<personalInfoFormProps> = ({
       <div className="w-full py-10">
         <form
           onSubmit={handleSubmit}
-          className="flex flex-col md:flex-row items-center w-full justify-between gap-5 md:gap-16"
+          className="flex flex-col  items-center w-full justify-between gap-6"
         >
-          <div className="flex flex-col w-full md:w-1/2 items-start gap-4">
-            <div className="w-full flex flex-col items-start gap-2">
-              <Label
-                htmlFor="fname"
-                className="text-xl font-semibold text-text-gray"
-              >
+          <div className="flex flex-col md:flex-row w-full  items-center justify-between gap-6 md:gap-10">
+            <div className="w-full flex flex-col items-start gap-1">
+              <Label htmlFor="fname" className="text-lg font-normal">
                 Full Name
               </Label>
               <Input
@@ -108,7 +110,7 @@ const PersonalInfoForm: React.FC<personalInfoFormProps> = ({
                 value={formData.fname}
                 onChange={handleChange}
                 placeholder="Enter your full name"
-                className="w-full bg-blue-50 py-6 rounded-none text-base"
+                className="w-full py-6"
               />
               {errors.fname && (
                 <p className="text-red-500 text-sm">{errors.fname}</p>
@@ -116,10 +118,7 @@ const PersonalInfoForm: React.FC<personalInfoFormProps> = ({
             </div>
 
             <div className="w-full flex flex-col items-start gap-1">
-              <Label
-                htmlFor="dob"
-                className="text-xl font-semibold text-text-gray"
-              >
+              <Label htmlFor="dob" className="text-lg font-normal">
                 Date of Birth
               </Label>
               <Input
@@ -129,84 +128,42 @@ const PersonalInfoForm: React.FC<personalInfoFormProps> = ({
                 value={formData.dob}
                 onChange={handleChange}
                 placeholder="Enter your date of birth"
-                className="w-full bg-blue-50 py-6 rounded-none text-base text-text-gray"
+                className="w-full  py-6 "
               />
               {errors.dob && (
                 <p className="text-red-500 text-sm">{errors.dob}</p>
               )}
             </div>
+          </div>
 
+          <div className="flex flex-col md:flex-row w-full  items-center justify-between gap-6 md:gap-10">
             <div className="w-full flex flex-col items-start gap-1">
-              <Label
-                htmlFor="socialSecurity"
-                className="text-xl font-semibold text-text-gray"
-              >
-                Social Security Number (SSN)
-              </Label>
-              <Input
-                id="socialSecurity"
-                name="socialSecurity"
-                value={formData.socialSecurity}
-                onChange={handleChange}
-                placeholder="Enter your social security number"
-                className="w-full bg-blue-50 py-6 rounded-none text-base"
-              />
-              {errors.socialSecurity && (
-                <p className="text-red-500 text-sm">{errors.socialSecurity}</p>
-              )}
-            </div>
-            <div className="w-full flex flex-col items-start gap-1">
-              <Label
-                htmlFor="address"
-                className="text-xl font-semibold text-text-gray"
-              >
-                Current Address
-              </Label>
-              <Input
-                id="address"
-                name="address"
-                value={formData.address}
-                onChange={handleChange}
-                placeholder="Enter your address"
-                className="w-full bg-blue-50 py-6 rounded-none text-base"
-              />
-              {errors.address && (
-                <p className="text-red-500 text-sm">{errors.address}</p>
-              )}
-            </div>
-            <div className="w-full flex flex-col items-start gap-1">
-              <Label
-                htmlFor="email"
-                className="text-xl font-semibold text-text-gray"
-              >
-                Email Address
+              <Label htmlFor="email" className="text-lg font-normal">
+                E-mail
               </Label>
               <Input
                 id="email"
                 name="email"
                 value={formData.email}
                 onChange={handleChange}
-                placeholder="Enter your email address"
-                className="w-full bg-blue-50 py-6 rounded-none text-base"
+                placeholder="myname@gmail.com"
+                className="w-full  py-6"
               />
               {errors.email && (
                 <p className="text-red-500 text-sm">{errors.email}</p>
               )}
             </div>
             <div className="w-full flex flex-col items-start gap-1">
-              <Label
-                htmlFor="phone"
-                className="text-xl font-semibold text-text-gray"
-              >
-                Phone Number
+              <Label htmlFor="phone" className="text-lg font-normal">
+                Phone
               </Label>
               <Input
                 id="phone"
                 name="phone"
                 value={formData.phone}
                 onChange={handleChange}
-                placeholder="Enter your phone number"
-                className="w-full bg-blue-50 py-6 rounded-none text-base"
+                placeholder="++001365644"
+                className="w-full py-6 "
               />
               {errors.phone && (
                 <p className="text-red-500 text-sm">{errors.phone}</p>
@@ -214,32 +171,171 @@ const PersonalInfoForm: React.FC<personalInfoFormProps> = ({
             </div>
           </div>
 
-          <div className="flex flex-col w-full md:w-1/2 items-start gap-4">
+          <div className="w-full">
+            <Label htmlFor="maritalStatus" className="text-lg  font-normal">
+              Marital Status
+            </Label>
+
+            <RadioGroup
+              name="maritalStatus"
+              value={formData.maritalStatus}
+              onValueChange={handleRadioChange}
+              className="py-3  w-full flex items-center justify-between"
+            >
+              <div className="flex items-center space-x-5">
+                <RadioGroupItem value="single" id="single" />
+                <Label
+                  htmlFor="single"
+                  className="text-lg text-text-gray font-semibold"
+                >
+                  Single
+                </Label>
+              </div>
+              <div className="flex items-center space-x-5">
+                <RadioGroupItem value="married" id="married" />
+                <Label
+                  htmlFor="married"
+                  className="text-lg text-text-gray font-semibold"
+                >
+                  Married
+                </Label>
+              </div>
+              <div className="flex items-center space-x-5">
+                <RadioGroupItem value="other" id="other" />
+                <Label
+                  htmlFor="other"
+                  className="text-lg text-text-gray font-semibold"
+                >
+                  Other
+                </Label>
+              </div>
+            </RadioGroup>
+          </div>
+
+          <div className="w-full flex flex-col items-start gap-1">
+            <Label htmlFor="address" className="text-lg font-normal">
+              Address
+            </Label>
+            <Input
+              id="address"
+              name="address"
+              value={formData.address}
+              onChange={handleChange}
+              placeholder=""
+              className="w-full  py-6"
+            />
+            {errors.address && (
+              <p className="text-red-500 text-sm">{errors.address}</p>
+            )}
+          </div>
+
+          <div className="w-full flex flex-col items-start gap-1">
+            <Label htmlFor="streetAddress" className="text-lg font-normal">
+              Street Address
+            </Label>
+            <Input
+              id="streetAddress"
+              name="streetAddress"
+              value={formData.streetAddress}
+              onChange={handleChange}
+              placeholder=""
+              className="w-full  py-6"
+            />
+            {errors.streetAddress && (
+              <p className="text-red-500 text-sm">{errors.streetAddress}</p>
+            )}
+          </div>
+
+          <div className="flex flex-col md:flex-row w-full  items-center justify-between gap-6 md:gap-10">
             <div className="w-full flex flex-col items-start gap-1">
-              <Label
-                htmlFor="empDetails"
-                className="text-xl font-semibold text-text-gray"
-              >
-                Employment Details
+              <Label htmlFor="city" className="text-lg font-normal">
+                City
               </Label>
               <Input
-                id="empDetails"
-                name="empDetails"
-                value={formData.empDetails}
+                id="city"
+                name="city"
+                value={formData.city}
                 onChange={handleChange}
-                placeholder="Enter your employment details"
-                className="w-full bg-blue-50 py-6 rounded-none text-base"
+                placeholder="Enter City"
+                className="w-full py-6 "
               />
-              {errors.empDetails && (
-                <p className="text-red-500 text-sm">{errors.empDetails}</p>
+              {errors.city && (
+                <p className="text-red-500 text-sm">{errors.city}</p>
               )}
             </div>
-
             <div className="w-full flex flex-col items-start gap-1">
-              <Label
-                htmlFor="grossIncome"
-                className="text-xl font-semibold text-text-gray"
-              >
+              <Label htmlFor="zipCode" className="text-lg font-normal">
+                ZIP Code
+              </Label>
+              <Input
+                id="zipCode"
+                name="zipCode"
+                value={formData.zipCode}
+                onChange={handleChange}
+                placeholder="++0000012000"
+                className="w-full  py-6 "
+              />
+              {errors.zipCode && (
+                <p className="text-red-500 text-sm">{errors.zipCode}</p>
+              )}
+            </div>
+          </div>
+
+          <div className="w-full flex flex-col items-start gap-1">
+            <Label htmlFor="livingYear" className="text-lg font-normal">
+              How ong have you lived in your given address?
+            </Label>
+            <Input
+              id="livingYear"
+              name="livingYear"
+              value={formData.livingYear}
+              onChange={handleChange}
+              placeholder=""
+              className="w-full  py-6"
+            />
+            {errors.livingYear && (
+              <p className="text-red-500 text-sm">{errors.livingYear}</p>
+            )}
+          </div>
+
+          <div className="flex flex-col md:flex-row w-full  items-center justify-between gap-6 md:gap-10">
+            <div className="w-full flex flex-col items-start gap-1">
+              <Label htmlFor="presentEmp" className="text-lg font-normal">
+                Present Employer
+              </Label>
+              <Input
+                id="presentEmp"
+                name="presentEmp"
+                value={formData.presentEmp}
+                onChange={handleChange}
+                placeholder="Amazon"
+                className="w-full py-6 "
+              />
+              {errors.presentEmp && (
+                <p className="text-red-500 text-sm">{errors.presentEmp}</p>
+              )}
+            </div>
+            <div className="w-full flex flex-col items-start gap-1">
+              <Label htmlFor="occupation" className="text-lg font-normal">
+                Occupation
+              </Label>
+              <Input
+                id="occupation"
+                name="occupation"
+                value={formData.occupation}
+                onChange={handleChange}
+                placeholder="Admin"
+                className="w-ful py-6 "
+              />
+              {errors.occupation && (
+                <p className="text-red-500 text-sm">{errors.occupation}</p>
+              )}
+            </div>
+          </div>
+
+          <div className="flex flex-col md:flex-row w-full  items-center justify-between gap-6 md:gap-10">
+            <div className="w-full flex flex-col items-start gap-1">
+              <Label htmlFor="grossIncome" className="text-lg font-normal">
                 Monthly Gross Income
               </Label>
               <Input
@@ -248,79 +344,37 @@ const PersonalInfoForm: React.FC<personalInfoFormProps> = ({
                 value={formData.grossIncome}
                 onChange={handleChange}
                 placeholder="Enter your monthly gross income"
-                className="w-full bg-blue-50 py-6 rounded-none text-base"
+                className="w-fulpy-6"
               />
               {errors.grossIncome && (
                 <p className="text-red-500 text-sm">{errors.grossIncome}</p>
               )}
             </div>
+            <div className="w-full flex flex-col items-start gap-1">
+              <Label htmlFor="yearlyIncome" className="text-lg font-normal">
+                Yearly Income
+              </Label>
+              <Input
+                id="yearlyIncome"
+                name="yearlyIncome"
+                value={formData.yearlyIncome}
+                onChange={handleChange}
+                placeholder="Enter your yearly income"
+                className="w-fulpy-6"
+              />
+              {errors.yearlyIncome && (
+                <p className="text-red-500 text-sm">{errors.yearlyIncome}</p>
+              )}
+            </div>
+          </div>
 
-            <div className="w-full flex flex-col items-start gap-1">
-              <Label
-                htmlFor="otherIncome"
-                className="text-xl font-semibold text-text-gray"
-              >
-                Other Sources of Income
-              </Label>
-              <Input
-                id="otherIncome"
-                name="otherIncome"
-                value={formData.otherIncome}
-                onChange={handleChange}
-                placeholder="Enter term in months"
-                className="w-full bg-blue-50 py-6 rounded-none text-base"
-              />
-              {errors.otherIncome && (
-                <p className="text-red-500 text-sm">{errors.otherIncome}</p>
-              )}
-            </div>
-            <div className="w-full flex flex-col items-start gap-1">
-              <Label
-                htmlFor="bankInfo"
-                className="text-xl font-semibold text-text-gray"
-              >
-                Banking Information
-              </Label>
-              <Input
-                id="bankInfo"
-                name="bankInfo"
-                value={formData.bankInfo}
-                onChange={handleChange}
-                placeholder="Enter your banking information"
-                className="w-full bg-blue-50 py-6 rounded-none text-base"
-              />
-              {errors.bankInfo && (
-                <p className="text-red-500 text-sm">{errors.bankInfo}</p>
-              )}
-            </div>
-            <div className="w-full flex flex-col items-start gap-1">
-              <Label
-                htmlFor="amount"
-                className="text-xl font-semibold text-text-gray"
-              >
-                Down Payment Amount
-              </Label>
-              <Input
-                id="amount"
-                name="amount"
-                value={formData.amount}
-                onChange={handleChange}
-                placeholder="Enter your down payment amount"
-                className="w-full bg-blue-50 py-6 rounded-none text-base"
-              />
-              {errors.amount && (
-                <p className="text-red-500 text-sm">{errors.amount}</p>
-              )}
-            </div>
-
-            <div className="w-full mt-5">
-              <button
-                type="submit"
-                className="bg-bg-secondary text-center py-[11px] w-full text-2xl text-white font-semibold"
-              >
-                Continue
-              </button>
-            </div>
+          <div className="w-full">
+            <button
+              type="submit"
+              className="rounded-md bg-[#2563EB] text-center py-[8px] w-full text-xl text-white font-semibold"
+            >
+              Save and Next
+            </button>
           </div>
         </form>
       </div>

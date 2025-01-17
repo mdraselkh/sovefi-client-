@@ -34,14 +34,14 @@ const securityFormSlice = createSlice({
         localStorage.setItem("securityInfo", JSON.stringify(state)); // Save to localStorage in the browser
       }
     },
-    resetForm() {
+    resetSecurityForm() {
       if (typeof window !== "undefined") {
-        localStorage.removeItem("personalInfo"); 
+        localStorage.removeItem("securityInfo"); 
       }
       return defaultState; 
     },
   },
 });
 
-export const { updateForm } = securityFormSlice.actions;
+export const { updateForm, resetSecurityForm } = securityFormSlice.actions;
 export default securityFormSlice.reducer;

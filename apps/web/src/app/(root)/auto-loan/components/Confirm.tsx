@@ -6,9 +6,11 @@ import { z } from "zod";
 import { useDispatch, useSelector } from "react-redux";
 import {
   completeSubmission,
-  resetSubmission,
   selectConfirmData,
 } from "@/redux/store/confirmSlice";
+import { resetLoanForm } from "@/redux/store/loanFormSlice";
+import { resetPersonalForm } from "@/redux/store/personalInfoSlice";
+import { resetSecurityForm } from "@/redux/store/securityInfoSlice";
 
 const confirmForm = z.object({
   review: z.string().optional(),
@@ -22,15 +24,6 @@ const Confirm = () => {
   const { loanInfo, personalInfo, securityInfo } =
     useSelector(selectConfirmData);
 
-  const handleChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setFormData((prevState) => ({
-      ...prevState,
-      [name]: value,
-    }));
-  };
-  
-
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
@@ -43,8 +36,13 @@ const Confirm = () => {
         review: formData.review,
       };
 
+      console.log("Submission Data:", submissionData);
+
+      // Dispatch the action
       dispatch(completeSubmission(submissionData));
+      console.log("Dispatched completeSubmission action.");
       console.log("Form submitted successfully:", submissionData);
+
       handleReset();
     } else {
       console.error("Validation failed", result.error.errors);
@@ -52,9 +50,19 @@ const Confirm = () => {
   };
 
   const handleReset = () => {
-    dispatch(resetSubmission());
+    dispatch(resetLoanForm());
+    dispatch(resetPersonalForm());
+    dispatch(resetSecurityForm());
     setFormData({ review: "" });
     console.log("Form reset successfully.");
+  };
+
+  const handleChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    setFormData((prevState) => ({
+      ...prevState,
+      [name]: value,
+    }));
   };
 
   return (
