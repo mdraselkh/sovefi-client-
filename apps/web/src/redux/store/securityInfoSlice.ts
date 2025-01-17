@@ -1,19 +1,22 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 interface SecurityInfo {
-    nid: string;
-    driverLicense: string;
-    bankState: string;
-    taxId: string;
-    sign: string;
+    collateralType: string;
+    collateralDesc: string;
+    estimatedValue: string;
+    guarantorName: string;
+    contactInfo: string;
+    guarantorRel: string;
+    
   }
 
 const defaultState: SecurityInfo = {
-    nid: "",
-    driverLicense: "",
-    bankState: "",
-    taxId: "",
-    sign: "",
+  collateralType: "property",
+  collateralDesc: "",
+  estimatedValue: "",
+  guarantorName: "",
+  contactInfo: "",
+  guarantorRel: "",
 };
 
 const loadInitialState = (): SecurityInfo => {

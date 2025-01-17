@@ -256,7 +256,7 @@ const LoanInfoForm: React.FC<LoanInfoFormProps> = ({ setActiveTab }) => {
                 <RadioGroupItem value="autopay" id="autopay" />
                 <Label
                   htmlFor="autopay"
-                  className="text-lg text-text-gray font-semibold"
+                  
                 >
                   AutoPay
                 </Label>
@@ -265,7 +265,7 @@ const LoanInfoForm: React.FC<LoanInfoFormProps> = ({ setActiveTab }) => {
                 <RadioGroupItem value="invoice" id="invoice" />
                 <Label
                   htmlFor="invoice"
-                  className="text-lg text-text-gray font-semibold"
+                  
                 >
                   Invoice
                 </Label>

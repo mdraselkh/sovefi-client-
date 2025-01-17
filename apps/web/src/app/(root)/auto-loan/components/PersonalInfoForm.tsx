@@ -186,7 +186,6 @@ const PersonalInfoForm: React.FC<personalInfoFormProps> = ({
                 <RadioGroupItem value="single" id="single" />
                 <Label
                   htmlFor="single"
-                  className="text-lg text-text-gray font-semibold"
                 >
                   Single
                 </Label>
@@ -195,7 +194,6 @@ const PersonalInfoForm: React.FC<personalInfoFormProps> = ({
                 <RadioGroupItem value="married" id="married" />
                 <Label
                   htmlFor="married"
-                  className="text-lg text-text-gray font-semibold"
                 >
                   Married
                 </Label>
@@ -204,7 +202,6 @@ const PersonalInfoForm: React.FC<personalInfoFormProps> = ({
                 <RadioGroupItem value="other" id="other" />
                 <Label
                   htmlFor="other"
-                  className="text-lg text-text-gray font-semibold"
                 >
                   Other
                 </Label>
@@ -283,7 +280,7 @@ const PersonalInfoForm: React.FC<personalInfoFormProps> = ({
 
           <div className="w-full flex flex-col items-start gap-1">
             <Label htmlFor="livingYear" className="text-lg font-normal">
-              How ong have you lived in your given address?
+              How long have you lived in your given address?
             </Label>
             <Input
               id="livingYear"

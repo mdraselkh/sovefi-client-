@@ -7,6 +7,7 @@ import BasicRequirement from "./BasicRequirement";
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
 import { updateForm } from "@/redux/store/securityInfoSlice";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
 type TabName = "personal-info" | "loan-info" | "security-info" | "confirm";
 
@@ -15,20 +16,17 @@ interface securityInfoFormProps {
 }
 
 const securityInfoSchema = z.object({
-  nid: z
+  collateralType: z.string().nonempty("Collateral Type is required"),
+  collateralDesc: z.string().nonempty("Collateral Description is required"),
+  estimatedValue: z
     .string()
-    .nonempty("Passport or NID Number is required")
-    .regex(/^\d+$/, "Passport or NID Number should be a number"),
-  driverLicense: z
+    .nonempty("Estimated Value of Collateral is required")
+    .regex(/^\d+$/, "Estimated Value of Collateral should be a number"),
+  guarantorName: z.string().nonempty("Guarantor's Name is required"),
+  contactInfo: z.string().nonempty("Guarantor's Contact Info is required"),
+  guarantorRel: z
     .string()
-    .nonempty("Driver's License Number is required")
-    .regex(/^\d+$/, "Driver's License Number should be a number"),
-  bankState: z.string().nonempty("Bank Statement is required"),
-  taxId: z
-    .string()
-    .nonempty("Taxpayer ID Number is required")
-    .regex(/^\d+$/, "Taxpayer ID Number should be a number"),
-  sign: z.string().nonempty("Digital Signature is required"),
+    .nonempty("Guarantor's Relationship to Applicant is required"),
 });
 
 const SecurityInfoForm: React.FC<securityInfoFormProps> = ({
@@ -47,7 +45,10 @@ const SecurityInfoForm: React.FC<securityInfoFormProps> = ({
   ) => {
     const { name, value } = e.target;
     dispatch(updateForm({ [name]: value }));
-   
+  };
+
+  const handleRadioChange = (value: string) => {
+    dispatch(updateForm({ collateralType: value }));
   };
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
@@ -77,118 +78,126 @@ const SecurityInfoForm: React.FC<securityInfoFormProps> = ({
       <div className="w-full py-10">
         <form
           onSubmit={handleSubmit}
-          className="flex flex-col md:flex-row items-center w-full justify-between gap-5 md:gap-16"
+          className="flex flex-col items-center w-full justify-between gap-6"
         >
-          <div className="flex flex-col w-full md:w-1/2 items-start gap-4">
-            <div className="w-full flex flex-col items-start gap-1">
-              <Label
-                htmlFor="nid"
-                className="text-xl font-semibold text-text-gray"
-              >
-                Passport or National ID Number
-              </Label>
-              <Input
-                id="nid"
-                name="nid"
-                value={formData.nid}
-                onChange={handleChange}
-                placeholder="Enter your passport or NID number"
-                className="w-full bg-blue-50 py-6 rounded-none text-base"
-              />
-              {errors.nid && (
-                <p className="text-red-500 text-sm">{errors.nid}</p>
-              )}
-            </div>
+          <div className="w-full">
+            <Label htmlFor="collateralType" className="text-lg  font-normal">
+              Collateral Type (If Any)
+            </Label>
 
-            <div className="w-full flex flex-col items-start gap-1">
-              <Label
-                htmlFor="driverLicense"
-                className="text-xl font-semibold text-text-gray"
-              >
-                Driver&apos;s License Number
-              </Label>
-              <Input
-                id="driverLicense"
-                name="driverLicense"
-                value={formData.driverLicense}
-                onChange={handleChange}
-                placeholder="Enter your driver's license number"
-                className="w-full bg-blue-50 py-6 rounded-none text-base"
-              />
-              {errors.driverLicense && (
-                <p className="text-red-500 text-sm">{errors.driverLicense}</p>
-              )}
-            </div>
-            <div className="w-full flex flex-col items-start gap-1">
-              <Label
-                htmlFor="bankState"
-                className="text-xl font-semibold text-text-gray"
-              >
-                Bank Statement
-              </Label>
-              <Input
-                id="bankState"
-                name="bankState"
-                value={formData.bankState}
-                onChange={handleChange}
-                placeholder="Enter your bank statement"
-                className="w-full bg-blue-50 py-6 rounded-none text-base"
-              />
-              {errors.bankState && (
-                <p className="text-red-500 text-sm">{errors.bankState}</p>
-              )}
-            </div>
+            <RadioGroup
+              name="collateralType"
+              value={formData.collateralType}
+              onValueChange={handleRadioChange}
+              className="py-3 w-full flex items-center justify-between font-normal"
+            >
+              <div className="flex items-center space-x-5">
+                <RadioGroupItem value="property" id="property" />
+                <Label htmlFor="property">Property</Label>
+              </div>
+              <div className="flex items-center space-x-5">
+                <RadioGroupItem value="vehicle" id="vehicle" />
+                <Label htmlFor="vehicle">Vehicle</Label>
+              </div>
+              <div className="flex items-center space-x-5">
+                <RadioGroupItem value="savings" id="savings" />
+                <Label htmlFor="savings">Savings/Investment</Label>
+              </div>
+              <div className="flex items-center space-x-5">
+                <RadioGroupItem value="other" id="other" />
+                <Label htmlFor="other">Other</Label>
+              </div>
+            </RadioGroup>
           </div>
 
-          <div className="flex flex-col w-full md:w-1/2 items-start gap-4">
-            <div className="w-full flex flex-col items-start gap-1">
-              <Label
-                htmlFor="taxId"
-                className="text-xl font-semibold text-text-gray"
-              >
-                Taxpayer ID Number
-              </Label>
-              <Input
-                id="taxId"
-                name="taxId"
-                value={formData.taxId}
-                onChange={handleChange}
-                placeholder="Enter your tax ID number"
-                className="w-full bg-blue-50 py-6 rounded-none text-base"
-              />
-              {errors.taxId && (
-                <p className="text-red-500 text-sm">{errors.taxId}</p>
-              )}
-            </div>
+          <div className="w-full flex flex-col items-start gap-1">
+            <Label htmlFor="collateralDesc" className="text-lg font-normal">
+              Collateral Description
+            </Label>
+            <Input
+              id="collateralDesc"
+              name="collateralDesc"
+              value={formData.collateralDesc}
+              onChange={handleChange}
+              placeholder="Includes details like make model,registration, or account number if applicable. "
+              className="w-full py-6"
+            />
+            {errors.collateralDesc && (
+              <p className="text-red-500 text-sm">{errors.collateralDesc}</p>
+            )}
+          </div>
+          <div className="w-full flex flex-col items-start gap-1">
+            <Label htmlFor="estimatedValue" className="text-lg font-normal">
+            Estimated Value of Collateral
+            </Label>
+            <Input
+              id="estimatedValue"
+              name="estimatedValue"
+              value={formData.estimatedValue}
+              onChange={handleChange}
+              placeholder=""
+              className="w-full py-6"
+            />
+            {errors.estimatedValue && (
+              <p className="text-red-500 text-sm">{errors.estimatedValue}</p>
+            )}
+          </div>
+          <div className="w-full flex flex-col items-start gap-1">
+            <Label htmlFor="guarantorName" className="text-lg font-normal">
+            Guarantor's Full Name
+            </Label>
+            <Input
+              id="guarantorName"
+              name="guarantorName"
+              value={formData.guarantorName}
+              onChange={handleChange}
+              placeholder=""
+              className="w-full py-6"
+            />
+            {errors.guarantorName && (
+              <p className="text-red-500 text-sm">{errors.guarantorName}</p>
+            )}
+          </div>
+          <div className="w-full flex flex-col items-start gap-1">
+            <Label htmlFor="contactInfo" className="text-lg font-normal">
+            Guarantor's Contact Information
+            </Label>
+            <Input
+              id="contactInfo"
+              name="contactInfo"
+              value={formData.contactInfo}
+              onChange={handleChange}
+              placeholder=""
+              className="w-full py-6"
+            />
+            {errors.contactInfo && (
+              <p className="text-red-500 text-sm">{errors.contactInfo}</p>
+            )}
+          </div>
+          <div className="w-full flex flex-col items-start gap-1">
+            <Label htmlFor="guarantorRel" className="text-lg font-normal">
+            Guarantor's Relationship to Applicant
+            </Label>
+            <Input
+              id="guarantorRel"
+              name="guarantorRel"
+              value={formData.guarantorRel}
+              onChange={handleChange}
+              placeholder=""
+              className="w-full py-6"
+            />
+            {errors.guarantorRel && (
+              <p className="text-red-500 text-sm">{errors.guarantorRel}</p>
+            )}
+          </div>
 
-            <div className="w-full flex flex-col items-start gap-1">
-              <Label
-                htmlFor="sign"
-                className="text-xl font-semibold text-text-gray"
-              >
-                Digital Signature
-              </Label>
-              <Input
-                id="sign"
-                name="sign"
-                value={formData.sign}
-                onChange={handleChange}
-                placeholder="Type your full name here"
-                className="w-full bg-blue-50 py-6 rounded-none text-base"
-              />
-              {errors.sign && (
-                <p className="text-red-500 text-sm">{errors.sign}</p>
-              )}
-            </div>
-
-            <div className="w-full mt-6">
-              <button
-                type="submit"
-                className="bg-bg-secondary text-center py-[11px] w-full text-2xl text-white font-semibold"
-              >
-                Continue
-              </button>
-            </div>
+          <div className="w-full">
+            <button
+              type="submit"
+              className="rounded-md bg-[#2563EB] text-center py-[8px] w-full text-xl text-white font-semibold"
+            >
+              Save and Next
+            </button>
           </div>
         </form>
       </div>
