@@ -15,21 +15,20 @@ const BorrowingCard: React.FC<BorrowingDataProps> = ({
   buttonText,
 }) => {
   return (
-    <div className="w-auto h-auto sm:w-[385px] sm:h-[395px] md:w-[350px] lg:w-[385px] lg:h-[395px] bg-gray-100 py-8 flex flex-col items-start gap-16 shadow-md">
-      <div className="flex items-start justify-between w-full">
-        <div className="w-[185px] h-[65px] bg-gradient-to-l from-[#DAE8FF] to-[#BED5FC]"></div>
+    <div className="w-auto h-auto sm:w-[385px] sm:h-[395px] md:w-[350px] lg:w-[385px] lg:h-[395px] bg-gray-100 flex flex-col gap-10 items-start shadow-2xl border border-text-darkblue">
+      <div className="w-full">
         <Image
           src={image}
           alt={title}
-          width={50}
-          height={50}
-          className="object-cover mr-16"
+          width={390}
+          height={400}
+          className="object-cover w-full"
         />
       </div>
-      <div className="px-6 py-10 flex flex-col items-start gap-1">
+      <div className="px-6 pb-6 flex flex-col items-start gap-1 h-full border-b-[3px] border-text-darkblue">
         <h2 className="text-xl font-semibold">{title}</h2>
         <p className="text-sm text-[#818181] mr-4 max-w-[320px]">{description}</p>
-        <button className="mt-2 text-[#0A65CC] w-[230px] text-start">{buttonText}</button>
+        <button className="mt-4 text-[#0A65CC] text-start">{buttonText}</button>
       </div>
     </div>
   );

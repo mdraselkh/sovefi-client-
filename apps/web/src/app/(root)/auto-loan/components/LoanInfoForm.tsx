@@ -15,7 +15,6 @@ import { updateForm } from "@/redux/store/loanFormSlice";
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { z } from "zod";
-import BasicRequirement from "./BasicRequirement";
 
 type TabName = "personal-info" | "loan-info" | "security-info" | "confirm";
 
@@ -156,10 +155,12 @@ const LoanInfoForm: React.FC<LoanInfoFormProps> = ({
                 </SelectTrigger>
                 <SelectContent>
                   <SelectGroup>
-                    <SelectItem value="daily">Daily</SelectItem>
-                    <SelectItem value="weekly">Weekly</SelectItem>
-                    <SelectItem value="monthly">Monthly</SelectItem>
-                    <SelectItem value="annually">Annually</SelectItem>
+                    <SelectItem value="36-months">36 Months</SelectItem>
+                    <SelectItem value="48-months">48 Months</SelectItem>
+                    <SelectItem value="60-months">60 Months</SelectItem>
+                    <SelectItem value="72-months">72 Months</SelectItem>
+                    <SelectItem value="84-months">84 Months</SelectItem>
+                    <SelectItem value="96-months">96 Months</SelectItem>
                   </SelectGroup>
                 </SelectContent>
               </Select>

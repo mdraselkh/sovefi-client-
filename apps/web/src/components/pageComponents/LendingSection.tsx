@@ -66,7 +66,7 @@ const LendingSection = () => {
         </h1>
         <p className="text-xl md:text-2xl tracking-wider text-center text-text-gray">
           {" "}
-          Select the perfect the plan that you choose to invest
+          Select the perfect plan for your needs and start growing with us today.
         </p>
       </div>
       <div className="pt-8 w-full ">

@@ -22,7 +22,7 @@ const BorrowingSection = () => {
     {
       id: 3,
       title: "Buy from a Private Party",
-      image: "/borrowImg2.png",
+      image: "/borrowImg3.png",
       description:
         "When it comes time to purchase from a private party, we can help.",
       buttonText: "Learn More About Private Party Purchase",

@@ -15,7 +15,12 @@ export default function MainLayout({
   return (
     <html lang="en">
       <Head>
-        <link rel="icon" type="image/png" sizes="32x32" href="/favicon.ico" />
+        <link rel="icon" sizes="28x28" href="\favicon.ico" />
+        {/* <link
+          rel="icon"
+          href="/favicon.ico"
+          type="image/x-icon"
+        /> */}
       </Head>
       <body>{children}</body>
     </html>

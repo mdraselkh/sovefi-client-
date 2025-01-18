@@ -5,42 +5,43 @@ import React from "react";
 const Footer = () => {
   const socialLinks = [
     {
-      path: "/fb.png",
+      path: "/facebook.png",
       link: "",
     },
-    {
-      path: "/msg.png",
-      link: "",
-    },
+    
     {
       path: "/twitter.png",
       link: "",
     },
+    
     {
-      path: "/in.png",
+      path: "/instagram.png",
       link: "",
     },
     {
-      path: "/instagram.png",
+      path: "/linkedin.png",
       link: "",
     },
   ];
 
   return (
-    <footer className="mt-10 w-full bg-bg-footer">
+    <footer className="mt-10 w-full bg-[#407BFF]/10 border-t border-gray-200 shadow-md">
       <div className="flex flex-col items-center justify-between gap-16 pt-20 py-10 container mx-auto">
         <div className="flex items-start flex-col md:flex-row justify-between w-full gap-10 px-5">
-          <div className="flex flex-col items-start gap-5">
-            <Link href="/">
-              <Image
-                src="/logo.png"
-                alt="Sovefi Logo"
-                width={100}
-                height={100}
-                className="object-cover w-[140px]"
-              />
-            </Link>
-            <div className="flex flex-1 gap-2 items-center justify-center ">
+          <div className="flex flex-col items-start">
+          <div className="w-[180px] h-[80px]">
+          <Link href="/">
+            <Image
+              src="/footerLogo.svg"
+              alt="Sovefi Logo"
+              width={140}
+              height={40}
+              className="object-contain w-full h-full"
+              priority
+            />
+          </Link>
+        </div>
+            <div className=" w-[180px] flex flex-1 gap-2 items-center justify-center ">
               {socialLinks?.map((icon, index) => {
                 return (
                   <Link key={index} href={icon?.link} target="_blank">
@@ -59,48 +60,48 @@ const Footer = () => {
             </div>
           </div>
           <div className="flex flex-col items-start gap-3">
-            <span className="text-text-blue text-lg font-semibold"> Auto</span>
-            <Link href="#" className="text-text-gray">
+            <span className="text-[#3D83FF] text-2xl font-semibold"> Auto</span>
+            <Link href="#" className="text-black">
               {" "}
               Auto Refinance
             </Link>
-            <Link href="#" className="text-text-gray">
+            <Link href="#" className="text-black">
               {" "}
               Classic Car Financing
             </Link>
           </div>
           <div className="flex flex-col items-start gap-3">
-            <span className="text-text-blue text-lg font-semibold"> Home Improvement</span>
-            <Link href="#" className="text-text-gray">
+            <span className="text-[#3D83FF] text-2xl font-semibold"> Home Improvement</span>
+            <Link href="#" className="text-black">
               {" "}
               Basement Remodal Loans
             </Link>
-            <Link href="#" className="text-text-gray">
+            <Link href="#" className="text-black">
               {" "}
               Home Improvement Loans
             </Link>
           </div>
           <div className="flex flex-col items-start gap-3">
-            <span className="text-text-blue text-lg font-semibold"> Company Info</span>
-            <Link href="#" className="text-text-gray">
+            <span className="text-[#3D83FF] text-2xl font-semibold"> Company Info</span>
+            <Link href="#" className="text-black">
               {" "}
-              Basement Remodal Loans
+              About Us
             </Link>
-            <Link href="#" className="text-text-gray">
+            <Link href="/contact" className="text-black">
               {" "}
-              Home Improvement Loans
+              Contact
             </Link>
           </div>
           <div className="flex flex-col items-start justify-start gap-3">
-            <span className="text-text-blue text-lg font-semibold">FAQ</span>
+            <span className="text-[#3D83FF] text-2xl font-semibold">FAQ</span>
            
           </div>
         </div>
-        <div className="flex flex-col items-center justify-center gap-4">
-          <p className="text-[#F2EBEB]">
-            Designed & Managed By Radyan-IT Inc, USA.
+        <div className=" w-full flex border-t pt-8 flex-col items-center justify-center gap-4">
+          <p className="text-black">
+            Designed & Managed By <span className="font-semibold">Radyan-IT Inc, USA.</span>
           </p>
-          <p className="text-[#F2EBEB]">© 2025 Sovefi. All rights reserved.</p>
+          <p className="text-black">© 2025 Sovefi. All rights reserved.</p>
         </div>
       </div>
     </footer>

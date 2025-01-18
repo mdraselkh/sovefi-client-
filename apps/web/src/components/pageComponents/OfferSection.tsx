@@ -15,7 +15,7 @@ const OfferSection = () => {
     {
       id: 2,
       title:
-        "Get the loan can fund your loan as soon as the day you apply rate you deserve.",
+        "Get your funds as soon as the day you apply for loan.",
       image: "/time.png",
       description:
         "You're in control of this loan process with Sovefi. You choose your funding date, and you can even have funds deposited into your account on the same day you apply.",

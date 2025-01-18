@@ -62,20 +62,37 @@ const Navbar = () => {
         },
       ],
     },
+    {
+      id: 3,
+      name: "Account",
+      children: [
+        {
+          id: 31,
+          name: "Sign In",
+          link: "/sign-in",
+        },
+        {
+          id: 32,
+          name: "Sign Up",
+          link: "/sign-up",
+        },
+      ],
+    },
   ];
 
   return (
-    <div className="fixed top-0 left-0 right-0 py-4 px-5 bg-white shadow-sm z-50">
+    <div className="fixed top-0 left-0 right-0 py-1 px-5 bg-white shadow-sm z-50">
       <nav className="container mx-auto flex items-center justify-between">
         {/* Logo */}
-        <div className="flex items-start">
+        <div className="flex items-start w-[150px] md:w-[220px] md:h-[95px]">
           <Link href="/">
             <Image
               src="/sovefi.png"
               alt="Sovefi Logo"
               width={140}
               height={40}
-              className="object-cover"
+              className="object-contain w-full h-full"
+              priority
             />
           </Link>
         </div>
@@ -96,26 +113,26 @@ const Navbar = () => {
         </div>
 
         {/* Desktop Menu */}
-        <div className="hidden lg:flex items-center justify-between gap-14">
+        <div className="hidden lg:flex items-center justify-between gap-10">
           {menuItems.map((item) => (
             <div
               key={item.id}
-              className="relative px-4 py-2 rounded-md text-black text-2xl font-bold cursor-pointer transition-all duration-300 ease-in-out"
+              className="relative py-2 rounded-md text-black text-2xl font-bold cursor-pointer transition-all duration-300 ease-in-out"
               onMouseEnter={() => setActiveItem(item.id)}
               onMouseLeave={() => setActiveItem(null)}
             >
-              <span className="flex items-center gap-5">
+              <span className="flex items-center gap-3">
                 <span className="hover:text-text-blue py-1 transition-all duration-300 ease-in-out">
                   {item.name}
                 </span>
                 {item.children &&
                   (activeItem === item.id ? (
                     <Image
-                      src="/arrow.png"
+                      src="/arrow-up.png"
                       alt="arrow"
                       width={28}
                       height={28}
-                      className="object-cover hover:rotate-180 transition-all duration-300"
+                      className="object-cover transition-all duration-300 "
                     />
                   ) : (
                     <Image
@@ -123,7 +140,7 @@ const Navbar = () => {
                       alt="arrow"
                       width={28}
                       height={28}
-                      className="object-cover"
+                      className="object-cover transition-all duration-300"
                     />
                   ))}
               </span>
@@ -133,7 +150,7 @@ const Navbar = () => {
                 <div
                   className={`absolute top-full ${
                     item.name === "Account"
-                      ? "w-auto h-auto gap-1 py-7 left-5"
+                      ? "w-[150px] h-auto gap-1 py-7"
                       : "w-[230px] h-[235px] gap-5 pt-7 py-0 left-0"
                   } bg-white border border-gray-100 shadow-lg px-2 flex flex-col items-start transition-all duration-300 ease-in-out`}
                 >
@@ -167,7 +184,7 @@ const Navbar = () => {
                 Apply Now
               </Button>
             </Link>
-            <button >
+            {/* <button >
               <Image
                 src="/lightMode.png"
                 alt="arrow"
@@ -175,7 +192,7 @@ const Navbar = () => {
                 height={40}
                 className="object-cover"
               />
-            </button>
+            </button> */}
           </div>
         </div>
 
@@ -208,20 +225,20 @@ const Navbar = () => {
                   {item.children &&
                     (activeItem === item.id ? (
                       <Image
-                      src="/arrow.png"
-                      alt="arrow"
-                      width={20}
-                      height={20}
-                      className="object-cover hover:rotate-180 transition-all duration-300"
-                    />
+                        src="/arrow.png"
+                        alt="arrow"
+                        width={20}
+                        height={20}
+                        className="object-cover hover:rotate-180 transition-all duration-300"
+                      />
                     ) : (
                       <Image
-                      src="/arrow.png"
-                      alt="arrow"
-                      width={20}
-                      height={20}
-                      className="object-cover"
-                    />
+                        src="/arrow.png"
+                        alt="arrow"
+                        width={20}
+                        height={20}
+                        className="object-cover"
+                      />
                     ))}
                 </div>
 
@@ -243,13 +260,15 @@ const Navbar = () => {
               </div>
             ))}
             <div className="py-5">
-
-           
-            <Link href="#" >
-              <Button variant="primary" size="primary_md"  className="rounded-md bg-[#2563EB] font-medium p-2">
-                Apply Now
-              </Button>
-            </Link>
+              <Link href="#">
+                <Button
+                  variant="primary"
+                  size="primary_md"
+                  className="rounded-md bg-[#2563EB] font-medium p-2"
+                >
+                  Apply Now
+                </Button>
+              </Link>
             </div>
           </div>
         </div>
