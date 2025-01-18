@@ -26,7 +26,7 @@ const Footer = () => {
 
   return (
     <footer className="mt-10 w-full bg-[#407BFF]/10 border-t border-gray-200 shadow-md">
-      <div className="flex flex-col items-center justify-between gap-16 pt-20 py-10 container mx-auto">
+      <div className="flex flex-col items-center justify-between gap-10 pt-20 py-10 container mx-auto">
         <div className="flex items-start flex-col md:flex-row justify-between w-full gap-10 px-5">
           <div className="flex flex-col items-start">
           <div className="w-[180px] h-[80px]">
@@ -97,7 +97,7 @@ const Footer = () => {
            
           </div>
         </div>
-        <div className=" w-full flex border-t pt-8 flex-col items-center justify-center gap-4">
+        <div className=" w-full flex  flex-col items-center justify-center gap-3">
           <p className="text-black">
             Designed & Managed By <span className="font-semibold">Radyan-IT Inc, USA.</span>
           </p>

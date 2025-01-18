@@ -121,7 +121,6 @@ const PersonalInfoForm: React.FC<personalInfoFormProps> = ({
               <Input
                 id="dob"
                 name="dob"
-                type="date"
                 value={formData.dob}
                 onChange={handleChange}
                 placeholder="Enter your date of birth"
