@@ -1,6 +1,5 @@
 "use client";
 import React, { useState } from "react";
-import BasicRequirement from "./BasicRequirement";
 import { useDispatch, useSelector } from "react-redux";
 import {
   completeSubmission,
@@ -14,7 +13,7 @@ import PersonalInfoForm from "./PersonalInfoForm";
 import SecurityInfoForm from "./SecurityInfoForm";
 
 const Confirm = () => {
-  const [isSubmit, setIsSubmit] = useState<Boolean>(false);
+  const [isSubmit, setIsSubmit] = useState<boolean>(false);
   const dispatch = useDispatch();
   const { loanInfo, personalInfo, securityInfo } =
     useSelector(selectConfirmData);

@@ -1,5 +1,5 @@
 import { Label } from "@/components/ui/label";
-import { Mail, MapPin, PhoneCall } from "lucide-react";
+import {PhoneCall } from "lucide-react";
 import Image from "next/image";
 import React from "react";
 

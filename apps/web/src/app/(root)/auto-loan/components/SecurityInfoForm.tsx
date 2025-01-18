@@ -3,7 +3,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import React, { useState } from "react";
 import { z } from "zod";
-import BasicRequirement from "./BasicRequirement";
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
 import { updateForm } from "@/redux/store/securityInfoSlice";
