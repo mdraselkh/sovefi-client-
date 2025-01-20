@@ -2,10 +2,11 @@ import { Label } from "@/components/ui/label";
 import {PhoneCall } from "lucide-react";
 import Image from "next/image";
 import React from "react";
+import ContactSection from "../sovefi-invest/components/ContactSection";
 
 const page = () => {
   return (
-    <div className="container mx-auto mt-20 py-16 max-w-7xl">
+    <div className="container mx-auto mt-20 pt-16 max-w-7xl">
       <div className="flex flex-col items-center justify-center gap-5">
         <h1 className="text-4xl text-[#3D83FF] font-bold">Contact Us</h1>
         <p className="text-[#707070] font-medium">
@@ -130,6 +131,11 @@ const page = () => {
           </form>
         </div>
       </div>
+      <div className="mt-10">
+
+      <ContactSection/>
+      </div>
+
     </div>
   );
 };
