@@ -2,25 +2,26 @@
 import Image from "next/image";
 import React, { useState, useEffect } from "react";
 import { Button } from "../ui/button";
+import Link from "next/link";
 
 const slides = [
   {
     id: 1,
     image: "/heroImg1.png",
     heading: "Our Lenders Are Making High Yields On Their Investments",
-    desc:'',
+    desc: "",
     buttonText: "Join Our Lending Community",
+    path: "/lending-community",
   },
   {
     id: 2,
     image: "/heroImg2.png",
     heading: "Apply for Loan",
-    desc:'Apply today and get up to $100 off on your monthly payment! Explore borrowing options for new or used cars. Try our helpful tools and calculators. Empowering your dreams with easy loans.',
+    desc: "Apply today and get up to $100 off on your monthly payment! Explore borrowing options for new or used cars. Try our helpful tools and calculators. Empowering your dreams with easy loans.",
     buttonText: "APPLY NOW",
+    path: "/auto-loan",
   },
 ];
-
-
 
 const HeroSection = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -35,7 +36,7 @@ const HeroSection = () => {
   return (
     <div className="relative w-full h-[800px] md:h-[900px]">
       {/* Slides */}
-      
+
       {slides.map((slide, index) => {
         return (
           <div
@@ -58,15 +59,18 @@ const HeroSection = () => {
                 <h3 className="text-white font-semibold text-4xl md:text-6xl max-w-2xl leading-[1.5]">
                   {slide.heading}
                 </h3>
-                <p className="text-white text-base md:text-lg max-w-xl">{slide.desc}</p>
-                <Button
-                  variant="secondary"
-                  size="ternary_lg"
-                  className={`mt-5 text-2xl ${slide.buttonText==='APPLY NOW' ? 'w-[220px]' : 'w-[360px]'} `}
-                  // onClick={() => console.log('Button clicked')}
-                >
-                  {slide.buttonText}
-                </Button>
+                <p className="text-white text-base md:text-lg max-w-xl">
+                  {slide.desc}
+                </p>
+                <Link href={slide.path}>
+                  <Button
+                    variant="secondary"
+                    size="ternary_lg"
+                    className={`mt-5 text-2xl ${slide.buttonText === "APPLY NOW" ? "w-[220px]" : "w-[360px]"} `}
+                  >
+                    {slide.buttonText}
+                  </Button>
+                </Link>
               </div>
             </div>
             {/* Bottom Gradient Layer */}
@@ -74,9 +78,6 @@ const HeroSection = () => {
           </div>
         );
       })}
-     
-
-     
     </div>
   );
 };

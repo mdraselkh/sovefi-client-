@@ -1,6 +1,7 @@
 import React from "react";
 import { Button } from "./button";
 import Image from "next/image";
+import Link from "next/link";
 
 interface LendingDataProps {
   planName: string;
@@ -30,13 +31,26 @@ const LendingCard: React.FC<LendingDataProps> = ({
         </div>
       </div>
       <div className="flex items-start justify-center pl-5 md:pl-10">
-        <Button variant="primary" size="primary_sm" className="mt-10">
-          Select Plan
-        </Button>
-        <Image src={bgImg} alt="image" width={250} height={200} className="absolute w-auto h-auto sm:w-[180px] sm:h-[190px] lg:w-[250px] lg:h-[265px] bottom-0 right-0 "/>
-
+        <Link href="/lending-community">
+          <Button variant="primary" size="primary_sm" className="mt-10">
+            Select Plan
+          </Button>
+        </Link>
+        <Image
+          src={bgImg}
+          alt="image"
+          width={250}
+          height={200}
+          className="absolute w-auto h-auto sm:w-[180px] sm:h-[190px] lg:w-[250px] lg:h-[265px] bottom-0 right-0 "
+        />
       </div>
-        <Image src={image} alt="image" width={250} height={200} className="absolute bottom-0 -right-1 lg:-right-10 w-auto h-auto sm:w-[200px] sm:h-[200px] lg:w-[270px] lg:h-[270px]"/>
+      <Image
+        src={image}
+        alt="image"
+        width={250}
+        height={200}
+        className="absolute bottom-0 -right-1 lg:-right-10 w-auto h-auto sm:w-[200px] sm:h-[200px] lg:w-[270px] lg:h-[270px]"
+      />
     </div>
   );
 };

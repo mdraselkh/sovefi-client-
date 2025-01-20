@@ -122,10 +122,13 @@ const Navbar = () => {
               onMouseLeave={() => setActiveItem(null)}
             >
               <span className="flex items-center gap-3">
-                <span className="hover:text-text-blue py-1 transition-all duration-300 ease-in-out">
+                <span
+                  className={`hover:text-text-blue py-1 ${item.name === "Account" && "pl-6"} transition-all duration-300 ease-in-out`}
+                >
                   {item.name}
                 </span>
                 {item.children &&
+                  item.name !== "Account" &&
                   (activeItem === item.id ? (
                     <Image
                       src="/arrow-up.png"
@@ -143,6 +146,18 @@ const Navbar = () => {
                       className="object-cover transition-all duration-300"
                     />
                   ))}
+                {item.name === "Account" && (
+                  <div className="w-[30px] h-[30px]">
+                    <Image
+                      src="/account.png"
+                      alt="account"
+                      width={28}
+                      height={28}
+                      className="object-cover w-full h-full"
+                      priority
+                    />
+                  </div>
+                )}
               </span>
 
               {/* Dropdown Menu */}
@@ -150,7 +165,7 @@ const Navbar = () => {
                 <div
                   className={`absolute top-full ${
                     item.name === "Account"
-                      ? "w-[150px] h-auto gap-1 py-7"
+                      ? "w-[160px] h-auto gap-1 py-7"
                       : "w-[230px] h-[235px] gap-5 pt-7 py-0 left-0"
                   } bg-white border border-gray-100 shadow-lg px-2 flex flex-col items-start transition-all duration-300 ease-in-out`}
                 >
@@ -175,7 +190,7 @@ const Navbar = () => {
             </div>
           ))}
           <div className="flex items-center gap-6">
-            <Link href="#">
+            <Link href="/auto-loan">
               <Button
                 variant="primary"
                 size="primary_md"

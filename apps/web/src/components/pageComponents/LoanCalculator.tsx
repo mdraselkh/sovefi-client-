@@ -3,6 +3,7 @@ import React, { useState, useEffect } from "react";
 import { Input } from "../ui/input";
 import { Label } from "../ui/label";
 import { Slider } from "../ui/slider";
+import Link from "next/link";
 
 type LoanType = {
   baseRate: number;
@@ -151,9 +152,11 @@ const LoanCalculator = () => {
             </span>
             <div className="flex items-start justify-between">
               <p className="text-gray-300 text-left">Total Interest</p>
+              <Link href='/auto-loan'>
               <button className="w-[120px] sm:w-[160px] lg:w-[240px] font-semibold py-2 bg-white text-text-darkblue">
                 Apply Now
               </button>
+              </Link>
               <p className="text-gray-300 text-left">${totalInterest}</p>
             </div>
           </div>
