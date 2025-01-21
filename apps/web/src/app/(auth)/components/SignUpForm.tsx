@@ -10,34 +10,32 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import React, { useState } from "react";
+import { toast } from "sonner";
 import { z } from "zod";
 
-const signUpFormSchema = z
-  .object({
-    fname: z.string().nonempty("First Name is required"),
-    mname: z.string().nonempty("Middle Name is required"),
-    lname: z.string().nonempty("Last Name is required"),
-    password: z
-      .string()
-      .min(8, "Password must be at least 8 characters long"),
-    //   .regex(/[A-Z]/, "Password must contain at least one uppercase letter")
-    //   .regex(/[a-z]/, "Password must contain at least one lowercase letter")
-    //   .regex(/[0-9]/, "Password must contain at least one number")
-    //   .regex(
-    //     /[@$!%*?&#]/,
-    //     "Password must contain at least one special character (@$!%*?&#)"
-    //   ),
-    confirmPass: z.string(),
-    email: z
-      .string()
-      .nonempty("Email is required")
-      .email("Invalid email format"),
-    gender: z.string().nonempty("Gender is required"),
-  })
-  .refine((data) => data.password === data.confirmPass, {
+const signUpBaseSchema = z.object({
+  fname: z.string().nonempty("First Name is required"),
+  mname: z.string(),
+  lname: z.string().nonempty("Last Name is required"),
+  password: z.string().min(8, "Password must be at least 8 characters long"),
+  //   .regex(/[A-Z]/, "Password must contain at least one uppercase letter")
+  //   .regex(/[a-z]/, "Password must contain at least one lowercase letter")
+  //   .regex(/[0-9]/, "Password must contain at least one number")
+  //   .regex(
+  //     /[@$!%*?&#]/,
+  //     "Password must contain at least one special character (@$!%*?&#)"
+  //   ),
+  confirmPass: z.string().nonempty("Password should be same"),
+  email: z.string().nonempty("Email is required").email("Invalid email format"),
+  gender: z.string().nonempty("Gender is required"),
+});
+const signUpFormSchema = signUpBaseSchema.refine(
+  (data) => data.password === data.confirmPass,
+  {
     path: ["confirmPass"],
     message: "Passwords do not match",
-  });
+  }
+);
 
 const SignUpForm = () => {
   const [formData, setFormData] = useState({
@@ -53,10 +51,26 @@ const SignUpForm = () => {
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
+
     setFormData((prev) => ({
       ...prev,
       [name]: value,
     }));
+
+    const fieldSchema = z.object({
+      [name]:
+        signUpBaseSchema.shape[name as keyof typeof signUpBaseSchema.shape],
+    });
+
+    const result = fieldSchema.safeParse({ [name]: value });
+
+    setErrors((prevErrors) => {
+      if (result.success) {
+        const { [name]: _, ...remainingErrors } = prevErrors;
+        return remainingErrors;
+      }
+      return prevErrors;
+    });
   };
 
   const handleSelectChange = (name: string, value: string) => {
@@ -64,6 +78,21 @@ const SignUpForm = () => {
       ...prev,
       [name]: value,
     }));
+
+    const fieldSchema = z.object({
+      [name]:
+        signUpBaseSchema.shape[name as keyof typeof signUpBaseSchema.shape],
+    });
+
+    const result = fieldSchema.safeParse({ [name]: value });
+
+    setErrors((prevErrors) => {
+      if (result.success) {
+        const { [name]: _, ...remainingErrors } = prevErrors;
+        return remainingErrors;
+      }
+      return prevErrors;
+    });
   };
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
@@ -74,8 +103,9 @@ const SignUpForm = () => {
     if (!result.success) {
       const validationErrors: Record<string, string> = {};
       result.error.errors.forEach((error) => {
-        if (error.path[0]) {
-          validationErrors[error.path[0] as string] = error.message;
+        const key = error.path[0] as keyof typeof formData;
+        if (key) {
+          validationErrors[key] = error.message;
         }
       });
       setErrors(validationErrors);
@@ -84,6 +114,8 @@ const SignUpForm = () => {
 
     setErrors({});
     console.log("Form submitted successfully:", formData);
+    toast.success("Sign Up Form submitted successfully");
+
     handleReset();
   };
 
@@ -108,7 +140,7 @@ const SignUpForm = () => {
         <div className="flex flex-col md:flex-row w-full  items-center justify-between gap-5">
           <div className="w-full flex flex-col items-start gap-1">
             <Label htmlFor="fname" className="text-lg font-normal">
-              First Name
+              First Name <span className="text-red-500 text-xl">*</span>
             </Label>
             <Input
               id="fname"
@@ -135,14 +167,14 @@ const SignUpForm = () => {
               placeholder="Enter Your Middle Name"
               className="w-full  py-6 "
             />
-            {errors.mname && (
+            {/* {errors.mname && (
               <p className="text-red-500 text-sm">{errors.mname}</p>
-            )}
+            )} */}
           </div>
 
           <div className="w-full flex flex-col items-start gap-1">
             <Label htmlFor="lname" className="text-lg font-normal">
-              Last Name
+              Last Name <span className="text-red-500 text-xl">*</span>
             </Label>
             <Input
               id="lname"
@@ -159,7 +191,7 @@ const SignUpForm = () => {
         </div>
         <div className="w-full flex flex-col items-start gap-1">
           <Label htmlFor="email" className="text-lg font-normal">
-            Email
+            Email <span className="text-red-500 text-xl">*</span>
           </Label>
           <Input
             id="email"
@@ -176,7 +208,7 @@ const SignUpForm = () => {
         <div className="flex flex-col md:flex-row w-full  items-center justify-between gap-5">
           <div className="w-full flex flex-col items-start gap-1">
             <Label htmlFor="password" className="text-lg font-normal">
-              Create Password
+              Create Password <span className="text-red-500 text-xl">*</span>
             </Label>
             <Input
               id="password"
@@ -192,7 +224,7 @@ const SignUpForm = () => {
           </div>
           <div className="w-full flex flex-col items-start gap-1">
             <Label htmlFor="confirmPass" className="text-lg font-normal">
-              Confirm Password
+              Confirm Password <span className="text-red-500 text-xl">*</span>
             </Label>
             <Input
               id="confirmPass"
@@ -209,14 +241,15 @@ const SignUpForm = () => {
         </div>
         <div className="w-full flex flex-col items-start gap-1">
           <Label htmlFor="gender" className="text-lg  font-normal">
-            Select Your Gender
+            Select Your Gender <span className="text-red-500 text-xl">*</span>
           </Label>
+          
           <Select
             name="gender"
             value={formData.gender}
             onValueChange={(value) => handleSelectChange("gender", value)}
           >
-            <SelectTrigger className="w-full py-6">
+            <SelectTrigger className="w-full py-6 static">
               <SelectValue placeholder="Select Here" />
             </SelectTrigger>
             <SelectContent>

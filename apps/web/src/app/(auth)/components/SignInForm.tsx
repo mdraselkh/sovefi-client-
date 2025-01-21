@@ -3,20 +3,19 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import Link from "next/link";
 import React, { useState } from "react";
+import { toast } from "sonner";
 import { z } from "zod";
 
 const signInFormSchema = z.object({
   email: z.string().nonempty("Email is required").email("Invalid email format"),
-  password: z
-    .string()
-    .min(8, "Password must be at least 8 characters long"),
-    // .regex(/[A-Z]/, "Password must contain at least one uppercase letter")
-    // .regex(/[a-z]/, "Password must contain at least one lowercase letter")
-    // .regex(/[0-9]/, "Password must contain at least one number")
-    // .regex(
-    //   /[@$!%*?&#]/,
-    //   "Password must contain at least one special character (@$!%*?&#)"
-    // ),
+  password: z.string().min(8, "Password must be at least 8 characters long"),
+  // .regex(/[A-Z]/, "Password must contain at least one uppercase letter")
+  // .regex(/[a-z]/, "Password must contain at least one lowercase letter")
+  // .regex(/[0-9]/, "Password must contain at least one number")
+  // .regex(
+  //   /[@$!%*?&#]/,
+  //   "Password must contain at least one special character (@$!%*?&#)"
+  // ),
 });
 
 const SignInForm = () => {
@@ -28,10 +27,26 @@ const SignInForm = () => {
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
+
     setFormData((prev) => ({
       ...prev,
       [name]: value,
     }));
+
+    const fieldSchema = z.object({
+      [name]:
+        signInFormSchema.shape[name as keyof typeof signInFormSchema.shape],
+    });
+
+    const result = fieldSchema.safeParse({ [name]: value });
+
+    setErrors((prevErrors) => {
+      if (result.success) {
+        const { [name]: _, ...remainingErrors } = prevErrors;
+        return remainingErrors;
+      }
+      return prevErrors;
+    });
   };
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
@@ -52,6 +67,7 @@ const SignInForm = () => {
 
     setErrors({});
     console.log("Form submitted successfully:", formData);
+    toast.success("You have successfully logged in!");
     handleReset();
   };
 
@@ -70,7 +86,7 @@ const SignInForm = () => {
       >
         <div className="w-full flex flex-col items-start gap-1">
           <Label htmlFor="email" className="text-lg font-normal">
-            Email
+            Email <span className="text-red-500 text-xl">*</span>
           </Label>
           <Input
             id="email"
@@ -87,7 +103,7 @@ const SignInForm = () => {
 
         <div className="w-full flex flex-col items-start gap-1">
           <Label htmlFor="password" className="text-lg font-normal">
-            Password
+            Password <span className="text-red-500 text-xl">*</span>
           </Label>
           <Input
             id="password"

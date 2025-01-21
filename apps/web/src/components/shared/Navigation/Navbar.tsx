@@ -81,18 +81,18 @@ const Navbar = () => {
   ];
 
   return (
-    <div className="fixed top-0 left-0 right-0 py-1 px-5 bg-white shadow-sm z-50">
-      <nav className="container mx-auto flex items-center justify-between">
+    <div className="fixed top-0 w-full py-1 px-5  bg-white shadow-sm z-50">
+      <nav className="container mx-auto flex items-center justify-between w-full">
         {/* Logo */}
-        <div className="flex items-start w-[150px] md:w-[220px] md:h-[95px]">
-          <Link href="/">
+        <div className="flex items-start w-[150px] md:w-[220px]">
+          <Link href="/" >
             <Image
               src="/sovefi.png"
               alt="Sovefi Logo"
-              width={140}
-              height={40}
+              width={220}
+              height={100}
               className="object-contain w-full h-full"
-              priority
+              
             />
           </Link>
         </div>
@@ -175,11 +175,11 @@ const Navbar = () => {
                       href={child.link}
                       className="w-full hover:bg-gray-100 py-1 rounded-md px-6 transition-all duration-300"
                     >
-                      <p className="text-base text-[#5E6670] font-semibold">
+                      <p className="text-lg text-[#5E6670] hover:text-[#2563EB] font-semibold">
                         {child.name}
                       </p>
                       {child.description && (
-                        <p className="mt-1 text-xs text-text-gray">
+                        <p className="mt-1 text-xs text-text-gray ">
                           {child.description}
                         </p>
                       )}

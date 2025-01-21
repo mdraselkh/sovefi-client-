@@ -1,10 +1,91 @@
+"use client";
 import { Label } from "@/components/ui/label";
-import {PhoneCall } from "lucide-react";
+import { PhoneCall } from "lucide-react";
 import Image from "next/image";
-import React from "react";
+import React, { useState } from "react";
 import ContactSection from "../sovefi-invest/components/ContactSection";
+import Link from "next/link";
+import { z } from "zod";
 
-const page = () => {
+const contactFormSchema = z.object({
+  fname: z.string().nonempty("First Name is required"),
+  lname: z.string().nonempty("Last Name is required"),
+
+  email: z.string().nonempty("Email is required").email("Invalid email format"),
+  phone: z
+    .string()
+    .nonempty("Phone is required")
+    .regex(/^\+?[0-9]{10,15}$/, "Invalid phone number"),
+
+  msg: z.string().nonempty("Message is required"),
+});
+
+const ContactPage = () => {
+  const [formData, setFormData] = useState({
+    fname: "",
+    lname: "",
+    email: "",
+    phone: "",
+    msg: "",
+  });
+  const [errors, setErrors] = useState<Record<string, string>>({});
+
+  const handleChange = (e: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>) => {
+    const { name, value } = e.target;
+  
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  
+    const fieldSchema = z.object({ [name]: contactFormSchema.shape[name as keyof typeof contactFormSchema.shape] });
+    
+    const result = fieldSchema.safeParse({ [name]: value });
+
+    setErrors((prevErrors) => {
+      if (result.success) {
+        const { [name]: _, ...remainingErrors } = prevErrors; 
+        return remainingErrors;
+      }
+      return prevErrors;
+    });
+  };
+  
+  
+
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+  
+    const result = contactFormSchema.safeParse(formData);
+  
+    if (!result.success) {
+      const validationErrors: Record<string, string> = {};
+      result.error.errors.forEach((error) => {
+        const key = error.path[0] as keyof typeof formData;
+        if (key) {
+          validationErrors[key] = error.message;
+        }
+      });
+      setErrors(validationErrors);
+      return;
+    }
+  
+    setErrors({});
+    console.log("Form submitted successfully:", formData);
+    handleReset();
+  };
+  
+
+  const handleReset = () => {
+    setFormData({
+      fname: "",
+      lname: "",
+      email: "",
+      phone: "",
+      msg: "",
+    });
+  };
+
   return (
     <div className="container mx-auto mt-20 pt-16 max-w-7xl">
       <div className="flex flex-col items-center justify-center gap-5">
@@ -25,7 +106,7 @@ const page = () => {
               </p>
             </div>
             <div>
-              <div className="flex flex-col items-start justify-between gap-10 px-10">
+              <div className="flex flex-col text-lg items-start justify-between gap-10 px-10">
                 <div className="flex items-center gap-5">
                   <PhoneCall className="fill-white text-white" />
                   <p className="text-[#FFFFFFAD]">214-385-2970</p>
@@ -36,28 +117,50 @@ const page = () => {
                 </div>
                 <div className="flex items-start gap-5">
                   <Image src="/mappin.png" alt="img" width={24} height={24} />
-                  <span className="flex flex-col items-start gap-1">
-                    <p className="text-[#FFFFFFAD]">
-                      132 Dartmouth Street Boston,
-                    </p>
-                    <p className="text-[#FFFFFFAD]">
-                      Massachusetts 02156 United States
-                    </p>
-                  </span>
+                  <p className="text-[#FFFFFFAD]">Midland, Texas, USA</p>
                 </div>
               </div>
             </div>
             <div className="pl-10 py-10 flex items-end justify-between h-full">
               <div className="flex items-center gap-4">
-                <Image src="/tw.png" alt="img" width={28} height={28} />
-                <Image src="/inst.png" alt="img" width={28} height={28} />
+                <Link
+                  href="https://www.facebook.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Image src="/fb.png" alt="img" width={28} height={28} />
+                </Link>
+                <Link
+                  href="https://www.twitter.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Image src="/tw.png" alt="img" width={28} height={28} />
+                </Link>
+                <Link
+                  href="https://www.instagram.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Image src="/inst.png" alt="img" width={28} height={28} />
+                </Link>
+                <Link
+                  href="https://www.linkedin.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Image src="/lnkd.png" alt="img" width={28} height={28} />
+                </Link>
               </div>
             </div>
             {/* Red circle positioned under the blue div */}
             <div className="w-52 h-52 rounded-full bg-[#F1F2F6B5] absolute z-10 -bottom-10 -right-10"></div>
             <div className="w-36 h-36 rounded-full bg-[#F1F2F65E] absolute z-20 bottom-20 right-16"></div>
           </div>
-          <form className="px-2 w-full  md:w-[650px] flex flex-col items-center gap-10 justify-center">
+          <form
+            className="px-2 w-full  md:w-[650px] flex flex-col items-center gap-10 justify-center"
+            onSubmit={handleSubmit}
+          >
             <div className="w-full flex flex-col md:flex-row items-center justify-between gap-10">
               <div className="flex w-full md:w-1/2 flex-col items-start gap-2">
                 <Label htmlFor="fname" className="text-[#3D83FF]">
@@ -66,10 +169,14 @@ const page = () => {
                 <input
                   id="fname"
                   name="fname"
-                  type="text"
+                  value={formData.fname}
+                  onChange={handleChange}
                   className="w-full py-2 border-b border-[#3D83FF] bg-transparent focus:outline-none"
                   placeholder="Enter Your First Name"
                 />
+                {errors.fname && (
+                  <p className="text-red-500 text-sm">{errors.fname}</p>
+                )}
               </div>
               <div className="flex w-full md:w-1/2 flex-col items-start gap-2">
                 <Label htmlFor="lname" className="text-[#3D83FF]">
@@ -78,10 +185,14 @@ const page = () => {
                 <input
                   id="lname"
                   name="lname"
-                  type="text"
+                  value={formData.lname}
+                  onChange={handleChange}
                   className="w-full py-2 border-b border-[#3D83FF] bg-transparent focus:outline-none"
                   placeholder="Enter Your Last Name"
                 />
+                {errors.lname && (
+                  <p className="text-red-500 text-sm">{errors.lname}</p>
+                )}
               </div>
             </div>
             <div className="w-full flex flex-col md:flex-row items-center justify-between gap-10">
@@ -92,10 +203,14 @@ const page = () => {
                 <input
                   id="email"
                   name="email"
-                  type="text"
+                  value={formData.email}
+                  onChange={handleChange}
                   className="w-full py-2 border-b border-[#3D83FF] bg-transparent focus:outline-none"
                   placeholder="Enter Your Email"
                 />
+                {errors.email && (
+                  <p className="text-red-500 text-sm">{errors.email}</p>
+                )}
               </div>
               <div className="flex w-full md:w-1/2 flex-col items-start gap-2">
                 <Label htmlFor="phone" className="text-[#3D83FF]">
@@ -104,10 +219,14 @@ const page = () => {
                 <input
                   id="phone"
                   name="phone"
-                  type="text"
+                  value={formData.phone}
+                  onChange={handleChange}
                   className="w-full py-2 border-b border-[#3D83FF] bg-transparent focus:outline-none"
                   placeholder="Enter Your Phone Number"
                 />
+                {errors.phone && (
+                  <p className="text-red-500 text-sm">{errors.phone}</p>
+                )}
               </div>
             </div>
             <div className="w-full">
@@ -118,9 +237,14 @@ const page = () => {
                 <textarea
                   id="msg"
                   name="msg"
+                  value={formData.msg}
+                  onChange={handleChange}
                   className="w-full py-2 border-b border-[#3D83FF] bg-transparent focus:outline-none"
                   placeholder="Write your message"
                 />
+                {errors.msg && (
+                  <p className="text-red-500 text-sm">{errors.msg}</p>
+                )}
               </div>
             </div>
             <div className="flex items-end justify-end w-full mt-4">
@@ -132,12 +256,10 @@ const page = () => {
         </div>
       </div>
       <div className="mt-10">
-
-      <ContactSection/>
+        <ContactSection />
       </div>
-
     </div>
   );
 };
 
-export default page;
+export default ContactPage;
