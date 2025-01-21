@@ -1,0 +1,123 @@
+"use client";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import Link from "next/link";
+import React, { useState } from "react";
+import { z } from "zod";
+
+const signInFormSchema = z.object({
+  email: z.string().nonempty("Email is required").email("Invalid email format"),
+  password: z
+    .string()
+    .min(8, "Password must be at least 8 characters long"),
+    // .regex(/[A-Z]/, "Password must contain at least one uppercase letter")
+    // .regex(/[a-z]/, "Password must contain at least one lowercase letter")
+    // .regex(/[0-9]/, "Password must contain at least one number")
+    // .regex(
+    //   /[@$!%*?&#]/,
+    //   "Password must contain at least one special character (@$!%*?&#)"
+    // ),
+});
+
+const SignInForm = () => {
+  const [formData, setFormData] = useState({
+    email: "",
+    password: "",
+  });
+  const [errors, setErrors] = useState<Record<string, string>>({});
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    const result = signInFormSchema.safeParse(formData);
+
+    if (!result.success) {
+      const validationErrors: Record<string, string> = {};
+      result.error.errors.forEach((error) => {
+        if (error.path[0]) {
+          validationErrors[error.path[0] as string] = error.message;
+        }
+      });
+      setErrors(validationErrors);
+      return;
+    }
+
+    setErrors({});
+    console.log("Form submitted successfully:", formData);
+    handleReset();
+  };
+
+  const handleReset = () => {
+    setFormData({
+      email: "",
+      password: "",
+    });
+  };
+
+  return (
+    <div className="w-full">
+      <form
+        className="flex flex-col items-start gap-6 w-full"
+        onSubmit={handleSubmit}
+      >
+        <div className="w-full flex flex-col items-start gap-1">
+          <Label htmlFor="email" className="text-lg font-normal">
+            Email
+          </Label>
+          <Input
+            id="email"
+            name="email"
+            value={formData.email}
+            onChange={handleChange}
+            placeholder="Enter Your Email"
+            className="w-full  py-6"
+          />
+          {errors.email && (
+            <p className="text-red-500 text-sm">{errors.email}</p>
+          )}
+        </div>
+
+        <div className="w-full flex flex-col items-start gap-1">
+          <Label htmlFor="password" className="text-lg font-normal">
+            Password
+          </Label>
+          <Input
+            id="password"
+            name="password"
+            value={formData.password}
+            onChange={handleChange}
+            placeholder="Enter Your Password"
+            className="w-full  py-6"
+          />
+          {errors.password && (
+            <p className="text-red-500 text-sm">{errors.password}</p>
+          )}
+        </div>
+        <Link href="#">
+          <button className="text-[#2563EB] text-left underline">
+            Forget Password
+          </button>
+        </Link>
+
+        <div className="w-full">
+          <button
+            type="submit"
+            className="rounded-md bg-[#2563EB] text-center py-[8px] w-full text-xl text-white font-semibold"
+          >
+            Login
+          </button>
+        </div>
+      </form>
+    </div>
+  );
+};
+
+export default SignInForm;
