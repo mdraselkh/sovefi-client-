@@ -142,14 +142,14 @@ const AboutPage = () => {
                   <div className="flex flex-col items-start gap-2">
                     <p>
                       Are you a journalist or media representative interested in
-                      learning more about Sovefi? We're happy to collaborate and
+                      learning more about Sovefi? We&apos;re happy to collaborate and
                       provide the information you need!{" "}
                     </p>
                     <p> 📧 Email Us: press@sovefi.com </p>
                     <p>📞 Call Us: 214-385-2970</p>
                     <p>
                       {" "}
-                      Whether you're covering our innovative loan services,
+                      Whether you&apos;re covering our innovative loan services,
                       industry insights, or success stories, our team is here to
                       help with:{" "}
                     </p>

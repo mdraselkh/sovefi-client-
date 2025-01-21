@@ -38,17 +38,17 @@ const ContactPage = () => {
       [name]: value,
     }));
   
-    const fieldSchema = z.object({ [name]: contactFormSchema.shape[name as keyof typeof contactFormSchema.shape] });
+    // const fieldSchema = z.object({ [name]: contactFormSchema.shape[name as keyof typeof contactFormSchema.shape] });
     
-    const result = fieldSchema.safeParse({ [name]: value });
+    // const result = fieldSchema.safeParse({ [name]: value });
 
-    setErrors((prevErrors) => {
-      if (result.success) {
-        const { [name]: _, ...remainingErrors } = prevErrors; 
-        return remainingErrors;
-      }
-      return prevErrors;
-    });
+    // setErrors((prevErrors) => {
+    //   if (result.success) {
+    //     const { [name]: _, ...remainingErrors } = prevErrors; 
+    //     return remainingErrors;
+    //   }
+    //   return prevErrors;
+    // });
   };
   
   

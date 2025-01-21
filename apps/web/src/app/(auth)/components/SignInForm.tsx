@@ -27,27 +27,27 @@ const SignInForm = () => {
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
-
+  
     setFormData((prev) => ({
       ...prev,
       [name]: value,
     }));
-
-    const fieldSchema = z.object({
-      [name]:
-        signInFormSchema.shape[name as keyof typeof signInFormSchema.shape],
-    });
-
-    const result = fieldSchema.safeParse({ [name]: value });
-
-    setErrors((prevErrors) => {
-      if (result.success) {
-        const { [name]: _, ...remainingErrors } = prevErrors;
-        return remainingErrors;
-      }
-      return prevErrors;
-    });
+  
+    // const fieldSchema = z.object({
+    //   [name]: signInFormSchema.shape[name as keyof typeof signInFormSchema.shape],
+    // });
+  
+    // const result = fieldSchema.safeParse({ [name]: value });
+  
+    // setErrors((prevErrors) => {
+    //   if (result.success) {
+    //     const { [name]: _, ...remainingErrors } = prevErrors;
+    //     return remainingErrors;  // Ensure errors are updated correctly
+    //   }
+    //   return prevErrors;
+    // });
   };
+  
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
