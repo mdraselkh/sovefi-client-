@@ -49,28 +49,29 @@ const SignUpForm = () => {
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+ const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
-
+  
     setFormData((prev) => ({
       ...prev,
       [name]: value,
     }));
-
-    // const fieldSchema = z.object({
-    //   [name]:
-    //     signUpBaseSchema.shape[name as keyof typeof signUpBaseSchema.shape],
-    // });
-
-    // const result = fieldSchema.safeParse({ [name]: value });
-
-    // setErrors((prevErrors) => {
-    //   if (result.success) {
-    //     const { [name]: _, ...remainingErrors } = prevErrors;
-    //     return remainingErrors;
-    //   }
-    //   return prevErrors;
-    // });
+  
+    const fieldSchema = z.object({
+      [name]: signUpBaseSchema.shape[name as keyof typeof signUpBaseSchema.shape],
+    });
+  
+    const result = fieldSchema.safeParse({ [name]: value });
+  
+    setErrors((prevErrors) => {
+      const updatedErrors = { ...prevErrors };
+  
+      if (result.success) {
+        delete updatedErrors[name];
+      }
+  
+      return updatedErrors;
+    });
   };
 
   const handleSelectChange = (name: string, value: string) => {
@@ -79,20 +80,21 @@ const SignUpForm = () => {
       [name]: value,
     }));
 
-    // const fieldSchema = z.object({
-    //   [name]:
-    //     signUpBaseSchema.shape[name as keyof typeof signUpBaseSchema.shape],
-    // });
-
-    // const result = fieldSchema.safeParse({ [name]: value });
-
-    // setErrors((prevErrors) => {
-    //   if (result.success) {
-    //     const { [name]: _, ...remainingErrors } = prevErrors;
-    //     return remainingErrors;
-    //   }
-    //   return prevErrors;
-    // });
+    const fieldSchema = z.object({
+      [name]: signUpBaseSchema.shape[name as keyof typeof signUpBaseSchema.shape],
+    });
+  
+    const result = fieldSchema.safeParse({ [name]: value });
+  
+    setErrors((prevErrors) => {
+      const updatedErrors = { ...prevErrors };
+  
+      if (result.success) {
+        delete updatedErrors[name];
+      }
+  
+      return updatedErrors;
+    });
   };
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {

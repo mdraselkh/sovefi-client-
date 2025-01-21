@@ -25,7 +25,7 @@ const SignInForm = () => {
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+ const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
   
     setFormData((prev) => ({
@@ -33,19 +33,21 @@ const SignInForm = () => {
       [name]: value,
     }));
   
-    // const fieldSchema = z.object({
-    //   [name]: signInFormSchema.shape[name as keyof typeof signInFormSchema.shape],
-    // });
+    const fieldSchema = z.object({
+      [name]: signInFormSchema.shape[name as keyof typeof signInFormSchema.shape],
+    });
   
-    // const result = fieldSchema.safeParse({ [name]: value });
+    const result = fieldSchema.safeParse({ [name]: value });
   
-    // setErrors((prevErrors) => {
-    //   if (result.success) {
-    //     const { [name]: _, ...remainingErrors } = prevErrors;
-    //     return remainingErrors;  // Ensure errors are updated correctly
-    //   }
-    //   return prevErrors;
-    // });
+    setErrors((prevErrors) => {
+      const updatedErrors = { ...prevErrors };
+  
+      if (result.success) {
+        delete updatedErrors[name];
+      }
+  
+      return updatedErrors;
+    });
   };
   
 

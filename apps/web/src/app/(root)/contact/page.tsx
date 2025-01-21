@@ -30,34 +30,39 @@ const ContactPage = () => {
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
 
-  const handleChange = (e: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>
+  ) => {
     const { name, value } = e.target;
-  
+
     setFormData((prev) => ({
       ...prev,
       [name]: value,
     }));
-  
-    // const fieldSchema = z.object({ [name]: contactFormSchema.shape[name as keyof typeof contactFormSchema.shape] });
-    
-    // const result = fieldSchema.safeParse({ [name]: value });
 
-    // setErrors((prevErrors) => {
-    //   if (result.success) {
-    //     const { [name]: _, ...remainingErrors } = prevErrors; 
-    //     return remainingErrors;
-    //   }
-    //   return prevErrors;
-    // });
+    const fieldSchema = z.object({
+      [name]:
+        contactFormSchema.shape[name as keyof typeof contactFormSchema.shape],
+    });
+
+    const result = fieldSchema.safeParse({ [name]: value });
+
+    setErrors((prevErrors) => {
+      const updatedErrors = { ...prevErrors };
+
+      if (result.success) {
+        delete updatedErrors[name];
+      }
+
+      return updatedErrors;
+    });
   };
-  
-  
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-  
+
     const result = contactFormSchema.safeParse(formData);
-  
+
     if (!result.success) {
       const validationErrors: Record<string, string> = {};
       result.error.errors.forEach((error) => {
@@ -69,12 +74,11 @@ const ContactPage = () => {
       setErrors(validationErrors);
       return;
     }
-  
+
     setErrors({});
     console.log("Form submitted successfully:", formData);
     handleReset();
   };
-  
 
   const handleReset = () => {
     setFormData({
