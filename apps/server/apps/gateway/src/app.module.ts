@@ -1,7 +1,8 @@
 import { Module } from '@nestjs/common';
+import { AuthModule } from 'apps/auth/src/auth.module';
 
 @Module({
-  imports: [],
+  imports: [AuthModule],
   controllers: [],
   providers: [],
 })
