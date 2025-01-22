@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import Link from "next/link";
 import React from "react";
 
 const AutoLoanRates = () => {
@@ -57,7 +58,8 @@ const AutoLoanRates = () => {
               </li>
             </ul>
           </div>
-          <Button variant="default">Apply Now</Button>
+          <Link href='/auto-loan'><Button variant="default">Apply Now</Button></Link>
+
         </div>
         <div className="h-4 w-[420px] md:w-4 md:h-[420px] bg-bg-secondary rounded-t-full rounded-b-full"></div>
         <div className="lg:w-[500px] lg:h-[490px] px-4 py-10 flex flex-col items-start justify-between border border-gray-50 shadow-md gap-4 md:gap-0">
@@ -99,7 +101,7 @@ const AutoLoanRates = () => {
               </li>
             </ul>
           </div>
-          <Button variant="default">Apply Now</Button>
+          <Link href='/auto-loan'><Button variant="default">Apply Now</Button></Link>
         </div>
       </div>
     </div>

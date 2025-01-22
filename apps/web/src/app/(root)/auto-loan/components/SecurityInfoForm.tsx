@@ -7,6 +7,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
 import { updateForm } from "@/redux/store/securityInfoSlice";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { toast } from "sonner";
 
 type TabName = "personal-info" | "loan-info" | "security-info" | "confirm";
 
@@ -24,6 +25,7 @@ const securityInfoSchema = z.object({
     .regex(/^\d+$/, "Estimated Value of Collateral should be a number"),
   guarantorName: z.string().nonempty("Guarantor's Name is required"),
   contactInfo: z.string().nonempty("Guarantor's Contact Info is required"),
+  // .regex(/^[+0-9]{1}[0-9\-]{9,14}$/, "Invalid Contact number"),
   guarantorRel: z
     .string()
     .nonempty("Guarantor's Relationship to Applicant is required"),
@@ -39,18 +41,57 @@ const SecurityInfoForm: React.FC<securityInfoFormProps> = ({
   const formData = useSelector((state: RootState) => state.securityinfo);
   console.log(formData);
 
-  const handleChange = (
-    e: React.ChangeEvent<
-      HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
-    >
-  ) => {
-    const { name, value } = e.target;
-    dispatch(updateForm({ [name]: value }));
-  };
-
-  const handleRadioChange = (value: string) => {
+ const handleRadioChange = (name: string, value: string) => {
     dispatch(updateForm({ collateralType: value }));
+    const fieldSchema = z.object({
+      [name]: securityInfoSchema.shape[name as keyof typeof securityInfoSchema.shape],
+    });
+  
+    const result = fieldSchema.safeParse({ [name]: value });
+  
+    setErrors((prevErrors) => {
+      const updatedErrors = { ...prevErrors };
+  
+      if (result.success) {
+      
+        delete updatedErrors[name];
+      } else {
+      
+        updatedErrors[name] = result.error.errors[0]?.message || "Invalid value";
+      }
+  
+      return updatedErrors;
+    });
   };
+  
+
+
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+      const { name, value } = e.target;
+  
+      // setFormData((prev) => ({
+      //   ...prev,
+      //   [name]: value,
+      // }));
+      dispatch(updateForm({ [name]: value }));
+  
+      const fieldSchema = z.object({
+        [name]:
+          securityInfoSchema.shape[name as keyof typeof securityInfoSchema.shape],
+      });
+  
+      const result = fieldSchema.safeParse({ [name]: value });
+  
+      setErrors((prevErrors) => {
+        const updatedErrors = { ...prevErrors };
+  
+        if (result.success) {
+          delete updatedErrors[name];
+        }
+  
+        return updatedErrors;
+      });
+    };
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -69,6 +110,7 @@ const SecurityInfoForm: React.FC<securityInfoFormProps> = ({
     }
 
     console.log("Form submitted successfully:", formData);
+    toast.success(" Security Info Form submitted successfully");
     setActiveTab("security-info");
   };
 
@@ -81,13 +123,13 @@ const SecurityInfoForm: React.FC<securityInfoFormProps> = ({
         >
           <div className="w-full">
             <Label htmlFor="collateralType" className="text-lg  font-normal">
-              Collateral Type (If Any)
+              Collateral Type (If Any) <span className="text-red-500 text-xl">*</span>
             </Label>
 
             <RadioGroup
               name="collateralType"
               value={formData.collateralType}
-              onValueChange={handleRadioChange}
+              onValueChange={(value) => handleRadioChange("collateralType", value)}
               className="py-3 w-full flex flex-col items-start sm:flex-row  sm:items-center justify-between font-normal"
             >
               <div className="flex items-center space-x-5">
@@ -111,7 +153,7 @@ const SecurityInfoForm: React.FC<securityInfoFormProps> = ({
 
           <div className="w-full flex flex-col items-start gap-1">
             <Label htmlFor="collateralDesc" className="text-lg font-normal">
-              Collateral Description
+              Collateral Description <span className="text-red-500 text-xl">*</span>
             </Label>
             <Input
               id="collateralDesc"
@@ -127,7 +169,7 @@ const SecurityInfoForm: React.FC<securityInfoFormProps> = ({
           </div>
           <div className="w-full flex flex-col items-start gap-1">
             <Label htmlFor="estimatedValue" className="text-lg font-normal">
-              Estimated Value of Collateral
+              Estimated Value of Collateral <span className="text-red-500 text-xl">*</span>
             </Label>
             <Input
               id="estimatedValue"
@@ -143,7 +185,7 @@ const SecurityInfoForm: React.FC<securityInfoFormProps> = ({
           </div>
           <div className="w-full flex flex-col items-start gap-1">
             <Label htmlFor="guarantorName" className="text-lg font-normal">
-              Guarantor&apos;s Full Name
+              Guarantor&apos;s Full Name <span className="text-red-500 text-xl">*</span>
             </Label>
             <Input
               id="guarantorName"
@@ -159,7 +201,7 @@ const SecurityInfoForm: React.FC<securityInfoFormProps> = ({
           </div>
           <div className="w-full flex flex-col items-start gap-1">
             <Label htmlFor="contactInfo" className="text-lg font-normal">
-              Guarantor&apos;s Contact Information
+              Guarantor&apos;s Contact Information <span className="text-red-500 text-xl">*</span>
             </Label>
             <Input
               id="contactInfo"
@@ -175,7 +217,7 @@ const SecurityInfoForm: React.FC<securityInfoFormProps> = ({
           </div>
           <div className="w-full flex flex-col items-start gap-1">
             <Label htmlFor="guarantorRel" className="text-lg font-normal">
-              Guarantor&apos;s Relationship to Applicant
+              Guarantor&apos;s Relationship to Applicant <span className="text-red-500 text-xl">*</span>
             </Label>
             <Input
               id="guarantorRel"

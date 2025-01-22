@@ -11,6 +11,7 @@ import { resetSecurityForm } from "@/redux/store/securityInfoSlice";
 import LoanInfoForm from "./LoanInfoForm";
 import PersonalInfoForm from "./PersonalInfoForm";
 import SecurityInfoForm from "./SecurityInfoForm";
+import { toast } from "sonner";
 
 const Confirm = () => {
   const [isSubmit, setIsSubmit] = useState<boolean>(false);
@@ -30,6 +31,8 @@ const Confirm = () => {
     dispatch(completeSubmission(submissionData));
     console.log("Dispatched completeSubmission action.");
     console.log("Form submitted successfully:", submissionData);
+    toast.success("Form submitted successfully");
+
     setIsSubmit(true);
 
     handleReset();

@@ -3,24 +3,28 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import Image from "next/image";
 import React, { useState } from "react";
+import { toast } from "sonner";
 import { z } from "zod";
 
 const lendingFormSchema = z.object({
   fname: z.string().nonempty("First Name is required"),
-  mname: z.string().nonempty("Middle Name is required"),
+  mname: z.string().optional(),
   lname: z.string().nonempty("Last Name is required"),
 
   email: z.string().nonempty("Email is required").email("Invalid email format"),
   phone: z
     .string()
     .nonempty("Phone is required")
-    .regex(/^\+?[0-9]{10,15}$/, "Invalid phone number"),
+    .regex(/^[+0-9]{1}[0-9\-]{9,14}$/, "Invalid phone number"),
 
   streetAddress: z.string().nonempty("Street Address is required"),
 
   city: z.string().nonempty("City is required"),
   state: z.string().nonempty("State is required"),
-  zipCode: z.string().nonempty("ZIP Code is required"),
+  zipCode: z
+    .string()
+    .nonempty("ZIP Code is required")
+    .regex(/^\d+$/, "ZIP Code should be a number"),
 });
 
 const LendingCommunity = () => {
@@ -43,6 +47,23 @@ const LendingCommunity = () => {
       ...prev,
       [name]: value,
     }));
+
+    const fieldSchema = z.object({
+      [name]:
+        lendingFormSchema.shape[name as keyof typeof lendingFormSchema.shape],
+    });
+
+    const result = fieldSchema.safeParse({ [name]: value });
+
+    setErrors((prevErrors) => {
+      const updatedErrors = { ...prevErrors };
+
+      if (result.success) {
+        delete updatedErrors[name];
+      }
+
+      return updatedErrors;
+    });
   };
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
@@ -63,6 +84,7 @@ const LendingCommunity = () => {
 
     setErrors({});
     console.log("Form submitted successfully:", formData);
+    toast.success("Form submitted successfully");
     handleReset();
   };
 
@@ -84,7 +106,9 @@ const LendingCommunity = () => {
     <div className=" mt-[78px] md:mt-[104px]">
       <div className="flex flex-col items-center justify-center md:flex-row w-full">
         <div className="w-full md:w-1/2 flex items-center justify-center bg-[#2563EB] h-[200px] md:h-[600px]">
-        <h1 className="px-5 sm:px-0 text-center text-white font-bold text-3xl sm:text-4xl md:text-5xl">Join Our Lending Community</h1>
+          <h1 className="px-5 sm:px-0 text-center text-white font-bold text-3xl sm:text-4xl md:text-5xl">
+            Join Our Lending Community
+          </h1>
         </div>
         <div className="w-full md:w-1/2 h-[300px] md:h-[600px]">
           <Image
@@ -106,10 +130,10 @@ const LendingCommunity = () => {
             className="flex flex-col items-start gap-6 w-full"
             onSubmit={handleSubmit}
           >
-            <div className="flex flex-col md:flex-row w-full  items-center justify-between gap-5">
+            <div className="flex flex-col md:flex-row w-full  items-start justify-between gap-5">
               <div className="w-full flex flex-col items-start gap-1">
                 <Label htmlFor="fname" className="text-lg font-normal">
-                  First Name
+                  First Name <span className="text-red-500 text-xl">*</span>
                 </Label>
                 <Input
                   id="fname"
@@ -143,7 +167,7 @@ const LendingCommunity = () => {
 
               <div className="w-full flex flex-col items-start gap-1">
                 <Label htmlFor="lname" className="text-lg font-normal">
-                  Last Name
+                  Last Name <span className="text-red-500 text-xl">*</span>
                 </Label>
                 <Input
                   id="lname"
@@ -160,7 +184,7 @@ const LendingCommunity = () => {
             </div>
             <div className="w-full flex flex-col items-start gap-1">
               <Label htmlFor="phone" className="text-lg font-normal">
-                Phone Number
+                Phone Number <span className="text-red-500 text-xl">*</span>
               </Label>
               <Input
                 id="phone"
@@ -176,7 +200,7 @@ const LendingCommunity = () => {
             </div>
             <div className="w-full flex flex-col items-start gap-1">
               <Label htmlFor="email" className="text-lg font-normal">
-                E-mail
+                Email <span className="text-red-500 text-xl">*</span>
               </Label>
               <Input
                 id="email"
@@ -192,7 +216,7 @@ const LendingCommunity = () => {
             </div>
             <div className="w-full flex flex-col items-start gap-1">
               <Label htmlFor="streetAddress" className="text-lg font-normal">
-                Street Address
+                Street Address <span className="text-red-500 text-xl">*</span>
               </Label>
               <Input
                 id="streetAddress"
@@ -208,7 +232,7 @@ const LendingCommunity = () => {
             </div>
             <div className="w-full flex flex-col items-start gap-1">
               <Label htmlFor="city" className="text-lg font-normal">
-                City
+                City <span className="text-red-500 text-xl">*</span>
               </Label>
               <Input
                 id="city"
@@ -224,7 +248,7 @@ const LendingCommunity = () => {
             </div>
             <div className="w-full flex flex-col items-start gap-1">
               <Label htmlFor="state" className="text-lg font-normal">
-                State
+                State <span className="text-red-500 text-xl">*</span>
               </Label>
               <Input
                 id="state"
@@ -240,7 +264,7 @@ const LendingCommunity = () => {
             </div>
             <div className="w-full flex flex-col items-start gap-1">
               <Label htmlFor="zipCode" className="text-lg font-normal">
-                ZIP Code
+                ZIP Code <span className="text-red-500 text-xl">*</span>
               </Label>
               <Input
                 id="zipCode"

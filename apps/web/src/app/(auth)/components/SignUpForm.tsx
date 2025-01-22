@@ -19,13 +19,7 @@ const signUpBaseSchema = z.object({
   mname: z.string(),
   lname: z.string().nonempty("Last Name is required"),
   password: z.string().min(8, "Password must be at least 8 characters long"),
-  //   .regex(/[A-Z]/, "Password must contain at least one uppercase letter")
-  //   .regex(/[a-z]/, "Password must contain at least one lowercase letter")
-  //   .regex(/[0-9]/, "Password must contain at least one number")
-  //   .regex(
-  //     /[@$!%*?&#]/,
-  //     "Password must contain at least one special character (@$!%*?&#)"
-  //   ),
+
   confirmPass: z.string().nonempty("Password should be same"),
   email: z.string().nonempty("Email is required").email("Invalid email format"),
   gender: z.string().nonempty("Gender is required"),
@@ -50,27 +44,28 @@ const SignUpForm = () => {
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
 
- const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
-  
+
     setFormData((prev) => ({
       ...prev,
       [name]: value,
     }));
-  
+
     const fieldSchema = z.object({
-      [name]: signUpBaseSchema.shape[name as keyof typeof signUpBaseSchema.shape],
+      [name]:
+        signUpBaseSchema.shape[name as keyof typeof signUpBaseSchema.shape],
     });
-  
+
     const result = fieldSchema.safeParse({ [name]: value });
-  
+
     setErrors((prevErrors) => {
       const updatedErrors = { ...prevErrors };
-  
+
       if (result.success) {
         delete updatedErrors[name];
       }
-  
+
       return updatedErrors;
     });
   };
@@ -82,18 +77,19 @@ const SignUpForm = () => {
     }));
 
     const fieldSchema = z.object({
-      [name]: signUpBaseSchema.shape[name as keyof typeof signUpBaseSchema.shape],
+      [name]:
+        signUpBaseSchema.shape[name as keyof typeof signUpBaseSchema.shape],
     });
-  
+
     const result = fieldSchema.safeParse({ [name]: value });
-  
+
     setErrors((prevErrors) => {
       const updatedErrors = { ...prevErrors };
-  
+
       if (result.success) {
         delete updatedErrors[name];
       }
-  
+
       return updatedErrors;
     });
   };
@@ -116,20 +112,29 @@ const SignUpForm = () => {
     }
 
     setErrors({});
-    console.log(formData);
+
+    const formattedData = {
+      fullName: formData.mname
+        ? `${formData.fname} ${formData.mname} ${formData.lname}`.trim()
+        : `${formData.fname} ${formData.lname}`.trim(),
+      email: formData.email,
+      password: formData.password,
+      gender: formData.gender,
+    };
+    console.log(formattedData);
     axios
-    .post("http://localhost:5000/auth/register", formData)
-    .then((response: AxiosResponse) => {
-      console.log("Response:", response.data);
-      toast.success("Sign Up Form submitted successfully!");
-      handleReset();
-    })
-    .catch((error: AxiosError) => {
-      console.error("Error:", error.response?.data || error.message);
-      // toast.error(
-      //   error.response?.data?.message || "An error occurred. Please try again."
-      // );
-    });
+      .post("http://localhost:5000/auth/register", formattedData)
+      .then((response: AxiosResponse) => {
+        console.log("Response:", response.data);
+        toast.success("Sign Up Form submitted successfully!");
+        handleReset();
+      })
+      .catch((error: AxiosError) => {
+        console.error("Error:", error.response?.data || error.message);
+        // toast.error(
+        //   error.response?.data?.message || "An error occurred. Please try again."
+        // );
+      });
 
     handleReset();
   };
@@ -258,7 +263,7 @@ const SignUpForm = () => {
           <Label htmlFor="gender" className="text-lg  font-normal">
             Select Your Gender <span className="text-red-500 text-xl">*</span>
           </Label>
-          
+
           <Select
             name="gender"
             value={formData.gender}
@@ -275,7 +280,7 @@ const SignUpForm = () => {
               </SelectGroup>
             </SelectContent>
           </Select>
-         
+
           {errors.gender && (
             <p className="text-red-500 text-sm">{errors.gender}</p>
           )}

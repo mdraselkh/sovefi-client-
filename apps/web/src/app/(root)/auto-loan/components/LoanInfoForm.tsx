@@ -14,6 +14,7 @@ import { RootState } from "@/redux/store";
 import { updateForm } from "@/redux/store/loanFormSlice";
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import { toast } from "sonner";
 import { z } from "zod";
 
 type TabName = "personal-info" | "loan-info" | "security-info" | "confirm";
@@ -50,22 +51,84 @@ const LoanInfoForm: React.FC<LoanInfoFormProps> = ({
     setIsMounted(true);
   }, []);
 
-  const handleChange = (
-    e: React.ChangeEvent<
-      HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
-    >
-  ) => {
-    const { name, value } = e.target;
-    dispatch(updateForm({ [name]: value }));
-  };
 
-  const handleSelectChange = (name: string, value: string) => {
-    dispatch(updateForm({ [name]: value }));
-  };
 
-  const handleRadioChange = (value: string) => {
+  const handleRadioChange = (name: string, value: string) => {
     dispatch(updateForm({ paymentMethod: value }));
+    const fieldSchema = z.object({
+      [name]: loanInfoSchema.shape[name as keyof typeof loanInfoSchema.shape],
+    });
+  
+    const result = fieldSchema.safeParse({ [name]: value });
+  
+    setErrors((prevErrors) => {
+      const updatedErrors = { ...prevErrors };
+  
+      if (result.success) {
+      
+        delete updatedErrors[name];
+      } else {
+      
+        updatedErrors[name] = result.error.errors[0]?.message || "Invalid value";
+      }
+  
+      return updatedErrors;
+    });
   };
+  
+
+
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+      const { name, value } = e.target;
+  
+      // setFormData((prev) => ({
+      //   ...prev,
+      //   [name]: value,
+      // }));
+      dispatch(updateForm({ [name]: value }));
+  
+      const fieldSchema = z.object({
+        [name]:
+          loanInfoSchema.shape[name as keyof typeof loanInfoSchema.shape],
+      });
+  
+      const result = fieldSchema.safeParse({ [name]: value });
+  
+      setErrors((prevErrors) => {
+        const updatedErrors = { ...prevErrors };
+  
+        if (result.success) {
+          delete updatedErrors[name];
+        }
+  
+        return updatedErrors;
+      });
+    };
+  
+    const handleSelectChange = (name: string, value: string) => {
+      // setFormData((prev) => ({
+      //   ...prev,
+      //   [name]: value,
+      // }));
+      dispatch(updateForm({ [name]: value }));
+  
+      const fieldSchema = z.object({
+        [name]:
+          loanInfoSchema.shape[name as keyof typeof loanInfoSchema.shape],
+      });
+  
+      const result = fieldSchema.safeParse({ [name]: value });
+  
+      setErrors((prevErrors) => {
+        const updatedErrors = { ...prevErrors };
+  
+        if (result.success) {
+          delete updatedErrors[name];
+        }
+  
+        return updatedErrors;
+      });
+    };
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -84,6 +147,7 @@ const LoanInfoForm: React.FC<LoanInfoFormProps> = ({
     }
 
     console.log("Form submitted successfully:", formData);
+    toast.success('LoanInfo Form submitted successfully');
     setActiveTab("loan-info");
   };
 
@@ -100,7 +164,7 @@ const LoanInfoForm: React.FC<LoanInfoFormProps> = ({
         >
           <div className="w-full flex flex-col items-start gap-1">
             <Label htmlFor="applicationType" className="text-lg  font-normal">
-              Application Type
+              Application Type <span className="text-red-500 text-xl">*</span>
             </Label>
             <Select
               name="applicationType"
@@ -123,10 +187,10 @@ const LoanInfoForm: React.FC<LoanInfoFormProps> = ({
               <p className="text-red-500 text-sm">{errors.applicationType}</p>
             )}
           </div>
-          <div className="flex flex-col md:flex-row w-full  items-center justify-between gap-6  md:gap-10">
+          <div className="flex flex-col md:flex-row w-full  items-start justify-between gap-6  md:gap-10">
             <div className="w-full flex flex-col items-start gap-1">
               <Label htmlFor="loanAmount" className="text-lg  font-normal">
-                Loan Amount
+                Loan Amount <span className="text-red-500 text-xl">*</span>
               </Label>
               <Input
                 id="loan-amount"
@@ -143,7 +207,7 @@ const LoanInfoForm: React.FC<LoanInfoFormProps> = ({
 
             <div className="w-full flex flex-col items-start gap-1">
               <Label htmlFor="loanTerm" className="text-lg  font-normal">
-                Loan Term
+                Loan Term <span className="text-red-500 text-xl">*</span>
               </Label>
               <Select
                 name="loanTerm"
@@ -169,10 +233,10 @@ const LoanInfoForm: React.FC<LoanInfoFormProps> = ({
               )}
             </div>
           </div>
-          <div className="flex flex-col md:flex-row w-full  items-center justify-between gap-6 md:gap-10">
+          <div className="flex flex-col md:flex-row w-full  items-start justify-between gap-6 md:gap-10">
             <div className="w-full flex flex-col items-start gap-1">
               <Label htmlFor="rateType" className="text-lg font-normal">
-                Preferred Interest Rate Type
+                Preferred Interest Rate Type <span className="text-red-500 text-xl">*</span>
               </Label>
               <Input
                 id="rateType"
@@ -189,7 +253,7 @@ const LoanInfoForm: React.FC<LoanInfoFormProps> = ({
             </div>
             <div className="w-full flex flex-col items-start gap-1">
               <Label htmlFor="loanPurpose" className="text-lg  font-normal">
-                Primary Loan Purpose
+                Primary Loan Purpose <span className="text-red-500 text-xl">*</span>
               </Label>
               <Select
                 name="loanPurpose"
@@ -223,7 +287,7 @@ const LoanInfoForm: React.FC<LoanInfoFormProps> = ({
 
           <div className="w-full flex flex-col items-start gap-1">
             <Label htmlFor="source" className="text-lg  font-normal">
-              How Did You Hear About Us?
+              How Did You Hear About Us? <span className="text-red-500 text-xl">*</span>
             </Label>
             <Select
               name="source"
@@ -248,12 +312,12 @@ const LoanInfoForm: React.FC<LoanInfoFormProps> = ({
 
           <div className="w-full flex flex-col items-start gap-1">
             <Label htmlFor="paymentMethod" className="text-lg  font-normal">
-              Payment Method
+              Payment Method <span className="text-red-500 text-xl">*</span>
             </Label>
             <RadioGroup
               name="paymentMethod"
               value={formData.paymentMethod}
-              onValueChange={handleRadioChange}
+              onValueChange={(value) => handleRadioChange("paymentMethod", value)}
               className="py-3  w-full flex items-start gap-10 sm:gap-16"
             >
               <div className="flex items-center space-x-5">
