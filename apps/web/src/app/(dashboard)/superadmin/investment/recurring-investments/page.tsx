@@ -1,4 +1,5 @@
 'use client';
+import Image from 'next/image';
 import React from 'react';
 
 const Page = () => {
@@ -21,6 +22,33 @@ const Page = () => {
       <h1 className="text-black text-xl font-semibold text-left">
         Recurring Investments
       </h1>
+      <div className='flex items-end w-full justify-end'>
+        <div className='flex items-center justify-between gap-3'>
+            <div className='flex items-start gap-3 px-2 py-2 border rounded-md'>
+                <Image src='/search.png' alt='icon' width={20} height={20} />
+                <input
+                id='search'
+                name='search'
+                type='text'
+                placeholder='Search'
+                className='bg-transparent focus:outline-none'
+                />
+
+            </div>
+            <div className='flex gap-3 px-2 py-2 border rounded-md'>
+                <Image src='/filter.svg' alt='icon' width={20} height={20} />
+                <button>Filters</button>
+
+            </div>
+            <div className='flex gap-3 px-2 py-2 border rounded-md'>
+                <Image src='/send.svg' alt='icon' width={20} height={20} />
+                <button>Send a Bill</button>
+
+            </div>
+
+        </div>
+
+      </div>
 
       <div className="overflow-x-auto mt-10 border rounded-xl border-[#64748B]">
         <table className="min-w-full table-auto">

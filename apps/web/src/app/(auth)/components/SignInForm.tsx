@@ -1,6 +1,7 @@
 "use client";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import axios from "axios";
 import Link from "next/link";
 import React, { useState } from "react";
 import { toast } from "sonner";
@@ -71,6 +72,25 @@ const SignInForm = () => {
     console.log("Form submitted successfully:", formData);
     toast.success("You have successfully logged in!");
     handleReset();
+
+    // axios
+    // .post('http://localhost:5000/auth/login', formData)
+    // .then((response) => {
+    //   if (response.data.success) {
+    //     toast.success("You have successfully logged in!");
+
+    //     console.log("Login successful:", response.data);
+    //     handleReset();
+    //   } else {
+     
+    //     toast.error(response.data.message || "Login failed");
+    //   }
+    // })
+    // .catch((error) => {
+     
+    //   console.error("Error during login:", error);
+    //   toast.error("An error occurred. Please try again.");
+    // });
   };
 
   const handleReset = () => {

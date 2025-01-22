@@ -12,7 +12,8 @@ import {
 import React, { useState } from "react";
 import { toast } from "sonner";
 import { z } from "zod";
-import axios, { AxiosResponse, AxiosError } from "axios";
+import { AxiosResponse, AxiosError } from "axios";
+import axiosInstance from "@/lib/axiosInstance";
 
 const signUpBaseSchema = z.object({
   fname: z.string().nonempty("First Name is required"),
@@ -122,8 +123,8 @@ const SignUpForm = () => {
       gender: formData.gender,
     };
     console.log(formattedData);
-    axios
-      .post("http://localhost:5000/auth/register", formattedData)
+    axiosInstance
+      .post("/auth/register", formattedData)
       .then((response: AxiosResponse) => {
         console.log("Response:", response.data);
         toast.success("Sign Up Form submitted successfully!");
@@ -131,9 +132,7 @@ const SignUpForm = () => {
       })
       .catch((error: AxiosError) => {
         console.error("Error:", error.response?.data || error.message);
-        // toast.error(
-        //   error.response?.data?.message || "An error occurred. Please try again."
-        // );
+       toast.error("Something went wrong");
       });
 
     handleReset();
@@ -274,9 +273,9 @@ const SignUpForm = () => {
             </SelectTrigger>
             <SelectContent>
               <SelectGroup>
-                <SelectItem value="male">Male</SelectItem>
-                <SelectItem value="female">Female</SelectItem>
-                <SelectItem value="other">Other</SelectItem>
+                <SelectItem value="Male">Male</SelectItem>
+                <SelectItem value="Female">Female</SelectItem>
+                <SelectItem value="Other">Other</SelectItem>
               </SelectGroup>
             </SelectContent>
           </Select>

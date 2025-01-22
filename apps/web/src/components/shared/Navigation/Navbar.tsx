@@ -82,7 +82,7 @@ const Navbar = () => {
 
   return (
     <div
-      className="fixed  top-0 right-0 left-0  bg-white shadow-sm z-50 py-1 px-5"
+      className="fixed  top-0 right-0 left-0  bg-white shadow-sm z-50 py-1 px-5 h-28"
       style={{
         width: "calc(100vw - var(--removed-body-scroll-bar-size))",
       }}
@@ -96,7 +96,7 @@ const Navbar = () => {
               alt="Sovefi Logo"
               width={220}
               height={100}
-              className="object-contain w-full h-full"
+              className="object-cover w-[150px] md:w-[220px] p-1 h-full"
             />
           </Link>
         </div>
