@@ -18,10 +18,6 @@ import { LoginDto } from './dto/login.dto';
 import { JwtAuthGuard } from './guards/jwt-auth-guard';
 import { VerifyEmailDto } from './dto/verify-email.dto';
 import { UserEntity } from './entities/user.entity';
-import { RolesGuard } from './roles.guard';
-import { Roles } from './roles.decorator';
-import { CreateAdminDto } from './dto/create-admin.dto';
-import { Role } from '@prisma/client';
 
 @ApiTags('auth')
 @Controller('auth')
@@ -39,8 +35,8 @@ export class AuthController {
     description: 'User successfully registered',
     type: UserEntity,
   })
-  async register(@Body() registerDto: RegisterDto, @Request() req) {
-    return this.authService.register(registerDto, req.user);
+  async register(@Body() registerDto: RegisterDto) {
+    return this.authService.register(registerDto);
   }
 
   @Post('verify-email')
@@ -67,31 +63,5 @@ export class AuthController {
   @ApiOperation({ summary: 'Get user profile' })
   getProfile(@Request() req) {
     return req.user;
-  }
-
-  @Post('create-admin')
-  @UseGuards(JwtAuthGuard, RolesGuard)
-  @Roles(Role.SUPERADMIN)
-  @ApiOperation({
-    summary: 'Create a new admin account',
-    description:
-      'Only superadmin can create admin accounts. Requires a valid JWT token with SUPERADMIN role.',
-  })
-  @ApiResponse({
-    status: 201,
-    description: 'Admin account successfully created',
-    type: UserEntity,
-  })
-  @ApiResponse({
-    status: 401,
-    description: 'Unauthorized: Only superadmin can create admin accounts',
-  })
-  @ApiResponse({
-    status: 409,
-    description: 'Conflict: User with this email already exists',
-  })
-  @ApiBearerAuth()
-  async createAdmin(@Body() createAdminDto: CreateAdminDto, @Request() req) {
-    return this.authService.createAdminBySuper(createAdminDto, req.user);
   }
 }

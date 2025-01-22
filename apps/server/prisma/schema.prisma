@@ -14,10 +14,9 @@ enum Gender {
 }
 
 enum Role {
-  ADMIN
   SUPERADMIN
-  BUYER
-  SELLER
+  BORROWER
+  LENDER
 }
 
 
@@ -29,6 +28,7 @@ model User {
   expiresAt         DateTime?
   otp               String?   @db.VarChar(6)
   role              Role
+  gender            Gender
   createdAt         DateTime  @default(now())
   updatedAt         DateTime  @updatedAt
   verified          Boolean   @default(false)

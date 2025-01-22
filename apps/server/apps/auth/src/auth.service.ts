@@ -21,7 +21,6 @@ import {
 import { UserEntity } from './entities/user.entity';
 import { Role } from '@prisma/client';
 import { ConfigService } from '@nestjs/config';
-import { CreateAdminDto } from './dto/create-admin.dto';
 import { PrismaService } from '@app/prisma';
 
 @Injectable()
@@ -35,21 +34,8 @@ export class AuthService {
     private configService: ConfigService,
   ) {}
 
-  async register(
-    registerDto: RegisterDto,
-    currentUser?: UserEntity,
-  ): Promise<UserEntity> {
-    const { email, password, role = Role.BUYER } = registerDto;
-
-    // Check if attempting to create an admin user
-    if (role === Role.ADMIN) {
-      // Ensure only superadmin can create admin users
-      if (!currentUser || currentUser.role !== Role.SUPERADMIN) {
-        throw new UnauthorizedException(
-          'Only superadmin can create admin users',
-        );
-      }
-    }
+  async register(registerDto: RegisterDto): Promise<UserEntity> {
+    const { email, password, role = Role.LENDER, gender } = registerDto;
 
     try {
       // Check if user already exists
@@ -73,6 +59,7 @@ export class AuthService {
           email,
           password: hashedPassword,
           role: role,
+          gender,
           verified: false,
           verificationToken,
         },
@@ -93,8 +80,10 @@ export class AuthService {
         verificationToken: user.verificationToken,
       };
     } catch (error) {
-      this.logger.error(`Registration error: ${error.message}`);
-      throw error;
+      throw new BadRequestException(
+        console.log(error),
+        error?.meta?.cause || error?.message || 'Registration failed',
+      );
     }
   }
 
@@ -301,53 +290,5 @@ export class AuthService {
       secret: this.configService.get('JWT_REFRESH_SECRET'),
       expiresIn: '7d',
     });
-  }
-  async createAdminBySuper(
-    createAdminDto: CreateAdminDto,
-    currentUser: UserEntity,
-  ): Promise<UserEntity> {
-    // Ensure only superadmin can create admin users
-    if (currentUser.role !== Role.SUPERADMIN) {
-      throw new UnauthorizedException('Only superadmin can create admin users');
-    }
-
-    const { email, password } = createAdminDto;
-
-    try {
-      // Check if user already exists
-      const existingUser = await this.prisma.user.findUnique({
-        where: { email },
-      });
-
-      if (existingUser) {
-        throw new ConflictException('User with this email already exists');
-      }
-
-      // Hash password
-      const hashedPassword = await bcrypt.hash(password, 10);
-
-      // Create admin user
-      const admin = await this.prisma.user.create({
-        data: {
-          email,
-          password: hashedPassword,
-          role: Role.ADMIN,
-          verified: true, // Admins are verified by default
-        },
-      });
-
-      return {
-        id: admin.id,
-        email: admin.email,
-        password: admin.password,
-        role: admin.role,
-        createdAt: admin.createdAt,
-        updatedAt: admin.updatedAt,
-        verified: admin.verified,
-      };
-    } catch (error) {
-      this.logger.error(`Admin creation error: ${error.message}`);
-      throw error;
-    }
   }
 }

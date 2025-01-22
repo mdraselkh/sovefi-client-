@@ -6,7 +6,7 @@ import {
   IsEnum,
 } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
-import { Role } from '@prisma/client';
+import { Gender, Role } from '@prisma/client';
 
 export class RegisterDto {
   @ApiProperty({ example: 'john@example.com' })
@@ -25,7 +25,12 @@ export class RegisterDto {
   @IsNotEmpty()
   fullName: string;
 
-  @ApiProperty({ enum: Role, example: Role.BUYER, default: Role.BUYER })
+  @ApiProperty({ enum: Role, example: Role.LENDER, default: Role.LENDER })
   @IsEnum(Role)
   role: Role;
+
+  @ApiProperty({ example: 'gender' })
+  @IsString()
+  @IsNotEmpty()
+  gender: Gender;
 }
