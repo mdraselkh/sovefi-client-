@@ -12,6 +12,7 @@ import {
 import React, { useState } from "react";
 import { toast } from "sonner";
 import { z } from "zod";
+import axios, { AxiosResponse, AxiosError } from "axios";
 
 const signUpBaseSchema = z.object({
   fname: z.string().nonempty("First Name is required"),
@@ -115,8 +116,20 @@ const SignUpForm = () => {
     }
 
     setErrors({});
-    console.log("Form submitted successfully:", formData);
-    toast.success("Sign Up Form submitted successfully");
+    console.log(formData);
+    axios
+    .post("http://localhost:5000/auth/register", formData)
+    .then((response: AxiosResponse) => {
+      console.log("Response:", response.data);
+      toast.success("Sign Up Form submitted successfully!");
+      handleReset();
+    })
+    .catch((error: AxiosError) => {
+      console.error("Error:", error.response?.data || error.message);
+      // toast.error(
+      //   error.response?.data?.message || "An error occurred. Please try again."
+      // );
+    });
 
     handleReset();
   };
@@ -139,7 +152,7 @@ const SignUpForm = () => {
         className="flex flex-col items-start gap-6 w-full"
         onSubmit={handleSubmit}
       >
-        <div className="flex flex-col md:flex-row w-full  items-center justify-between gap-5">
+        <div className="flex flex-col md:flex-row w-full  items-start justify-between gap-5">
           <div className="w-full flex flex-col items-start gap-1">
             <Label htmlFor="fname" className="text-lg font-normal">
               First Name <span className="text-red-500 text-xl">*</span>
@@ -207,7 +220,7 @@ const SignUpForm = () => {
             <p className="text-red-500 text-sm">{errors.email}</p>
           )}
         </div>
-        <div className="flex flex-col md:flex-row w-full  items-center justify-between gap-5">
+        <div className="flex flex-col md:flex-row w-full  items-start justify-between gap-5">
           <div className="w-full flex flex-col items-start gap-1">
             <Label htmlFor="password" className="text-lg font-normal">
               Create Password <span className="text-red-500 text-xl">*</span>
@@ -251,7 +264,7 @@ const SignUpForm = () => {
             value={formData.gender}
             onValueChange={(value) => handleSelectChange("gender", value)}
           >
-            <SelectTrigger className="w-full py-6 static">
+            <SelectTrigger className="w-full py-6">
               <SelectValue placeholder="Select Here" />
             </SelectTrigger>
             <SelectContent>
@@ -262,6 +275,7 @@ const SignUpForm = () => {
               </SelectGroup>
             </SelectContent>
           </Select>
+         
           {errors.gender && (
             <p className="text-red-500 text-sm">{errors.gender}</p>
           )}

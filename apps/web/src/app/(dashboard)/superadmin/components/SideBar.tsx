@@ -63,17 +63,17 @@ const SideBar: React.FC = () => {
         {
           id: 52,
           title: "Approved Application",
-          path: "/superadmin/approved-application",
+          path: "/superadmin/investment/approved-application",
         },
         {
           id: 53,
           title: "Balances",
-          path: "/superadmin/balances",
+          path: "/superadmin/investment/balances",
         },
         {
           id: 54,
           title: "Recurring Investments",
-          path: "/superadmin/recurring-investments",
+          path: "/superadmin/investment/recurring-investments",
         },
       ],
     },

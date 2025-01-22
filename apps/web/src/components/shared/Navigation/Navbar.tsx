@@ -81,18 +81,22 @@ const Navbar = () => {
   ];
 
   return (
-    <div className="fixed top-0 w-full py-1 px-5  bg-white shadow-sm z-50">
-      <nav className="container mx-auto flex items-center justify-between w-full">
+    <div
+      className="fixed  top-0 right-0 left-0  bg-white shadow-sm z-50 py-1 px-5"
+      style={{
+        width: "calc(100vw - var(--removed-body-scroll-bar-size))",
+      }}
+    >
+      <nav className="container mx-auto flex items-center justify-between">
         {/* Logo */}
         <div className="flex items-start w-[150px] md:w-[220px]">
-          <Link href="/" >
+          <Link href="/">
             <Image
               src="/sovefi.png"
               alt="Sovefi Logo"
               width={220}
               height={100}
               className="object-contain w-full h-full"
-              
             />
           </Link>
         </div>
