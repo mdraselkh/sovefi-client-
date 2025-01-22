@@ -19,7 +19,36 @@ enum Role {
   LENDER
 }
 
+enum LoanApplication {
+  Individual
+  Joint
+}
 
+enum LoanTerm {
+  Daily
+  Weekly
+  Monthly
+  Annually
+}
+
+enum HowHear {
+  Website
+  Facebook
+  Other
+}
+
+enum MaritialState {
+  Single
+  Married
+  Other
+}
+
+enum CollateralType {
+    Property
+    Vehicle
+    SavingsInvestment
+    Other
+}
 
 model User {
   id                Int       @id @default(autoincrement())
@@ -38,4 +67,68 @@ model User {
 
 
   @@map("users")
+}
+
+model Tickets {
+  id            Int         @id   @default(autoincrement())
+  name          String
+  email         String
+  subject       String
+  description   String
+  senderId      Int   
+        
+  @@map("ticket")
+}
+
+model Loan {
+  id            Int               @id  @default(autoincrement())
+  applicationType       LoanApplication
+  amount                Float
+  term                  LoanTerm 
+  interest              Float
+  purpose               String
+  hearAboutUs           HowHear
+
+  personaInfo           PersonalInformation?    @relation("personalInfo")
+  securityInfo          SecurityInfo?           @relation("securityInfo")  
+
+  @@map("loan")
+}
+
+model PersonalInformation {
+  id                    Int     @id   @default(autoincrement())
+  fullName              String  
+  email                 String
+  dateOfBirth           DateTime
+  phone                 Int
+  maritialState         MaritialState
+  address               String
+  streetAddress         String
+  city                  String
+  zipCode               Int
+  livedInAddress        Int
+  presentEmployer       String
+  occupation            String
+  monthlyIncome         Float
+  yearlyIncome          Float
+
+  loanId                Int     @unique
+  loan                  Loan    @relation("personalInfo",fields: [loanId],references: [id])
+
+  @@map("loanInformation")
+}
+
+model SecurityInfo {
+  id                        Int             @id   @default(autoincrement())
+  collateralType            CollateralType
+  collateralDescription     String
+  estimatedValue            String
+  guarantorsName            String
+  guarantorsContact         String
+  guarantorsRelationship    String
+
+  loanId                    Int             @unique
+  loan                      Loan            @relation("securityInfo",fields: [loanId],references: [id])
+
+  @@map("securityInfo")
 }
