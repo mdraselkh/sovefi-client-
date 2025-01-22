@@ -1,7 +1,6 @@
 "use client";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import axios from "axios";
 import Link from "next/link";
 import React, { useState } from "react";
 import { toast } from "sonner";
