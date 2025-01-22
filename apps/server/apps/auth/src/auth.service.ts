@@ -6,22 +6,22 @@ import {
   Logger,
 } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
-import { RegisterDto } from './dto/register.dto';
-import { LoginDto } from './dto/login.dto';
-import { VerifyEmailDto } from './dto/verify-email.dto';
-import { PasswordResetDto } from './dto/password-reset.dto';
 import * as bcrypt from 'bcrypt';
 import * as crypto from 'crypto';
-import { EmailService } from './services/email.service';
-import {
-  LoginResponseEntity,
-  VerificationEntity,
-  PasswordResetEntity,
-} from './entities/auth.entity';
-import { UserEntity } from './entities/user.entity';
 import { Role } from '@prisma/client';
 import { ConfigService } from '@nestjs/config';
 import { PrismaService } from '@app/prisma';
+import { EmailService } from './services/email.service';
+import { UserEntity } from './entities/user.entity';
+import {
+  LoginResponseEntity,
+  PasswordResetEntity,
+  VerificationEntity,
+} from './entities/auth.entity';
+import { VerifyEmailDto } from './dto/verify-email.dto';
+import { LoginDto } from './dto/login.dto';
+import { RegisterDto } from './dto/register.dto';
+import { PasswordResetDto } from './dto/password-reset.dto';
 
 @Injectable()
 export class AuthService {
