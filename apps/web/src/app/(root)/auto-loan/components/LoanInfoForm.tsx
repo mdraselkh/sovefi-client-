@@ -172,6 +172,7 @@ const LoanInfoForm: React.FC<LoanInfoFormProps> = ({
               onValueChange={(value) =>
                 handleSelectChange("applicationType", value)
               }
+              disabled={activeTab === 'confirm'}
             >
               <SelectTrigger className="w-full py-6">
                 <SelectValue placeholder="Select application type" />
@@ -199,6 +200,7 @@ const LoanInfoForm: React.FC<LoanInfoFormProps> = ({
                 onChange={handleChange}
                 placeholder="Type Here"
                 className="w-full  py-6 "
+                readOnly
               />
               {errors.loanAmount && (
                 <p className="text-red-500 text-sm">{errors.loanAmount}</p>
@@ -213,6 +215,8 @@ const LoanInfoForm: React.FC<LoanInfoFormProps> = ({
                 name="loanTerm"
                 value={formData.loanTerm}
                 onValueChange={(value) => handleSelectChange("loanTerm", value)}
+              disabled={activeTab === 'confirm'}
+
               >
                 <SelectTrigger className="w-full  py-6 ">
                   <SelectValue placeholder="Select Term" />
@@ -245,6 +249,7 @@ const LoanInfoForm: React.FC<LoanInfoFormProps> = ({
                 onChange={handleChange}
                 placeholder="Type Rate"
                 className="w-full  py-6 "
+                readOnly
               />
 
               {errors.rateType && (
@@ -261,6 +266,8 @@ const LoanInfoForm: React.FC<LoanInfoFormProps> = ({
                 onValueChange={(value) =>
                   handleSelectChange("loanPurpose", value)
                 }
+              disabled={activeTab === 'confirm'}
+
               >
                 <SelectTrigger className="w-full py-6">
                   <SelectValue placeholder="Type Purpose" />
@@ -293,6 +300,8 @@ const LoanInfoForm: React.FC<LoanInfoFormProps> = ({
               name="source"
               value={formData.source}
               onValueChange={(value) => handleSelectChange("source", value)}
+              disabled={activeTab === 'confirm'}
+
             >
               <SelectTrigger className="w-full py-6">
                 <SelectValue placeholder="Select" />
@@ -319,6 +328,8 @@ const LoanInfoForm: React.FC<LoanInfoFormProps> = ({
               value={formData.paymentMethod}
               onValueChange={(value) => handleRadioChange("paymentMethod", value)}
               className="py-3  w-full flex items-start gap-10 sm:gap-16"
+              disabled={activeTab === 'confirm'}
+
             >
               <div className="flex items-center space-x-5">
                 <RadioGroupItem value="autopay" id="autopay" />

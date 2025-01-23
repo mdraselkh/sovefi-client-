@@ -37,12 +37,12 @@ const Page = () => {
             </div>
             <div className='flex gap-3 px-2 py-2 border rounded-md'>
                 <Image src='/filter.svg' alt='icon' width={20} height={20} />
-                <button>Filters</button>
+                <button className='text-[#64748B]'>Filters</button>
 
             </div>
             <div className='flex gap-3 px-2 py-2 border rounded-md'>
                 <Image src='/send.svg' alt='icon' width={20} height={20} />
-                <button>Send a Bill</button>
+                <button className='text-[#64748B]'>Send a Bill</button>
 
             </div>
 

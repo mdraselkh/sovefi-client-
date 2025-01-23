@@ -1,9 +1,12 @@
 "use client";
 import { Button } from "@/components/ui/button";
+import { RootState } from "@/redux/store";
+import { logout } from "@/redux/store/userSlice";
 import { Menu, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import React, { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 
 interface MenuItem {
   id: number;
@@ -14,13 +17,19 @@ interface MenuItem {
 interface MenuChild {
   id: number;
   name: string;
-  link: string;
+  link?: string;
+  onClick?: () => void;
   description?: string;
 }
 
 const Navbar = () => {
   const [activeItem, setActiveItem] = useState<number | null>(null);
   const [menuOpen, setMenuOpen] = useState<boolean>(false);
+  const dispatch = useDispatch();
+  const user = useSelector((state: RootState) => state.user.user);
+  const isAuthenticated = useSelector(
+    (state: RootState) => state.user.isAuthenticated
+  );
 
   const menuItems: MenuItem[] = [
     {
@@ -65,38 +74,55 @@ const Navbar = () => {
     {
       id: 3,
       name: "Account",
-      children: [
-        {
-          id: 31,
-          name: "Sign In",
-          link: "/sign-in",
-        },
-        {
-          id: 32,
-          name: "Sign Up",
-          link: "/sign-up",
-        },
-      ],
+      children: isAuthenticated
+        ? [
+            {
+              id: 31,
+              name: "Profile",
+              link: "/profile",
+            },
+            {
+              id: 32,
+              name: "Logout",
+              onClick: () => dispatch(logout()),
+            },
+          ]
+        : [
+            {
+              id: 33,
+              name: "Sign In",
+              link: "/sign-in",
+            },
+            {
+              id: 34,
+              name: "Sign Up",
+              link: "/sign-up",
+            },
+          ],
     },
   ];
 
+  const getUserInitials = (email: string) => {
+    return email.slice(0, 2).toUpperCase();
+  };
+
   return (
     <div
-      className="fixed  top-0 right-0 left-0  bg-white shadow-sm z-50 py-1 px-5 h-28"
+      className="fixed top-0 right-0 left-0 bg-white shadow-sm z-50 py-1 px-5 h-28"
       style={{
         width: "calc(100vw - var(--removed-body-scroll-bar-size))",
       }}
     >
       <nav className="container mx-auto flex items-center justify-between">
         {/* Logo */}
-        <div className="flex items-start w-[150px] md:w-[220px]">
+        <div className="flex items-start justify-center py-2">
           <Link href="/">
             <Image
-              src="/sovefi.png"
+              src="/sovefi_navlogo.png"
               alt="Sovefi Logo"
               width={220}
               height={100}
-              className="object-cover w-[150px] md:w-[220px] p-1 h-full"
+              className="object-contain w-[150px] md:w-[220px] p-2 h-auto"
             />
           </Link>
         </div>
@@ -129,10 +155,10 @@ const Navbar = () => {
                 <span
                   className={`hover:text-text-blue py-1 ${item.name === "Account" && "pl-6"} transition-all duration-300 ease-in-out`}
                 >
-                  {item.name}
+                  {item?.name === "Account" && isAuthenticated ? "" : item.name}
                 </span>
                 {item.children &&
-                  item.name !== "Account" &&
+                  item?.name !== "Account" &&
                   (activeItem === item.id ? (
                     <Image
                       src="/arrow-up.png"
@@ -150,7 +176,7 @@ const Navbar = () => {
                       className="object-cover transition-all duration-300"
                     />
                   ))}
-                {item.name === "Account" && (
+                {item?.name === "Account" && !isAuthenticated && (
                   <div className="w-[30px] h-[30px]">
                     <Image
                       src="/account.png"
@@ -161,6 +187,11 @@ const Navbar = () => {
                       priority
                     />
                   </div>
+                )}
+                {item?.name === "Account" && isAuthenticated && (
+                  <span className="rounded-full bg-gray-500 text-white w-14 h-14 flex items-center justify-center p-1">
+                    {user?.email ? getUserInitials(user.email) : "SO"}
+                  </span>
                 )}
               </span>
 
@@ -174,20 +205,29 @@ const Navbar = () => {
                   } bg-white border border-gray-100 shadow-lg px-2 flex flex-col items-start transition-all duration-300 ease-in-out`}
                 >
                   {item.children.map((child) => (
-                    <Link
+                    <div
                       key={child.id}
-                      href={child.link}
-                      className="w-full hover:bg-gray-100 py-1 rounded-md px-6 transition-all duration-300"
+                      className="w-full  hover:bg-gray-100 py-1 rounded-md px-6 transition-all duration-300"
                     >
-                      <p className="text-lg text-[#5E6670] hover:text-[#2563EB] font-semibold">
-                        {child.name}
-                      </p>
-                      {child.description && (
-                        <p className="mt-1 text-xs text-text-gray ">
-                          {child.description}
-                        </p>
+                      {child.link ? (
+                        <Link href={child.link} className="w-full">
+                          <p className="text-lg text-[#5E6670] hover:text-[#2563EB] font-semibold">
+                            {child.name}
+                          </p>
+                          {child.description && (
+                            <p className="mt-1 text-xs text-text-gray ">
+                              {child.description}
+                            </p>
+                          )}
+                        </Link>
+                      ) : (
+                        <button onClick={child.onClick} className="w-full">
+                          <p className="text-lg text-left text-[#5E6670] hover:text-[#2563EB] font-semibold">
+                            {child.name}
+                          </p>
+                        </button>
                       )}
-                    </Link>
+                    </div>
                   ))}
                 </div>
               )}
@@ -203,15 +243,6 @@ const Navbar = () => {
                 Apply Now
               </Button>
             </Link>
-            {/* <button >
-              <Image
-                src="/lightMode.png"
-                alt="arrow"
-                width={40}
-                height={40}
-                className="object-cover"
-              />
-            </button> */}
           </div>
         </div>
 
@@ -267,7 +298,7 @@ const Navbar = () => {
                     {item.children.map((child) => (
                       <Link
                         key={child.id}
-                        href={child.link}
+                        href={child.link || "#"}
                         className="block py-1 hover:text-text-blue text-base font-normal"
                         onClick={() => setMenuOpen(false)}
                       >

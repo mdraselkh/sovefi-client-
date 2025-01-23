@@ -3,10 +3,14 @@
 import { Toaster } from "sonner";
 import "./globals.css";
 import Head from "next/head";
-import Navbar from "@/components/shared/Navigation/Navbar";
+// import Navbar from "@/components/shared/Navigation/Navbar";
 import Footer from "@/components/shared/Navigation/Footer";
 import { Providers } from "./provider/providers";
 import { usePathname } from "next/navigation";
+import dynamic from "next/dynamic";
+
+const Navbar = dynamic(() => import('@/components/shared/Navigation/Navbar'), { ssr: false });
+
 
 // export const metadata: Metadata = {
 //   title: "Sovefi",

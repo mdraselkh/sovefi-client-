@@ -33,7 +33,7 @@ const SignInPage = () => {
             onClick={() => handleTabClick("sign-in")}
             className={`text-lg font-semibold w-full ${
               activeTab === "sign-in"
-                ? "text-white rounded-md p-4 bg-[#70707073]"
+                ? "text-white rounded-md p-4 bg-[#2563EB]"
                 : "text-white"
             }`}
           >
@@ -43,7 +43,7 @@ const SignInPage = () => {
             onClick={() => handleTabClick("sign-up")}
             className={`text-lg font-semibold w-full ${
               activeTab === "sign-up"
-                ? "text-white rounded-md p-4 bg-[#70707073]"
+                ? "text-white rounded-md p-4 bg-[#2563EB]"
                 : "text-white"
             }`}
           >

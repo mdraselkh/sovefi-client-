@@ -3,6 +3,7 @@ import loanFormReducer from './loanFormSlice';
 import PersonalInfoReducer from './personalInfoSlice';
 import SecurityInfoReducer from './securityInfoSlice';
 import ConfirmReducer from './confirmSlice';
+import UserReducer from './userSlice';
 
 const store = configureStore({
   reducer: {
@@ -10,6 +11,7 @@ const store = configureStore({
     personalinfo: PersonalInfoReducer,
     securityinfo: SecurityInfoReducer,
     confirm: ConfirmReducer,
+    user:UserReducer,
   },
 });
 

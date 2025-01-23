@@ -1,8 +1,12 @@
 "use client";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import axiosInstance from "@/lib/axiosInstance";
+import { login } from "@/redux/store/userSlice";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import React, { useState } from "react";
+import { useDispatch } from "react-redux";
 import { toast } from "sonner";
 import { z } from "zod";
 
@@ -24,32 +28,35 @@ const SignInForm = () => {
     password: "",
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
-
- const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const [isLoading, setIsLoading] = useState(false);
+  const router = useRouter();
+  const dispatch = useDispatch();
+ 
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
-  
+
     setFormData((prev) => ({
       ...prev,
       [name]: value,
     }));
-  
+
     const fieldSchema = z.object({
-      [name]: signInFormSchema.shape[name as keyof typeof signInFormSchema.shape],
+      [name]:
+        signInFormSchema.shape[name as keyof typeof signInFormSchema.shape],
     });
-  
+
     const result = fieldSchema.safeParse({ [name]: value });
-  
+
     setErrors((prevErrors) => {
       const updatedErrors = { ...prevErrors };
-  
+
       if (result.success) {
         delete updatedErrors[name];
       }
-  
+
       return updatedErrors;
     });
   };
-  
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -68,28 +75,41 @@ const SignInForm = () => {
     }
 
     setErrors({});
-    console.log("Form submitted successfully:", formData);
-    toast.success("You have successfully logged in!");
-    handleReset();
+    setIsLoading(true);
 
-    // axios
-    // .post('http://localhost:5000/auth/login', formData)
-    // .then((response) => {
-    //   if (response.data.success) {
-    //     toast.success("You have successfully logged in!");
+    axiosInstance
+      .post("/auth/login", formData)
+      .then((response) => {
+        console.log(response);
+        if (response.status===201) {
+          const accessToken = response.data.accessToken;
+          const user=response.data.user;
+          console.log(accessToken,user);
+          if (accessToken) {
+            localStorage.setItem("accessToken", accessToken);
+            console.log("Accesstoken set in localstorage");
+          } else {
+            console.log("No accesstoken");
+          }
+          // localStorage.setItem("accessToken", response.data.accessToken);
 
-    //     console.log("Login successful:", response.data);
-    //     handleReset();
-    //   } else {
-     
-    //     toast.error(response.data.message || "Login failed");
-    //   }
-    // })
-    // .catch((error) => {
-     
-    //   console.error("Error during login:", error);
-    //   toast.error("An error occurred. Please try again.");
-    // });
+          toast.success("You have successfully logged in!");
+          console.log("Login successful:", response.data);
+          dispatch(login(user));
+
+          handleReset();
+          router.push("/");
+        } else {
+          toast.error(response.data.message || "Login failed");
+        }
+      })
+      .catch((error) => {
+        console.error("Error during login:", error);
+        toast.error("An error occurred. Please try again.");
+      })
+      .finally(() => {
+        setIsLoading(false);
+      });
   };
 
   const handleReset = () => {
@@ -147,9 +167,10 @@ const SignInForm = () => {
         <div className="w-full">
           <button
             type="submit"
-            className="rounded-md bg-[#2563EB] text-center py-[8px] w-full text-xl text-white font-semibold"
+            className={`rounded-md bg-[#2563EB] text-center py-[8px] w-full text-xl text-white font-semibold ${isLoading ? 'bg-[#4e78d3]' : 'bg-[#2563EB]'} `}
+            disabled={isLoading}
           >
-            Login
+            {isLoading ? "Loading..." : "Login"}
           </button>
         </div>
       </form>

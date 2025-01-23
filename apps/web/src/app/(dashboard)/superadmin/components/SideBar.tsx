@@ -45,8 +45,13 @@ const SideBar: React.FC = () => {
       children: [
         {
           id: 41,
-          title: "Loan Application Form",
-          path: "/superadmin/loan-application",
+          title: "Pending Loan Application",
+          path: "/superadmin/loan-application/pending-loan",
+        },
+        {
+          id: 42,
+          title: "Approved Loan Application",
+          path: "/superadmin/loan-application/approved-loan",
         },
       ],
     },
@@ -108,15 +113,16 @@ const SideBar: React.FC = () => {
     },
     {
       id: 8,
-      title: "Manage Users",
+      title: "Users",
       icon: "/users-icon.png",
-      children: [
-        {
-          id: 81,
-          title: "All Users",
-          path: "/superadmin/user-list",
-        },
-      ],
+      path:"/superadmin/users",
+      // children: [
+      //   {
+      //     id: 81,
+      //     title: "All Users",
+      //     path: "/superadmin/user-list",
+      //   },
+      // ],
     },
     {
       id: 9,
