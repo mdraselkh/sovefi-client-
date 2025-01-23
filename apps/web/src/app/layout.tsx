@@ -1,5 +1,6 @@
 'use client'
 // import type { Metadata } from "next";
+import { Toaster } from "sonner";
 import "./globals.css";
 import Head from "next/head";
 import Navbar from "@/components/shared/Navigation/Navbar";
@@ -26,6 +27,7 @@ export default function MainLayout({
       </Head>
       <body>
         <Providers>
+        <Toaster richColors/>
           {!isSuperAdminDashboard && <Navbar />}
           {children}
           {!isSuperAdminDashboard && <Footer />}

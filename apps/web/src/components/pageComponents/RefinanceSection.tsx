@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import React from "react";
 
 const RefinanceSection = () => {
@@ -22,9 +23,11 @@ const RefinanceSection = () => {
           <p className="text-lg sm:text-xl md:text-2xl text-white max-w-3xl text-center tracking-widest">
             Start saving by refinancing your auto loan.
           </p>
+          <Link href='/auto-loan'>
           <button className="mt-5 bg-gradient-to-l from-[#2B77E1]/80 to-[#1E5EB7]/60 backdrop-blur-lg shadow-md text-white text-base sm:text-lg px-6 sm:px-8 py-2.5 sm:py-3">
             Apply to Refinance Your Auto Loan
           </button>
+          </Link>
         </div>
       </div>
     </div>

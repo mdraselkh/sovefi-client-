@@ -9,14 +9,14 @@ export default function DashboardLayout({
   return (
     <div className="flex h-screen bg-gray-100">
      
-      <aside className="w-64 bg-[#2563EB] shadow-md">
+      <aside className="w-[430px] bg-[#2563EB] shadow-md">
         <SideBar />
       </aside>
 
      
       <div className="flex flex-col flex-1">
        
-        <header className="h-16 bg-white shadow-md flex items-center px-4">
+        <header className=" bg-white shadow-md">
           <DashboardNavbar />
         </header>
 

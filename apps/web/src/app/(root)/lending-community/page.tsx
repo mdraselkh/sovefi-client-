@@ -83,7 +83,7 @@ const LendingCommunity = () => {
   return (
     <div className=" mt-[78px] md:mt-[104px]">
       <div className="flex flex-col items-center justify-center md:flex-row w-full">
-        <div className="w-full md:w-1/2 flex items-center justify-center bg-[#2563EB] h-[300px] md:h-[600px]">
+        <div className="w-full md:w-1/2 flex items-center justify-center bg-[#2563EB] h-[200px] md:h-[600px]">
         <h1 className="px-5 sm:px-0 text-center text-white font-bold text-3xl sm:text-4xl md:text-5xl">Join Our Lending Community</h1>
         </div>
         <div className="w-full md:w-1/2 h-[300px] md:h-[600px]">
