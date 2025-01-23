@@ -64,6 +64,7 @@ model User {
   verificationToken String?   @unique
   resetToken        String?   @unique
   resetTokenExpiry  DateTime?
+  loan              Loan[]    
 
 
   @@map("users")
@@ -81,16 +82,18 @@ model Tickets {
 }
 
 model Loan {
-  id            Int               @id  @default(autoincrement())
+  id                    Int               @id  @default(autoincrement())
   applicationType       LoanApplication
   amount                Float
   term                  LoanTerm 
   interest              Float
   purpose               String
   hearAboutUs           HowHear
-
-  personaInfo           PersonalInformation?    @relation("personalInfo")
-  securityInfo          SecurityInfo?           @relation("securityInfo")  
+  userId                Int
+  
+  user                  User                    @relation(fields: [userId],references: [id])
+  personalInfo           PersonalInformation?    
+  securityInfo          SecurityInfo?           
 
   @@map("loan")
 }
@@ -113,7 +116,7 @@ model PersonalInformation {
   yearlyIncome          Float
 
   loanId                Int     @unique
-  loan                  Loan    @relation("personalInfo",fields: [loanId],references: [id])
+  loan                  Loan    @relation(fields: [loanId],references: [id])
 
   @@map("loanInformation")
 }
@@ -128,7 +131,7 @@ model SecurityInfo {
   guarantorsRelationship    String
 
   loanId                    Int             @unique
-  loan                      Loan            @relation("securityInfo",fields: [loanId],references: [id])
+  loan                      Loan            @relation(fields: [loanId],references: [id])
 
   @@map("securityInfo")
 }

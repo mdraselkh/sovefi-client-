@@ -1,0 +1,121 @@
+-- CreateEnum
+CREATE TYPE "Gender" AS ENUM ('Male', 'Female', 'Others');
+
+-- CreateEnum
+CREATE TYPE "Role" AS ENUM ('SUPERADMIN', 'BORROWER', 'LENDER');
+
+-- CreateEnum
+CREATE TYPE "LoanApplication" AS ENUM ('Individual', 'Joint');
+
+-- CreateEnum
+CREATE TYPE "LoanTerm" AS ENUM ('Daily', 'Weekly', 'Monthly', 'Annually');
+
+-- CreateEnum
+CREATE TYPE "HowHear" AS ENUM ('Website', 'Facebook', 'Other');
+
+-- CreateEnum
+CREATE TYPE "MaritialState" AS ENUM ('Single', 'Married', 'Other');
+
+-- CreateEnum
+CREATE TYPE "CollateralType" AS ENUM ('Property', 'Vehicle', 'SavingsInvestment', 'Other');
+
+-- CreateTable
+CREATE TABLE "users" (
+    "id" SERIAL NOT NULL,
+    "email" TEXT NOT NULL,
+    "password" TEXT NOT NULL,
+    "expiresAt" TIMESTAMP(3),
+    "otp" VARCHAR(6),
+    "role" "Role" NOT NULL,
+    "gender" "Gender" NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+    "verified" BOOLEAN NOT NULL DEFAULT false,
+    "verificationToken" TEXT,
+    "resetToken" TEXT,
+    "resetTokenExpiry" TIMESTAMP(3),
+
+    CONSTRAINT "users_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "ticket" (
+    "id" SERIAL NOT NULL,
+    "name" TEXT NOT NULL,
+    "email" TEXT NOT NULL,
+    "subject" TEXT NOT NULL,
+    "description" TEXT NOT NULL,
+    "senderId" INTEGER NOT NULL,
+
+    CONSTRAINT "ticket_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "loan" (
+    "id" SERIAL NOT NULL,
+    "applicationType" "LoanApplication" NOT NULL,
+    "amount" DOUBLE PRECISION NOT NULL,
+    "term" "LoanTerm" NOT NULL,
+    "interest" DOUBLE PRECISION NOT NULL,
+    "purpose" TEXT NOT NULL,
+    "hearAboutUs" "HowHear" NOT NULL,
+
+    CONSTRAINT "loan_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "loanInformation" (
+    "id" SERIAL NOT NULL,
+    "fullName" TEXT NOT NULL,
+    "email" TEXT NOT NULL,
+    "dateOfBirth" TIMESTAMP(3) NOT NULL,
+    "phone" INTEGER NOT NULL,
+    "maritialState" "MaritialState" NOT NULL,
+    "address" TEXT NOT NULL,
+    "streetAddress" TEXT NOT NULL,
+    "city" TEXT NOT NULL,
+    "zipCode" INTEGER NOT NULL,
+    "livedInAddress" INTEGER NOT NULL,
+    "presentEmployer" TEXT NOT NULL,
+    "occupation" TEXT NOT NULL,
+    "monthlyIncome" DOUBLE PRECISION NOT NULL,
+    "yearlyIncome" DOUBLE PRECISION NOT NULL,
+    "loanId" INTEGER NOT NULL,
+
+    CONSTRAINT "loanInformation_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "securityInfo" (
+    "id" SERIAL NOT NULL,
+    "collateralType" "CollateralType" NOT NULL,
+    "collateralDescription" TEXT NOT NULL,
+    "estimatedValue" TEXT NOT NULL,
+    "guarantorsName" TEXT NOT NULL,
+    "guarantorsContact" TEXT NOT NULL,
+    "guarantorsRelationship" TEXT NOT NULL,
+    "loanId" INTEGER NOT NULL,
+
+    CONSTRAINT "securityInfo_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateIndex
+CREATE UNIQUE INDEX "users_email_key" ON "users"("email");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "users_verificationToken_key" ON "users"("verificationToken");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "users_resetToken_key" ON "users"("resetToken");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "loanInformation_loanId_key" ON "loanInformation"("loanId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "securityInfo_loanId_key" ON "securityInfo"("loanId");
+
+-- AddForeignKey
+ALTER TABLE "loanInformation" ADD CONSTRAINT "loanInformation_loanId_fkey" FOREIGN KEY ("loanId") REFERENCES "loan"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "securityInfo" ADD CONSTRAINT "securityInfo_loanId_fkey" FOREIGN KEY ("loanId") REFERENCES "loan"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
