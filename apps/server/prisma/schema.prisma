@@ -50,6 +50,12 @@ enum CollateralType {
     Other
 }
 
+enum status {
+  Approved
+  Pending
+  Rejected
+}
+
 model User {
   id                Int       @id @default(autoincrement())
   email             String    @unique
@@ -90,6 +96,7 @@ model Loan {
   purpose               String
   hearAboutUs           HowHear
   userId                Int
+  status                status  @default(Pending)
   
   user                  User                    @relation(fields: [userId],references: [id])
   personalInfo           PersonalInformation?    

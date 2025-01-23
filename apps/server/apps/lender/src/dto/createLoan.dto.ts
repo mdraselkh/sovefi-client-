@@ -18,6 +18,7 @@ import {
   HowHear,
   MaritialState,
   CollateralType,
+  status,
 } from '@prisma/client';
 
 export class PersonalInformationDto {
@@ -122,6 +123,9 @@ export class CreateLoanDto {
 
   @IsEnum(HowHear)
   hearAboutUs: HowHear;
+
+  @IsEnum(status)
+  status: status;
 
   @IsInt()
   @IsPositive()
