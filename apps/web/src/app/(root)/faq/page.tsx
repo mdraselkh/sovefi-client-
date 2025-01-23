@@ -131,9 +131,11 @@ const FAQPage = () => {
                 </h3>
                 <p className="mt-2 text-xl font-semibold">214-385-2970</p>
                 <div className="text-sm text-gray-500 mt-2">
-                  <p>Mon - Thurs: 7 am - 10 pm</p>
-                  <p>Fri: 7 am - 8 pm</p>
-                  <p>Sat: 7 am - 5:30 pm</p>
+                  <p>Mon - Fri: 9 am - 5 pm</p>
+                  {/* <p>Fri: 7 am - 8 pm</p> */}
+                  <p>Sat: 9 am - 2 pm</p>
+                  
+
                   <p className="mt-3">Central Time</p>
                 </div>
               </div>

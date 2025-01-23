@@ -123,6 +123,9 @@ const SignUpForm = () => {
       gender: formData.gender,
     };
     console.log(formattedData);
+
+    console.log(process.env.BACKEND_URL);
+    
     axiosInstance
       .post("/auth/register", formattedData)
       .then((response: AxiosResponse) => {

@@ -117,7 +117,7 @@ const ContactPage = () => {
                 </div>
                 <div className="flex items-center gap-5">
                   <Image src="/mail.png" alt="img" width={24} height={24} />
-                  <p className="text-[#FFFFFFAD]">demo@gmail.com</p>
+                  <p className="text-[#FFFFFFAD]">info@sovefi.com</p>
                 </div>
                 <div className="flex items-start gap-5">
                   <Image src="/mappin.png" alt="img" width={24} height={24} />
