@@ -277,7 +277,7 @@ export class AuthService {
     };
     return this.jwtService.sign(payload, {
       secret: this.configService.get('JWT_ACCESS_SECRET'),
-      expiresIn: '15m',
+      expiresIn: '30D',
     });
   }
 
