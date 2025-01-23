@@ -36,6 +36,15 @@
       "compilerOptions": {
         "tsConfigPath": "libs/prisma/tsconfig.lib.json"
       }
+    },
+    "lender": {
+      "type": "application",
+      "root": "apps/lender",
+      "entryFile": "main",
+      "sourceRoot": "apps/lender/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/lender/tsconfig.app.json"
+      }
     }
   }
 }
