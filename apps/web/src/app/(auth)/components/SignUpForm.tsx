@@ -12,8 +12,7 @@ import {
 import React, { useState } from "react";
 import { toast } from "sonner";
 import { z } from "zod";
-import { AxiosResponse, AxiosError } from "axios";
-import axiosInstance from "@/lib/axiosInstance";
+import axios, { AxiosResponse, AxiosError } from "axios";
 
 const signUpBaseSchema = z.object({
   fname: z.string().nonempty("First Name is required"),
@@ -125,9 +124,9 @@ const SignUpForm = () => {
     console.log(formattedData);
 
     console.log(process.env.BACKEND_URL);
-    
-    axiosInstance
-      .post("/auth/register", formattedData)
+
+    axios
+      .post("https://sovefi.onrender.com/auth/register", formattedData)
       .then((response: AxiosResponse) => {
         console.log("Response:", response.data);
         toast.success("Sign Up Form submitted successfully!");
