@@ -2,6 +2,7 @@ import { PrismaService } from '@app/prisma';
 import { BadRequestException, Injectable } from '@nestjs/common';
 import { CreateLoanDto } from './dto/createLoan.dto';
 import { UpdateLoanDto } from './dto/updateLoan.dto';
+import { status } from '@prisma/client';
 
 @Injectable()
 export class LenderService {
@@ -44,6 +45,7 @@ export class LenderService {
         where: { id: loanId, userId },
         data: {
           ...loan,
+          status: status.Pending,
           personalInfo: personalInfo
             ? {
                 upsert: {
@@ -67,7 +69,79 @@ export class LenderService {
 
       return updatedLoan;
     } catch (error) {
-      throw new BadRequestException(error.message);
+      console.log(error);
+      throw new BadRequestException(
+        error?.meta?.cause || error?.message || 'Failed to update loan',
+      );
+    }
+  }
+
+  async statusUpdate(userId: number, loanId: number, status: status) {
+    try {
+      const existingLoan = await this.prisma.loan.findUnique({
+        where: { id: loanId, userId },
+      });
+      if (!existingLoan) {
+        throw new BadRequestException('Loan not found');
+      }
+      const updatedLoan = await this.prisma.loan.update({
+        where: { id: loanId, userId },
+        data: { status },
+      });
+      return updatedLoan;
+    } catch (error) {
+      throw new BadRequestException(
+        error?.meta?.cause || error?.message || 'Failed to update loan',
+      );
+    }
+  }
+
+  async findAll(userId: number) {
+    try {
+      const loans = await this.prisma.loan.findMany({
+        where: { userId },
+      });
+      return loans;
+    } catch (error) {
+      throw new BadRequestException(
+        error?.meta?.cause || error?.message || 'Failed to fetch loans',
+      );
+    }
+  }
+
+  async findOne(userId: number, loanId: number) {
+    try {
+      const loan = await this.prisma.loan.findUnique({
+        where: { id: loanId, userId },
+      });
+
+      if (!loan) {
+        throw new BadRequestException('Loan not found');
+      }
+      return loan;
+    } catch (error) {
+      throw new BadRequestException(
+        error?.meta?.cause || error?.message || 'Failed to fetch loan',
+      );
+    }
+  }
+
+  async delete(userId: number, loanId: number) {
+    try {
+      const existingLoan = await this.prisma.loan.findUnique({
+        where: { id: loanId, userId },
+      });
+      if (!existingLoan) {
+        throw new BadRequestException('Loan not found');
+      }
+      const deletedLoan = await this.prisma.loan.delete({
+        where: { id: loanId, userId },
+      });
+      return deletedLoan;
+    } catch (error) {
+      throw new BadRequestException(
+        error?.meta?.cause || error?.message || 'Failed to delete loan',
+      );
     }
   }
 }
