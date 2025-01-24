@@ -24,13 +24,6 @@ enum LoanApplication {
   Joint
 }
 
-enum LoanTerm {
-  Daily
-  Weekly
-  Monthly
-  Annually
-}
-
 enum HowHear {
   Website
   Facebook
@@ -96,7 +89,7 @@ model Loan {
   id                    Int               @id  @default(autoincrement())
   applicationType       LoanApplication
   amount                Float
-  term                  LoanTerm 
+  term                  String 
   interest              Float
   purpose               String
   hearAboutUs           HowHear

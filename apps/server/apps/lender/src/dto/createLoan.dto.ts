@@ -14,7 +14,6 @@ import {
 import { Type } from 'class-transformer';
 import {
   LoanApplication,
-  LoanTerm,
   HowHear,
   MaritialState,
   CollateralType,
@@ -111,8 +110,8 @@ export class CreateLoanDto {
   @IsPositive()
   amount: number;
 
-  @IsEnum(LoanTerm)
-  term: LoanTerm;
+  @IsString()
+  term: string;
 
   @IsNumber()
   @IsPositive()
