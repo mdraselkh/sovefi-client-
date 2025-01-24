@@ -19,6 +19,7 @@ import {
   MaritialState,
   CollateralType,
   status,
+  payment,
 } from '@prisma/client';
 
 export class PersonalInformationDto {
@@ -126,6 +127,9 @@ export class CreateLoanDto {
 
   @IsEnum(status)
   status: status;
+
+  @IsEnum(payment)
+  paymentMethod: payment;
 
   @IsInt()
   @IsPositive()
