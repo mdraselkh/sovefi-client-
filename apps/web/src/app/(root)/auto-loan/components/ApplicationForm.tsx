@@ -45,9 +45,9 @@ const handleNextTab = (currentTab: TabName) => {
   console.log(activeTab);
 
   return (
-    <div className="my-12 container mx-auto px-5 lg:px-0">
+    <div id="form-section" className="my-12 container mx-auto px-5 lg:px-0">
       <div className="px-5 lg:px-0">
-        <h1 className="uppercase text-3xl sm:text-4xl lg:text-5xl px-11 py-3 bg-bg-secondary text-white font-bold tracking-wider max-w-3xl">
+        <h1  className="uppercase text-3xl sm:text-4xl lg:text-5xl px-11 py-3 bg-bg-secondary text-white font-bold tracking-wider max-w-3xl">
           Fill up the application
         </h1>
       </div>

@@ -78,7 +78,10 @@ const Page: React.FC = () => {
       </div>
       <Note />
       <AutoLoanRates />
+    
+
       <ApplicationForm />
+     
       <ContactSection />
     </div>
   );

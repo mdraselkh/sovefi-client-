@@ -17,6 +17,7 @@ const SideBar: React.FC = () => {
   const router = useRouter();
   const [activeMenu, setActiveMenu] = useState<number | null>(null);
   const [activeChildId, setActiveChildId] = useState<number | null>(null);
+  // const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
 
 
   const menuItems: MenuItem[] = [

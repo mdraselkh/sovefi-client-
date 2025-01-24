@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/select";
 import { RootState } from "@/redux/store";
 import { updateForm } from "@/redux/store/loanFormSlice";
+import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "sonner";
@@ -46,89 +47,83 @@ const LoanInfoForm: React.FC<LoanInfoFormProps> = ({
   const [isMounted, setIsMounted] = useState(false);
   const formData = useSelector((state: RootState) => state.loanForm);
   console.log(formData);
+  const router = useRouter();
 
   useEffect(() => {
     setIsMounted(true);
   }, []);
-
-
 
   const handleRadioChange = (name: string, value: string) => {
     dispatch(updateForm({ paymentMethod: value }));
     const fieldSchema = z.object({
       [name]: loanInfoSchema.shape[name as keyof typeof loanInfoSchema.shape],
     });
-  
+
     const result = fieldSchema.safeParse({ [name]: value });
-  
+
     setErrors((prevErrors) => {
       const updatedErrors = { ...prevErrors };
-  
+
       if (result.success) {
-      
         delete updatedErrors[name];
       } else {
-      
-        updatedErrors[name] = result.error.errors[0]?.message || "Invalid value";
+        updatedErrors[name] =
+          result.error.errors[0]?.message || "Invalid value";
       }
-  
+
       return updatedErrors;
     });
   };
-  
 
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
 
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-      const { name, value } = e.target;
-  
-      // setFormData((prev) => ({
-      //   ...prev,
-      //   [name]: value,
-      // }));
-      dispatch(updateForm({ [name]: value }));
-  
-      const fieldSchema = z.object({
-        [name]:
-          loanInfoSchema.shape[name as keyof typeof loanInfoSchema.shape],
-      });
-  
-      const result = fieldSchema.safeParse({ [name]: value });
-  
-      setErrors((prevErrors) => {
-        const updatedErrors = { ...prevErrors };
-  
-        if (result.success) {
-          delete updatedErrors[name];
-        }
-  
-        return updatedErrors;
-      });
-    };
-  
-    const handleSelectChange = (name: string, value: string) => {
-      // setFormData((prev) => ({
-      //   ...prev,
-      //   [name]: value,
-      // }));
-      dispatch(updateForm({ [name]: value }));
-  
-      const fieldSchema = z.object({
-        [name]:
-          loanInfoSchema.shape[name as keyof typeof loanInfoSchema.shape],
-      });
-  
-      const result = fieldSchema.safeParse({ [name]: value });
-  
-      setErrors((prevErrors) => {
-        const updatedErrors = { ...prevErrors };
-  
-        if (result.success) {
-          delete updatedErrors[name];
-        }
-  
-        return updatedErrors;
-      });
-    };
+    // setFormData((prev) => ({
+    //   ...prev,
+    //   [name]: value,
+    // }));
+    dispatch(updateForm({ [name]: value }));
+
+    const fieldSchema = z.object({
+      [name]: loanInfoSchema.shape[name as keyof typeof loanInfoSchema.shape],
+    });
+
+    const result = fieldSchema.safeParse({ [name]: value });
+
+    setErrors((prevErrors) => {
+      const updatedErrors = { ...prevErrors };
+
+      if (result.success) {
+        delete updatedErrors[name];
+      }
+
+      return updatedErrors;
+    });
+  };
+
+  const handleSelectChange = (name: string, value: string) => {
+    // setFormData((prev) => ({
+    //   ...prev,
+    //   [name]: value,
+    // }));
+    dispatch(updateForm({ [name]: value }));
+
+    const fieldSchema = z.object({
+      [name]: loanInfoSchema.shape[name as keyof typeof loanInfoSchema.shape],
+    });
+
+    const result = fieldSchema.safeParse({ [name]: value });
+
+    setErrors((prevErrors) => {
+      const updatedErrors = { ...prevErrors };
+
+      if (result.success) {
+        delete updatedErrors[name];
+      }
+
+      return updatedErrors;
+    });
+  };
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -147,8 +142,9 @@ const LoanInfoForm: React.FC<LoanInfoFormProps> = ({
     }
 
     console.log("Form submitted successfully:", formData);
-    toast.success('LoanInfo Form submitted successfully');
+    toast.success("LoanInfo Form submitted successfully");
     setActiveTab("loan-info");
+    router.push("/auto-loan#personal-form-section");
   };
 
   if (!isMounted) {
@@ -163,16 +159,16 @@ const LoanInfoForm: React.FC<LoanInfoFormProps> = ({
           className="flex flex-col items-center w-full justify-between gap-6"
         >
           <div className="w-full flex flex-col items-start gap-1">
-            <Label htmlFor="applicationType" className="text-lg  font-normal">
+            <p className="text-lg  font-normal">
               Application Type <span className="text-red-500 text-xl">*</span>
-            </Label>
+            </p>
             <Select
               name="applicationType"
               value={formData.applicationType}
               onValueChange={(value) =>
                 handleSelectChange("applicationType", value)
               }
-              disabled={activeTab === 'confirm'}
+              disabled={activeTab === "confirm"}
             >
               <SelectTrigger className="w-full py-6">
                 <SelectValue placeholder="Select application type" />
@@ -190,9 +186,9 @@ const LoanInfoForm: React.FC<LoanInfoFormProps> = ({
           </div>
           <div className="flex flex-col md:flex-row w-full  items-start justify-between gap-6  md:gap-10">
             <div className="w-full flex flex-col items-start gap-1">
-              <Label htmlFor="loanAmount" className="text-lg  font-normal">
+              <p className="text-lg  font-normal">
                 Loan Amount <span className="text-red-500 text-xl">*</span>
-              </Label>
+              </p>
               <Input
                 id="loan-amount"
                 name="loanAmount"
@@ -208,15 +204,14 @@ const LoanInfoForm: React.FC<LoanInfoFormProps> = ({
             </div>
 
             <div className="w-full flex flex-col items-start gap-1">
-              <Label htmlFor="loanTerm" className="text-lg  font-normal">
+              <p className="text-lg  font-normal">
                 Loan Term <span className="text-red-500 text-xl">*</span>
-              </Label>
+              </p>
               <Select
                 name="loanTerm"
                 value={formData.loanTerm}
                 onValueChange={(value) => handleSelectChange("loanTerm", value)}
-              disabled={activeTab === 'confirm'}
-
+                disabled={activeTab === "confirm"}
               >
                 <SelectTrigger className="w-full  py-6 ">
                   <SelectValue placeholder="Select Term" />
@@ -239,11 +234,12 @@ const LoanInfoForm: React.FC<LoanInfoFormProps> = ({
           </div>
           <div className="flex flex-col md:flex-row w-full  items-start justify-between gap-6 md:gap-10">
             <div className="w-full flex flex-col items-start gap-1">
-              <Label htmlFor="rateType" className="text-lg font-normal">
-                Preferred Interest Rate Type <span className="text-red-500 text-xl">*</span>
-              </Label>
+              <p className="text-lg font-normal">
+                Preferred Interest Rate Type{" "}
+                <span className="text-red-500 text-xl">*</span>
+              </p>
               <Input
-                id="rateType"
+                id="rate-Type"
                 name="rateType"
                 value={formData.rateType}
                 onChange={handleChange}
@@ -257,17 +253,17 @@ const LoanInfoForm: React.FC<LoanInfoFormProps> = ({
               )}
             </div>
             <div className="w-full flex flex-col items-start gap-1">
-              <Label htmlFor="loanPurpose" className="text-lg  font-normal">
-                Primary Loan Purpose <span className="text-red-500 text-xl">*</span>
-              </Label>
+              <p className="text-lg  font-normal">
+                Primary Loan Purpose{" "}
+                <span className="text-red-500 text-xl">*</span>
+              </p>
               <Select
                 name="loanPurpose"
                 value={formData.loanPurpose}
                 onValueChange={(value) =>
                   handleSelectChange("loanPurpose", value)
                 }
-              disabled={activeTab === 'confirm'}
-
+                disabled={activeTab === "confirm"}
               >
                 <SelectTrigger className="w-full py-6">
                   <SelectValue placeholder="Type Purpose" />
@@ -293,15 +289,15 @@ const LoanInfoForm: React.FC<LoanInfoFormProps> = ({
           </div>
 
           <div className="w-full flex flex-col items-start gap-1">
-            <Label htmlFor="source" className="text-lg  font-normal">
-              How Did You Hear About Us? <span className="text-red-500 text-xl">*</span>
-            </Label>
+            <p className="text-lg  font-normal">
+              How Did You Hear About Us?{" "}
+              <span className="text-red-500 text-xl">*</span>
+            </p>
             <Select
               name="source"
               value={formData.source}
               onValueChange={(value) => handleSelectChange("source", value)}
-              disabled={activeTab === 'confirm'}
-
+              disabled={activeTab === "confirm"}
             >
               <SelectTrigger className="w-full py-6">
                 <SelectValue placeholder="Select" />
@@ -320,16 +316,17 @@ const LoanInfoForm: React.FC<LoanInfoFormProps> = ({
           </div>
 
           <div className="w-full flex flex-col items-start gap-1">
-            <Label htmlFor="paymentMethod" className="text-lg  font-normal">
+            <p className="text-lg  font-normal">
               Payment Method <span className="text-red-500 text-xl">*</span>
-            </Label>
+            </p>
             <RadioGroup
               name="paymentMethod"
               value={formData.paymentMethod}
-              onValueChange={(value) => handleRadioChange("paymentMethod", value)}
+              onValueChange={(value) =>
+                handleRadioChange("paymentMethod", value)
+              }
               className="py-3  w-full flex items-start gap-10 sm:gap-16"
-              disabled={activeTab === 'confirm'}
-
+              disabled={activeTab === "confirm"}
             >
               <div className="flex items-center space-x-5">
                 <RadioGroupItem value="autopay" id="autopay" />

@@ -66,11 +66,11 @@ const Footer = () => {
           </div>
           <div className="flex flex-col items-start gap-3">
             <span className="text-[#3D83FF] text-2xl font-semibold"> Auto</span>
-            <Link href="/auto-loan" className="text-black hover:underline">
+            <Link href="/auto-loan#form-section" className="text-black hover:underline">
               {" "}
               Auto Refinance
             </Link>
-            <Link href="/auto-loan" className="text-black hover:underline">
+            <Link href="/auto-loan#form-section" className="text-black hover:underline">
               {" "}
               Classic Car Financing
             </Link>
@@ -80,11 +80,11 @@ const Footer = () => {
               {" "}
               Home Improvement
             </span>
-            <Link href="/auto-loan" className="text-black hover:underline">
+            <Link href="/auto-loan#form-section" className="text-black hover:underline">
               {" "}
               Basement Remodal Loans
             </Link>
-            <Link href="/auto-loan" className="text-black hover:underline">
+            <Link href="/auto-loan#form-section" className="text-black hover:underline">
               {" "}
               Home Improvement Loans
             </Link>

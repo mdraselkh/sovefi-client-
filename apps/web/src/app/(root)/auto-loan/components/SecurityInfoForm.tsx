@@ -8,6 +8,7 @@ import { RootState } from "@/redux/store";
 import { updateForm } from "@/redux/store/securityInfoSlice";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { toast } from "sonner";
+import { useRouter } from "next/navigation";
 
 type TabName = "personal-info" | "loan-info" | "security-info" | "confirm";
 
@@ -40,6 +41,7 @@ const SecurityInfoForm: React.FC<securityInfoFormProps> = ({
   const dispatch = useDispatch();
   const formData = useSelector((state: RootState) => state.securityinfo);
   console.log(formData);
+  const router=useRouter();
 
  const handleRadioChange = (name: string, value: string) => {
     dispatch(updateForm({ collateralType: value }));
@@ -112,19 +114,21 @@ const SecurityInfoForm: React.FC<securityInfoFormProps> = ({
     console.log("Form submitted successfully:", formData);
     toast.success(" Security Info Form submitted successfully");
     setActiveTab("security-info");
+    router.push('/auto-loan#confirm-form-section');
+
   };
 
   return (
-    <div className="w-full">
+    <div id="security-form-section" className="w-full">
      
         <form
           onSubmit={handleSubmit}
           className="flex flex-col items-center w-full justify-between gap-6"
         >
           <div className="w-full">
-            <Label htmlFor="collateralType" className="text-lg  font-normal">
+            <p className="text-lg  font-normal">
               Collateral Type (If Any) <span className="text-red-500 text-xl">*</span>
-            </Label>
+            </p>
 
             <RadioGroup
               name="collateralType"
@@ -153,9 +157,9 @@ const SecurityInfoForm: React.FC<securityInfoFormProps> = ({
           </div>
 
           <div className="w-full flex flex-col items-start gap-1">
-            <Label htmlFor="collateralDesc" className="text-lg font-normal">
+            <p className="text-lg font-normal">
               Collateral Description <span className="text-red-500 text-xl">*</span>
-            </Label>
+            </p>
             <Input
               id="collateralDesc"
               name="collateralDesc"
@@ -170,9 +174,9 @@ const SecurityInfoForm: React.FC<securityInfoFormProps> = ({
             )}
           </div>
           <div className="w-full flex flex-col items-start gap-1">
-            <Label htmlFor="estimatedValue" className="text-lg font-normal">
+            <p className="text-lg font-normal">
               Estimated Value of Collateral <span className="text-red-500 text-xl">*</span>
-            </Label>
+            </p>
             <Input
               id="estimatedValue"
               name="estimatedValue"
@@ -187,9 +191,9 @@ const SecurityInfoForm: React.FC<securityInfoFormProps> = ({
             )}
           </div>
           <div className="w-full flex flex-col items-start gap-1">
-            <Label htmlFor="guarantorName" className="text-lg font-normal">
+            <p className="text-lg font-normal">
               Guarantor&apos;s Full Name <span className="text-red-500 text-xl">*</span>
-            </Label>
+            </p>
             <Input
               id="guarantorName"
               name="guarantorName"
@@ -204,9 +208,9 @@ const SecurityInfoForm: React.FC<securityInfoFormProps> = ({
             )}
           </div>
           <div className="w-full flex flex-col items-start gap-1">
-            <Label htmlFor="contactInfo" className="text-lg font-normal">
+            <p className="text-lg font-normal">
               Guarantor&apos;s Contact Information <span className="text-red-500 text-xl">*</span>
-            </Label>
+            </p>
             <Input
               id="contactInfo"
               name="contactInfo"
@@ -221,9 +225,9 @@ const SecurityInfoForm: React.FC<securityInfoFormProps> = ({
             )}
           </div>
           <div className="w-full flex flex-col items-start gap-1">
-            <Label htmlFor="guarantorRel" className="text-lg font-normal">
+            <p className="text-lg font-normal">
               Guarantor&apos;s Relationship to Applicant <span className="text-red-500 text-xl">*</span>
-            </Label>
+            </p>
             <Input
               id="guarantorRel"
               name="guarantorRel"

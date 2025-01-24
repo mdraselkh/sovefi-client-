@@ -5,7 +5,7 @@ import axiosInstance from "@/lib/axiosInstance";
 import { login } from "@/redux/store/userSlice";
 import { EyeIcon, EyeOffIcon } from "lucide-react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import React, { useState } from "react";
 import { useDispatch } from "react-redux";
 import { toast } from "sonner";
@@ -31,6 +31,8 @@ const SignInForm = () => {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const redirectPath = searchParams.get("redirect") || "/";
   const dispatch = useDispatch();
     const [showPassword, setShowPassword] = useState(false);
   
@@ -103,7 +105,7 @@ const SignInForm = () => {
           dispatch(login(user));
 
           handleReset();
-          router.push("/");
+          router.push(redirectPath);
         } else {
           toast.error(response.data.message || "Login failed");
         }

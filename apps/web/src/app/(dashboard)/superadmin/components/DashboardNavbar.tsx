@@ -6,7 +6,7 @@ const DashboardNavbar = () => {
     <div className="flex py-2 px-4 items-center justify-between w-full ">
       <div className="w-40">
         <Image
-          src="/sovefi.png"
+          src="/sovefi_navlogo.png"
           alt="Sovefi Logo"
           width={140}
           height={40}
