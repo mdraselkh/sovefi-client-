@@ -14,7 +14,7 @@ const initialState: LoanFormState = {
   applicationType: '',
   loanPurpose: '',
   source: '',
-  paymentMethod: 'autopay',
+  paymentMethod: 'Autopay',
   rateType: '',
   loanAmount: '',
   loanTerm: '',

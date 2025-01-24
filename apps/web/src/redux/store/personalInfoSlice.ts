@@ -22,7 +22,7 @@ const defaultState: PersonalInfoForm = {
   dob: "",
   email: "",
   phone: "",
-  maritalStatus:"single",
+  maritalStatus:"Single",
   address: "",
   streetAddress: "",
   city: "",

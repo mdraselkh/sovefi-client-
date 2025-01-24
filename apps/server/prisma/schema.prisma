@@ -24,13 +24,6 @@ enum LoanApplication {
   Joint
 }
 
-enum LoanTerm {
-  Daily
-  Weekly
-  Monthly
-  Annually
-}
-
 enum HowHear {
   Website
   Facebook
@@ -54,6 +47,11 @@ enum status {
   Approved
   Pending
   Rejected
+}
+
+enum payment {
+  Autopay
+  Invoice
 }
 
 model User {
@@ -91,10 +89,11 @@ model Loan {
   id                    Int               @id  @default(autoincrement())
   applicationType       LoanApplication
   amount                Float
-  term                  LoanTerm 
+  term                  String 
   interest              Float
   purpose               String
   hearAboutUs           HowHear
+  paymentMethod         payment
   userId                Int
   status                status  @default(Pending)
   
@@ -110,13 +109,13 @@ model PersonalInformation {
   fullName              String  
   email                 String
   dateOfBirth           DateTime
-  phone                 Int
+  phone                 String
   maritialState         MaritialState
   address               String
   streetAddress         String
   city                  String
   zipCode               Int
-  livedInAddress        Int
+  livedInAddress        String
   presentEmployer       String
   occupation            String
   monthlyIncome         Float
@@ -132,7 +131,7 @@ model SecurityInfo {
   id                        Int             @id   @default(autoincrement())
   collateralType            CollateralType
   collateralDescription     String
-  estimatedValue            String
+  estimatedValue            Float
   guarantorsName            String
   guarantorsContact         String
   guarantorsRelationship    String

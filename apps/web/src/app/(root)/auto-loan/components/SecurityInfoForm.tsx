@@ -8,6 +8,7 @@ import { RootState } from "@/redux/store";
 import { updateForm } from "@/redux/store/securityInfoSlice";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { toast } from "sonner";
+import { useRouter } from "next/navigation";
 
 type TabName = "personal-info" | "loan-info" | "security-info" | "confirm";
 
@@ -40,58 +41,57 @@ const SecurityInfoForm: React.FC<securityInfoFormProps> = ({
   const dispatch = useDispatch();
   const formData = useSelector((state: RootState) => state.securityinfo);
   console.log(formData);
+  const router = useRouter();
 
- const handleRadioChange = (name: string, value: string) => {
+  const handleRadioChange = (name: string, value: string) => {
     dispatch(updateForm({ collateralType: value }));
     const fieldSchema = z.object({
-      [name]: securityInfoSchema.shape[name as keyof typeof securityInfoSchema.shape],
+      [name]:
+        securityInfoSchema.shape[name as keyof typeof securityInfoSchema.shape],
     });
-  
+
     const result = fieldSchema.safeParse({ [name]: value });
-  
+
     setErrors((prevErrors) => {
       const updatedErrors = { ...prevErrors };
-  
+
       if (result.success) {
-      
         delete updatedErrors[name];
       } else {
-      
-        updatedErrors[name] = result.error.errors[0]?.message || "Invalid value";
+        updatedErrors[name] =
+          result.error.errors[0]?.message || "Invalid value";
       }
-  
+
       return updatedErrors;
     });
   };
-  
 
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
 
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-      const { name, value } = e.target;
-  
-      // setFormData((prev) => ({
-      //   ...prev,
-      //   [name]: value,
-      // }));
-      dispatch(updateForm({ [name]: value }));
-  
-      const fieldSchema = z.object({
-        [name]:
-          securityInfoSchema.shape[name as keyof typeof securityInfoSchema.shape],
-      });
-  
-      const result = fieldSchema.safeParse({ [name]: value });
-  
-      setErrors((prevErrors) => {
-        const updatedErrors = { ...prevErrors };
-  
-        if (result.success) {
-          delete updatedErrors[name];
-        }
-  
-        return updatedErrors;
-      });
-    };
+    // setFormData((prev) => ({
+    //   ...prev,
+    //   [name]: value,
+    // }));
+    dispatch(updateForm({ [name]: value }));
+
+    const fieldSchema = z.object({
+      [name]:
+        securityInfoSchema.shape[name as keyof typeof securityInfoSchema.shape],
+    });
+
+    const result = fieldSchema.safeParse({ [name]: value });
+
+    setErrors((prevErrors) => {
+      const updatedErrors = { ...prevErrors };
+
+      if (result.success) {
+        delete updatedErrors[name];
+      }
+
+      return updatedErrors;
+    });
+  };
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -112,144 +112,154 @@ const SecurityInfoForm: React.FC<securityInfoFormProps> = ({
     console.log("Form submitted successfully:", formData);
     toast.success(" Security Info Form submitted successfully");
     setActiveTab("security-info");
+    router.push("/auto-loan#confirm-form-section");
   };
 
   return (
-    <div className="w-full">
-     
-        <form
-          onSubmit={handleSubmit}
-          className="flex flex-col items-center w-full justify-between gap-6"
-        >
-          <div className="w-full">
-            <Label htmlFor="collateralType" className="text-lg  font-normal">
-              Collateral Type (If Any) <span className="text-red-500 text-xl">*</span>
-            </Label>
+    <div id="security-form-section" className="w-full">
+      <form
+        onSubmit={handleSubmit}
+        className="flex flex-col items-center w-full justify-between gap-6"
+      >
+        <div className="w-full">
+          <p className="text-lg  font-normal">
+            Collateral Type (If Any){" "}
+            <span className="text-red-500 text-xl">*</span>
+          </p>
 
-            <RadioGroup
-              name="collateralType"
-              value={formData.collateralType}
-              onValueChange={(value) => handleRadioChange("collateralType", value)}
-              className="py-3 w-full flex flex-col items-start sm:flex-row  sm:items-center justify-between font-normal"
-              disabled={activeTab === "confirm"}
-            >
-              <div className="flex items-center space-x-5">
-                <RadioGroupItem value="property" id="property" />
-                <Label htmlFor="property">Property</Label>
-              </div>
-              <div className="flex items-center space-x-5">
-                <RadioGroupItem value="vehicle" id="vehicle" />
-                <Label htmlFor="vehicle">Vehicle</Label>
-              </div>
-              <div className="flex items-center space-x-5">
-                <RadioGroupItem value="savings" id="savings" />
-                <Label htmlFor="savings">Savings/Investment</Label>
-              </div>
-              <div className="flex items-center space-x-5">
-                <RadioGroupItem value="other" id="other" />
-                <Label htmlFor="other">Other</Label>
-              </div>
-            </RadioGroup>
-          </div>
-
-          <div className="w-full flex flex-col items-start gap-1">
-            <Label htmlFor="collateralDesc" className="text-lg font-normal">
-              Collateral Description <span className="text-red-500 text-xl">*</span>
-            </Label>
-            <Input
-              id="collateralDesc"
-              name="collateralDesc"
-              value={formData.collateralDesc}
-              onChange={handleChange}
-              placeholder="Includes details like make model,registration, or account number if applicable. "
-              className="w-full py-6"
-              readOnly={activeTab === "confirm"}
-            />
-            {errors.collateralDesc && (
-              <p className="text-red-500 text-sm">{errors.collateralDesc}</p>
-            )}
-          </div>
-          <div className="w-full flex flex-col items-start gap-1">
-            <Label htmlFor="estimatedValue" className="text-lg font-normal">
-              Estimated Value of Collateral <span className="text-red-500 text-xl">*</span>
-            </Label>
-            <Input
-              id="estimatedValue"
-              name="estimatedValue"
-              value={formData.estimatedValue}
-              onChange={handleChange}
-              placeholder=""
-              className="w-full py-6"
-              readOnly={activeTab === "confirm"}
-            />
-            {errors.estimatedValue && (
-              <p className="text-red-500 text-sm">{errors.estimatedValue}</p>
-            )}
-          </div>
-          <div className="w-full flex flex-col items-start gap-1">
-            <Label htmlFor="guarantorName" className="text-lg font-normal">
-              Guarantor&apos;s Full Name <span className="text-red-500 text-xl">*</span>
-            </Label>
-            <Input
-              id="guarantorName"
-              name="guarantorName"
-              value={formData.guarantorName}
-              onChange={handleChange}
-              placeholder=""
-              className="w-full py-6"
-              readOnly={activeTab === "confirm"}
-            />
-            {errors.guarantorName && (
-              <p className="text-red-500 text-sm">{errors.guarantorName}</p>
-            )}
-          </div>
-          <div className="w-full flex flex-col items-start gap-1">
-            <Label htmlFor="contactInfo" className="text-lg font-normal">
-              Guarantor&apos;s Contact Information <span className="text-red-500 text-xl">*</span>
-            </Label>
-            <Input
-              id="contactInfo"
-              name="contactInfo"
-              value={formData.contactInfo}
-              onChange={handleChange}
-              placeholder=""
-              className="w-full py-6"
-              readOnly={activeTab === "confirm"}
-            />
-            {errors.contactInfo && (
-              <p className="text-red-500 text-sm">{errors.contactInfo}</p>
-            )}
-          </div>
-          <div className="w-full flex flex-col items-start gap-1">
-            <Label htmlFor="guarantorRel" className="text-lg font-normal">
-              Guarantor&apos;s Relationship to Applicant <span className="text-red-500 text-xl">*</span>
-            </Label>
-            <Input
-              id="guarantorRel"
-              name="guarantorRel"
-              value={formData.guarantorRel}
-              onChange={handleChange}
-              placeholder=""
-              className="w-full py-6"
-              readOnly={activeTab === "confirm"}
-            />
-            {errors.guarantorRel && (
-              <p className="text-red-500 text-sm">{errors.guarantorRel}</p>
-            )}
-          </div>
-
-          {activeTab !== "confirm" && (
-            <div className="w-full">
-              <button
-                type="submit"
-                className="rounded-md bg-[#2563EB] text-center py-[8px] w-full text-xl text-white font-semibold"
-              >
-                Save and Next
-              </button>
+          <RadioGroup
+            name="collateralType"
+            value={formData.collateralType}
+            onValueChange={(value) =>
+              handleRadioChange("collateralType", value)
+            }
+            className="py-3 w-full flex flex-col items-start sm:flex-row  sm:items-center justify-between font-normal"
+            disabled={activeTab === "confirm"}
+          >
+            <div className="flex items-center space-x-5">
+              <RadioGroupItem value="Property" id="Property" />
+              <Label htmlFor="property">Property</Label>
             </div>
+            <div className="flex items-center space-x-5">
+              <RadioGroupItem value="Vehicle" id="Vehicle" />
+              <Label htmlFor="vehicle">Vehicle</Label>
+            </div>
+            <div className="flex items-center space-x-5">
+              <RadioGroupItem
+                value="SavingsInvestment"
+                id="SavingsInvestment"
+              />
+              <Label htmlFor="savings">Savings/Investment</Label>
+            </div>
+            <div className="flex items-center space-x-5">
+              <RadioGroupItem value="Other" id="Other" />
+              <Label htmlFor="other">Other</Label>
+            </div>
+          </RadioGroup>
+        </div>
+
+        <div className="w-full flex flex-col items-start gap-1">
+          <p className="text-lg font-normal">
+            Collateral Description{" "}
+            <span className="text-red-500 text-xl">*</span>
+          </p>
+          <Input
+            id="collateralDesc"
+            name="collateralDesc"
+            value={formData.collateralDesc}
+            onChange={handleChange}
+            placeholder="Includes details like make model,registration, or account number if applicable. "
+            className="w-full py-6"
+            readOnly={activeTab === "confirm"}
+          />
+          {errors.collateralDesc && (
+            <p className="text-red-500 text-sm">{errors.collateralDesc}</p>
           )}
-        </form>
-      
+        </div>
+        <div className="w-full flex flex-col items-start gap-1">
+          <p className="text-lg font-normal">
+            Estimated Value of Collateral{" "}
+            <span className="text-red-500 text-xl">*</span>
+          </p>
+          <Input
+            id="estimatedValue"
+            name="estimatedValue"
+            value={formData.estimatedValue}
+            onChange={handleChange}
+            placeholder=""
+            className="w-full py-6"
+            readOnly={activeTab === "confirm"}
+          />
+          {errors.estimatedValue && (
+            <p className="text-red-500 text-sm">{errors.estimatedValue}</p>
+          )}
+        </div>
+        <div className="w-full flex flex-col items-start gap-1">
+          <p className="text-lg font-normal">
+            Guarantor&apos;s Full Name{" "}
+            <span className="text-red-500 text-xl">*</span>
+          </p>
+          <Input
+            id="guarantorName"
+            name="guarantorName"
+            value={formData.guarantorName}
+            onChange={handleChange}
+            placeholder=""
+            className="w-full py-6"
+            readOnly={activeTab === "confirm"}
+          />
+          {errors.guarantorName && (
+            <p className="text-red-500 text-sm">{errors.guarantorName}</p>
+          )}
+        </div>
+        <div className="w-full flex flex-col items-start gap-1">
+          <p className="text-lg font-normal">
+            Guarantor&apos;s Contact Information{" "}
+            <span className="text-red-500 text-xl">*</span>
+          </p>
+          <Input
+            id="contactInfo"
+            name="contactInfo"
+            value={formData.contactInfo}
+            onChange={handleChange}
+            placeholder=""
+            className="w-full py-6"
+            readOnly={activeTab === "confirm"}
+          />
+          {errors.contactInfo && (
+            <p className="text-red-500 text-sm">{errors.contactInfo}</p>
+          )}
+        </div>
+        <div className="w-full flex flex-col items-start gap-1">
+          <p className="text-lg font-normal">
+            Guarantor&apos;s Relationship to Applicant{" "}
+            <span className="text-red-500 text-xl">*</span>
+          </p>
+          <Input
+            id="guarantorRel"
+            name="guarantorRel"
+            value={formData.guarantorRel}
+            onChange={handleChange}
+            placeholder=""
+            className="w-full py-6"
+            readOnly={activeTab === "confirm"}
+          />
+          {errors.guarantorRel && (
+            <p className="text-red-500 text-sm">{errors.guarantorRel}</p>
+          )}
+        </div>
+
+        {activeTab !== "confirm" && (
+          <div className="w-full">
+            <button
+              type="submit"
+              className="rounded-md bg-[#2563EB] text-center py-[8px] w-full text-xl text-white font-semibold"
+            >
+              Save and Next
+            </button>
+          </div>
+        )}
+      </form>
     </div>
   );
 };

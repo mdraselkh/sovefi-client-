@@ -8,6 +8,7 @@ import { RootState } from "@/redux/store";
 import { updateForm } from "@/redux/store/personalInfoSlice";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { toast } from "sonner";
+import { useRouter } from "next/navigation";
 
 type TabName = "personal-info" | "loan-info" | "security-info" | "confirm";
 
@@ -54,12 +55,14 @@ const personalInfoSchema = z.object({
   streetAddress: z.string().nonempty("Street Address is required"),
 
   city: z.string().nonempty("City is required"),
-  zipCode: z.string().nonempty("ZIP Code is required")
-  .regex(/^\d+$/, "ZIP Code should be a number"),
+  zipCode: z
+    .string()
+    .nonempty("ZIP Code is required")
+    .regex(/^\d+$/, "ZIP Code should be a number"),
   livingYear: z
     .string()
     .nonempty("Please fill up the year you have been living in this address"),
-    
+
   presentEmp: z.string().nonempty("Present Employer is required"),
   occupation: z.string().nonempty("Occupation is required"),
 
@@ -81,58 +84,57 @@ const PersonalInfoForm: React.FC<personalInfoFormProps> = ({
   const dispatch = useDispatch();
   const formData = useSelector((state: RootState) => state.personalinfo);
   console.log(formData);
+  const router = useRouter();
 
   const handleRadioChange = (name: string, value: string) => {
     dispatch(updateForm({ maritalStatus: value }));
     const fieldSchema = z.object({
-      [name]: personalInfoSchema.shape[name as keyof typeof personalInfoSchema.shape],
+      [name]:
+        personalInfoSchema.shape[name as keyof typeof personalInfoSchema.shape],
     });
-  
+
     const result = fieldSchema.safeParse({ [name]: value });
-  
+
     setErrors((prevErrors) => {
       const updatedErrors = { ...prevErrors };
-  
+
       if (result.success) {
-      
         delete updatedErrors[name];
       } else {
-      
-        updatedErrors[name] = result.error.errors[0]?.message || "Invalid value";
+        updatedErrors[name] =
+          result.error.errors[0]?.message || "Invalid value";
       }
-  
+
       return updatedErrors;
     });
   };
-  
 
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
 
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-      const { name, value } = e.target;
-  
-      // setFormData((prev) => ({
-      //   ...prev,
-      //   [name]: value,
-      // }));
-      dispatch(updateForm({ [name]: value }));
-  
-      const fieldSchema = z.object({
-        [name]:
-          personalInfoSchema.shape[name as keyof typeof personalInfoSchema.shape],
-      });
-  
-      const result = fieldSchema.safeParse({ [name]: value });
-  
-      setErrors((prevErrors) => {
-        const updatedErrors = { ...prevErrors };
-  
-        if (result.success) {
-          delete updatedErrors[name];
-        }
-  
-        return updatedErrors;
-      });
-    };
+    // setFormData((prev) => ({
+    //   ...prev,
+    //   [name]: value,
+    // }));
+    dispatch(updateForm({ [name]: value }));
+
+    const fieldSchema = z.object({
+      [name]:
+        personalInfoSchema.shape[name as keyof typeof personalInfoSchema.shape],
+    });
+
+    const result = fieldSchema.safeParse({ [name]: value });
+
+    setErrors((prevErrors) => {
+      const updatedErrors = { ...prevErrors };
+
+      if (result.success) {
+        delete updatedErrors[name];
+      }
+
+      return updatedErrors;
+    });
+  };
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -153,19 +155,20 @@ const PersonalInfoForm: React.FC<personalInfoFormProps> = ({
     console.log("Form submitted successfully:", formData);
     toast.success("PersonalInfo Form submitted successfully");
     setActiveTab("personal-info");
+    router.push("/auto-loan#security-form-section");
   };
 
   return (
-    <div className="w-full">
+    <div className="w-full" id="personal-form-section">
       <form
         onSubmit={handleSubmit}
         className="flex flex-col  items-center w-full justify-between gap-6"
       >
         <div className="flex flex-col md:flex-row w-full  items-start justify-between gap-6 md:gap-10">
           <div className="w-full flex flex-col items-start gap-1">
-            <Label htmlFor="fname" className="text-lg font-normal">
+            <p className="text-lg font-normal">
               Full Name <span className="text-red-500 text-xl">*</span>
-            </Label>
+            </p>
             <Input
               id="fname"
               name="fname"
@@ -181,9 +184,9 @@ const PersonalInfoForm: React.FC<personalInfoFormProps> = ({
           </div>
 
           <div className="w-full flex flex-col items-start gap-1">
-            <Label htmlFor="dob" className="text-lg font-normal">
+            <p className="text-lg font-normal">
               Date of Birth <span className="text-red-500 text-xl">*</span>
-            </Label>
+            </p>
             <Input
               id="dob"
               name="dob"
@@ -199,9 +202,9 @@ const PersonalInfoForm: React.FC<personalInfoFormProps> = ({
 
         <div className="flex flex-col md:flex-row w-full  items-start justify-between gap-6 md:gap-10">
           <div className="w-full flex flex-col items-start gap-1">
-            <Label htmlFor="email" className="text-lg font-normal">
+            <p className="text-lg font-normal">
               E-mail <span className="text-red-500 text-xl">*</span>
-            </Label>
+            </p>
             <Input
               id="email"
               name="email"
@@ -216,9 +219,9 @@ const PersonalInfoForm: React.FC<personalInfoFormProps> = ({
             )}
           </div>
           <div className="w-full flex flex-col items-start gap-1">
-            <Label htmlFor="phone" className="text-lg font-normal">
+            <p className="text-lg font-normal">
               Phone <span className="text-red-500 text-xl">*</span>
-            </Label>
+            </p>
             <Input
               id="phone"
               name="phone"
@@ -235,9 +238,9 @@ const PersonalInfoForm: React.FC<personalInfoFormProps> = ({
         </div>
 
         <div className="w-full">
-          <Label htmlFor="maritalStatus" className="text-lg  font-normal">
+          <p className="text-lg  font-normal">
             Marital Status <span className="text-red-500 text-xl">*</span>
-          </Label>
+          </p>
 
           <RadioGroup
             name="maritalStatus"
@@ -247,24 +250,24 @@ const PersonalInfoForm: React.FC<personalInfoFormProps> = ({
             disabled={activeTab === "confirm"}
           >
             <div className="flex items-center space-x-5">
-              <RadioGroupItem value="single" id="single" />
+              <RadioGroupItem value="Single" id="Single" />
               <Label htmlFor="single">Single</Label>
             </div>
             <div className="flex items-center space-x-5">
-              <RadioGroupItem value="married" id="married" />
+              <RadioGroupItem value="Married" id="Married" />
               <Label htmlFor="married">Married</Label>
             </div>
             <div className="flex items-center space-x-5">
-              <RadioGroupItem value="other" id="other" />
+              <RadioGroupItem value="Other" id="Other" />
               <Label htmlFor="other">Other</Label>
             </div>
           </RadioGroup>
         </div>
 
         <div className="w-full flex flex-col items-start gap-1">
-          <Label htmlFor="address" className="text-lg font-normal">
+          <p className="text-lg font-normal">
             Address <span className="text-red-500 text-xl">*</span>
-          </Label>
+          </p>
           <Input
             id="address"
             name="address"
@@ -280,9 +283,9 @@ const PersonalInfoForm: React.FC<personalInfoFormProps> = ({
         </div>
 
         <div className="w-full flex flex-col items-start gap-1">
-          <Label htmlFor="streetAddress" className="text-lg font-normal">
+          <p className="text-lg font-normal">
             Street Address <span className="text-red-500 text-xl">*</span>
-          </Label>
+          </p>
           <Input
             id="streetAddress"
             name="streetAddress"
@@ -299,9 +302,9 @@ const PersonalInfoForm: React.FC<personalInfoFormProps> = ({
 
         <div className="flex flex-col md:flex-row w-full  items-start justify-between gap-6 md:gap-10">
           <div className="w-full flex flex-col items-start gap-1">
-            <Label htmlFor="city" className="text-lg font-normal">
+            <p className="text-lg font-normal">
               City <span className="text-red-500 text-xl">*</span>
-            </Label>
+            </p>
             <Input
               id="city"
               name="city"
@@ -316,9 +319,9 @@ const PersonalInfoForm: React.FC<personalInfoFormProps> = ({
             )}
           </div>
           <div className="w-full flex flex-col items-start gap-1">
-            <Label htmlFor="zipCode" className="text-lg font-normal">
+            <p className="text-lg font-normal">
               ZIP Code <span className="text-red-500 text-xl">*</span>
-            </Label>
+            </p>
             <Input
               id="zipCode"
               name="zipCode"
@@ -335,9 +338,10 @@ const PersonalInfoForm: React.FC<personalInfoFormProps> = ({
         </div>
 
         <div className="w-full flex flex-col items-start gap-1">
-          <Label htmlFor="livingYear" className="text-lg font-normal">
-            How long have you lived in your given address? <span className="text-red-500 text-xl">*</span>
-          </Label>
+          <p className="text-lg font-normal">
+            How long have you lived in your given address?{" "}
+            <span className="text-red-500 text-xl">*</span>
+          </p>
           <Input
             id="livingYear"
             name="livingYear"
@@ -354,9 +358,9 @@ const PersonalInfoForm: React.FC<personalInfoFormProps> = ({
 
         <div className="flex flex-col md:flex-row w-full  items-start justify-between gap-6 md:gap-10">
           <div className="w-full flex flex-col items-start gap-1">
-            <Label htmlFor="presentEmp" className="text-lg font-normal">
+            <p className="text-lg font-normal">
               Present Employer <span className="text-red-500 text-xl">*</span>
-            </Label>
+            </p>
             <Input
               id="presentEmp"
               name="presentEmp"
@@ -371,9 +375,9 @@ const PersonalInfoForm: React.FC<personalInfoFormProps> = ({
             )}
           </div>
           <div className="w-full flex flex-col items-start gap-1">
-            <Label htmlFor="occupation" className="text-lg font-normal">
+            <p className="text-lg font-normal">
               Occupation <span className="text-red-500 text-xl">*</span>
-            </Label>
+            </p>
             <Input
               id="occupation"
               name="occupation"
@@ -391,9 +395,10 @@ const PersonalInfoForm: React.FC<personalInfoFormProps> = ({
 
         <div className="flex flex-col md:flex-row w-full  items-start justify-between gap-6 md:gap-10">
           <div className="w-full flex flex-col items-start gap-1">
-            <Label htmlFor="grossIncome" className="text-lg font-normal">
-              Monthly Gross Income <span className="text-red-500 text-xl">*</span>
-            </Label>
+            <p className="text-lg font-normal">
+              Monthly Gross Income{" "}
+              <span className="text-red-500 text-xl">*</span>
+            </p>
             <Input
               id="grossIncome"
               name="grossIncome"
@@ -408,9 +413,9 @@ const PersonalInfoForm: React.FC<personalInfoFormProps> = ({
             )}
           </div>
           <div className="w-full flex flex-col items-start gap-1">
-            <Label htmlFor="yearlyIncome" className="text-lg font-normal">
+            <p className="text-lg font-normal">
               Yearly Income <span className="text-red-500 text-xl">*</span>
-            </Label>
+            </p>
             <Input
               id="yearlyIncome"
               name="yearlyIncome"

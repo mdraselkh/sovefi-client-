@@ -24,6 +24,7 @@ export class LenderService {
       });
       return createdLoan;
     } catch (error) {
+      console.log(error.message);
       throw new BadRequestException(
         error?.mete?.cause || error?.message || 'Failed to create loan',
       );
@@ -69,7 +70,6 @@ export class LenderService {
 
       return updatedLoan;
     } catch (error) {
-      console.log(error);
       throw new BadRequestException(
         error?.meta?.cause || error?.message || 'Failed to update loan',
       );
@@ -130,14 +130,29 @@ export class LenderService {
     try {
       const existingLoan = await this.prisma.loan.findUnique({
         where: { id: loanId, userId },
+        include: { personalInfo: true, securityInfo: true },
       });
+
       if (!existingLoan) {
         throw new BadRequestException('Loan not found');
       }
+
+      // Delete dependent rows
+      await this.prisma.personalInformation.deleteMany({
+        where: { loanId },
+      });
+
+      await this.prisma.securityInfo.deleteMany({
+        where: { loanId },
+      });
+
+      // Delete the loan
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
       const deletedLoan = await this.prisma.loan.delete({
         where: { id: loanId, userId },
       });
-      return deletedLoan;
+
+      return 'Loan deleted successfully';
     } catch (error) {
       throw new BadRequestException(
         error?.meta?.cause || error?.message || 'Failed to delete loan',

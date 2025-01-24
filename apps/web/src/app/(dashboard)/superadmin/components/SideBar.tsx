@@ -17,6 +17,7 @@ const SideBar: React.FC = () => {
   const router = useRouter();
   const [activeMenu, setActiveMenu] = useState<number | null>(null);
   const [activeChildId, setActiveChildId] = useState<number | null>(null);
+  // const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
 
 
   const menuItems: MenuItem[] = [
@@ -38,6 +39,7 @@ const SideBar: React.FC = () => {
       icon: "/profile-icon.png",
       path: "/superadmin/profile",
     },
+    
     {
       id: 4,
       title: "Loan Application",
@@ -113,25 +115,25 @@ const SideBar: React.FC = () => {
     },
     {
       id: 8,
-      title: "Users",
-      icon: "/users-icon.png",
-      path:"/superadmin/users",
-      // children: [
-      //   {
-      //     id: 81,
-      //     title: "All Users",
-      //     path: "/superadmin/user-list",
-      //   },
-      // ],
+      title: "Plans",
+      icon: "/plan.png",
+      path:"/superadmin/plans",
     },
     {
       id: 9,
+      title: "Users",
+      icon: "/users-icon.png",
+      path:"/superadmin/users",
+     
+    },
+    {
+      id: 10,
       title: "Inbox",
       icon: "/inbox-icon.png",
       path: "/superadmin/inbox",
     },
     {
-      id: 10,
+      id: 11,
       title: "Logout",
       icon: "/logout-icon.png",
       path: "/superadmin/logout",
