@@ -173,6 +173,7 @@ const PersonalInfoForm: React.FC<personalInfoFormProps> = ({
               onChange={handleChange}
               placeholder="Enter your full name"
               className="w-full py-6"
+              readOnly={activeTab === "confirm"}
             />
             {errors.fname && (
               <p className="text-red-500 text-sm">{errors.fname}</p>
@@ -190,6 +191,7 @@ const PersonalInfoForm: React.FC<personalInfoFormProps> = ({
               onChange={handleChange}
               placeholder="mm/dd/yyyy"
               className="w-full  py-6 "
+              readOnly={activeTab === "confirm"}
             />
             {errors.dob && <p className="text-red-500 text-sm">{errors.dob}</p>}
           </div>
@@ -207,6 +209,7 @@ const PersonalInfoForm: React.FC<personalInfoFormProps> = ({
               onChange={handleChange}
               placeholder="myname@gmail.com"
               className="w-full  py-6"
+              readOnly={activeTab === "confirm"}
             />
             {errors.email && (
               <p className="text-red-500 text-sm">{errors.email}</p>
@@ -223,6 +226,7 @@ const PersonalInfoForm: React.FC<personalInfoFormProps> = ({
               onChange={handleChange}
               placeholder="+013656445"
               className="w-full py-6 "
+              readOnly={activeTab === "confirm"}
             />
             {errors.phone && (
               <p className="text-red-500 text-sm">{errors.phone}</p>
@@ -240,6 +244,7 @@ const PersonalInfoForm: React.FC<personalInfoFormProps> = ({
             value={formData.maritalStatus}
             onValueChange={(value) => handleRadioChange("maritalStatus", value)}
             className="py-3  w-full flex flex-col items-start sm:flex-row sm:items-center justify-between"
+            disabled={activeTab === "confirm"}
           >
             <div className="flex items-center space-x-5">
               <RadioGroupItem value="single" id="single" />
@@ -267,6 +272,7 @@ const PersonalInfoForm: React.FC<personalInfoFormProps> = ({
             onChange={handleChange}
             placeholder=""
             className="w-full  py-6"
+            readOnly={activeTab === "confirm"}
           />
           {errors.address && (
             <p className="text-red-500 text-sm">{errors.address}</p>
@@ -284,6 +290,7 @@ const PersonalInfoForm: React.FC<personalInfoFormProps> = ({
             onChange={handleChange}
             placeholder=""
             className="w-full  py-6"
+            readOnly={activeTab === "confirm"}
           />
           {errors.streetAddress && (
             <p className="text-red-500 text-sm">{errors.streetAddress}</p>
@@ -302,6 +309,7 @@ const PersonalInfoForm: React.FC<personalInfoFormProps> = ({
               onChange={handleChange}
               placeholder="Enter City"
               className="w-full py-6 "
+              readOnly={activeTab === "confirm"}
             />
             {errors.city && (
               <p className="text-red-500 text-sm">{errors.city}</p>
@@ -318,6 +326,7 @@ const PersonalInfoForm: React.FC<personalInfoFormProps> = ({
               onChange={handleChange}
               placeholder="+12000"
               className="w-full  py-6 "
+              readOnly={activeTab === "confirm"}
             />
             {errors.zipCode && (
               <p className="text-red-500 text-sm">{errors.zipCode}</p>
@@ -336,6 +345,7 @@ const PersonalInfoForm: React.FC<personalInfoFormProps> = ({
             onChange={handleChange}
             placeholder=""
             className="w-full  py-6"
+            readOnly={activeTab === "confirm"}
           />
           {errors.livingYear && (
             <p className="text-red-500 text-sm">{errors.livingYear}</p>
@@ -354,6 +364,7 @@ const PersonalInfoForm: React.FC<personalInfoFormProps> = ({
               onChange={handleChange}
               placeholder="Amazon"
               className="w-full py-6 "
+              readOnly={activeTab === "confirm"}
             />
             {errors.presentEmp && (
               <p className="text-red-500 text-sm">{errors.presentEmp}</p>
@@ -370,6 +381,7 @@ const PersonalInfoForm: React.FC<personalInfoFormProps> = ({
               onChange={handleChange}
               placeholder="Admin"
               className="w-ful py-6 "
+              readOnly={activeTab === "confirm"}
             />
             {errors.occupation && (
               <p className="text-red-500 text-sm">{errors.occupation}</p>
@@ -389,6 +401,7 @@ const PersonalInfoForm: React.FC<personalInfoFormProps> = ({
               onChange={handleChange}
               placeholder="Enter your monthly gross income"
               className="w-full py-6"
+              readOnly={activeTab === "confirm"}
             />
             {errors.grossIncome && (
               <p className="text-red-500 text-sm">{errors.grossIncome}</p>
@@ -405,6 +418,7 @@ const PersonalInfoForm: React.FC<personalInfoFormProps> = ({
               onChange={handleChange}
               placeholder="Enter your yearly income"
               className="w-full py-6"
+              readOnly={activeTab === "confirm"}
             />
             {errors.yearlyIncome && (
               <p className="text-red-500 text-sm">{errors.yearlyIncome}</p>

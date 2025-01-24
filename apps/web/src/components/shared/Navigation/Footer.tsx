@@ -32,7 +32,7 @@ const Footer = () => {
             <div className="w-[180px] h-[80px]">
               <Link href="/">
                 <Image
-                  src="/footerLogo.svg"
+                  src="/sovefi_navlogo.png"
                   alt="Sovefi Logo"
                   width={140}
                   height={40}
@@ -41,7 +41,7 @@ const Footer = () => {
                 />
               </Link>
             </div>
-            <div className=" w-[180px] flex flex-1 gap-2 items-center justify-center ">
+            <div className=" w-[180px] flex flex-1 gap-4 items-center justify-center ">
               {socialLinks?.map((icon, index) => {
                 return (
                   <Link
@@ -66,11 +66,11 @@ const Footer = () => {
           </div>
           <div className="flex flex-col items-start gap-3">
             <span className="text-[#3D83FF] text-2xl font-semibold"> Auto</span>
-            <Link href="#" className="text-black hover:underline">
+            <Link href="/auto-loan" className="text-black hover:underline">
               {" "}
               Auto Refinance
             </Link>
-            <Link href="#" className="text-black hover:underline">
+            <Link href="/auto-loan" className="text-black hover:underline">
               {" "}
               Classic Car Financing
             </Link>
@@ -80,11 +80,11 @@ const Footer = () => {
               {" "}
               Home Improvement
             </span>
-            <Link href="#" className="text-black hover:underline">
+            <Link href="/auto-loan" className="text-black hover:underline">
               {" "}
               Basement Remodal Loans
             </Link>
-            <Link href="#" className="text-black hover:underline">
+            <Link href="/auto-loan" className="text-black hover:underline">
               {" "}
               Home Improvement Loans
             </Link>

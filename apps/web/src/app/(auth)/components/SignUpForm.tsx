@@ -14,6 +14,7 @@ import { toast } from "sonner";
 import { z } from "zod";
 import { AxiosResponse, AxiosError } from "axios";
 import axiosInstance from "@/lib/axiosInstance";
+import { EyeIcon, EyeOffIcon } from "lucide-react";
 
 const signUpBaseSchema = z.object({
   fname: z.string().nonempty("First Name is required"),
@@ -44,6 +45,9 @@ const SignUpForm = () => {
     gender: "",
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [isLoading, setIsLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -113,6 +117,7 @@ const SignUpForm = () => {
     }
 
     setErrors({});
+    setIsLoading(true);
 
     const formattedData = {
       fullName: formData.mname
@@ -124,7 +129,6 @@ const SignUpForm = () => {
     };
     console.log(formattedData);
 
-
     axiosInstance
       .post("/auth/register", formattedData)
       .then((response: AxiosResponse) => {
@@ -134,7 +138,10 @@ const SignUpForm = () => {
       })
       .catch((error: AxiosError) => {
         console.error("Error:", error.response?.data || error.message);
-       toast.error("Something went wrong");
+        toast.error(error.message || "Something went wrong");
+      })
+      .finally(() => {
+        setIsLoading(false);
       });
 
     handleReset();
@@ -226,40 +233,71 @@ const SignUpForm = () => {
             <p className="text-red-500 text-sm">{errors.email}</p>
           )}
         </div>
-        <div className="flex flex-col md:flex-row w-full  items-start justify-between gap-5">
-          <div className="w-full flex flex-col items-start gap-1">
-            <Label htmlFor="password" className="text-lg font-normal">
-              Create Password <span className="text-red-500 text-xl">*</span>
-            </Label>
-            <Input
-              id="password"
-              name="password"
-              value={formData.password}
-              onChange={handleChange}
-              placeholder="Create a Password"
-              className="w-full  py-6"
-            />
-            {errors.password && (
-              <p className="text-red-500 text-sm">{errors.password}</p>
+        <div className="flex flex-col md:flex-row w-full items-start justify-between gap-5">
+      {/* Create Password Field */}
+      <div className="w-full flex flex-col items-start gap-1 relative">
+        <label htmlFor="password" className="text-lg font-normal">
+          Create Password <span className="text-red-500 text-xl">*</span>
+        </label>
+        <div className="w-full relative">
+          <input
+            id="password"
+            name="password"
+            type={showPassword ? "text" : "password"}
+            value={formData.password}
+            onChange={handleChange}
+            placeholder="Create a Password"
+            className="w-full py-[14px] px-4 pr-12 border rounded text-sm"
+          />
+          <button
+            type="button"
+            onClick={() => setShowPassword(!showPassword)}
+            className="absolute top-1/2 right-4 transform -translate-y-1/2 text-gray-500"
+          >
+            {showPassword ? (
+              <EyeIcon className="w-6 h-6" />
+            ) : (
+              <EyeOffIcon className="w-6 h-6" />
             )}
-          </div>
-          <div className="w-full flex flex-col items-start gap-1">
-            <Label htmlFor="confirmPass" className="text-lg font-normal">
-              Confirm Password <span className="text-red-500 text-xl">*</span>
-            </Label>
-            <Input
-              id="confirmPass"
-              name="confirmPass"
-              value={formData.confirmPass}
-              onChange={handleChange}
-              placeholder="Retype Your Password"
-              className="w-full  py-6"
-            />
-            {errors.confirmPass && (
-              <p className="text-red-500 text-sm">{errors.confirmPass}</p>
-            )}
-          </div>
+          </button>
         </div>
+        {errors.password && (
+          <p className="text-red-500 text-sm">{errors.password}</p>
+        )}
+      </div>
+
+      {/* Confirm Password Field */}
+      <div className="w-full flex flex-col items-start gap-1 relative">
+        <label htmlFor="confirmPass" className="text-lg font-normal">
+          Confirm Password <span className="text-red-500 text-xl">*</span>
+        </label>
+        <div className="w-full relative">
+          <input
+            id="confirmPass"
+            name="confirmPass"
+            type={showConfirmPassword ? "text" : "password"}
+            value={formData.confirmPass}
+            onChange={handleChange}
+            placeholder="Retype Your Password"
+            className="w-full py-[14px] px-4 pr-12 border rounded text-sm"
+          />
+          <button
+            type="button"
+            onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+            className="absolute top-1/2 right-4 transform -translate-y-1/2 text-gray-500"
+          >
+            {showConfirmPassword ? (
+              <EyeIcon className="w-6 h-6" />
+            ) : (
+              <EyeOffIcon className="w-6 h-6" />
+            )}
+          </button>
+        </div>
+        {errors.confirmPass && (
+          <p className="text-red-500 text-sm">{errors.confirmPass}</p>
+        )}
+      </div>
+    </div>
         <div className="w-full flex flex-col items-start gap-1">
           <Label htmlFor="gender" className="text-lg  font-normal">
             Select Your Gender <span className="text-red-500 text-xl">*</span>
@@ -289,9 +327,10 @@ const SignUpForm = () => {
         <div className="w-full">
           <button
             type="submit"
-            className="rounded-md bg-[#2563EB] text-center py-[8px] w-full text-xl text-white font-semibold"
+            className={`rounded-md bg-[#2563EB] text-center py-[8px] w-full text-xl text-white font-semibold ${isLoading ? 'bg-[#4e78d3]' : 'bg-[#2563EB]'}`}
+            disabled={isLoading}
           >
-            Sign Up
+            {isLoading ? "Loading..." : "Sign Up"}
           </button>
         </div>
       </form>

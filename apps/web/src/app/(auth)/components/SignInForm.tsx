@@ -3,6 +3,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import axiosInstance from "@/lib/axiosInstance";
 import { login } from "@/redux/store/userSlice";
+import { EyeIcon, EyeOffIcon } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import React, { useState } from "react";
@@ -31,6 +32,8 @@ const SignInForm = () => {
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
   const dispatch = useDispatch();
+    const [showPassword, setShowPassword] = useState(false);
+  
  
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -73,6 +76,8 @@ const SignInForm = () => {
       setErrors(validationErrors);
       return;
     }
+
+    console.log(formData);
 
     setErrors({});
     setIsLoading(true);
@@ -142,7 +147,7 @@ const SignInForm = () => {
           )}
         </div>
 
-        <div className="w-full flex flex-col items-start gap-1">
+        {/* <div className="w-full flex flex-col items-start gap-1">
           <Label htmlFor="password" className="text-lg font-normal">
             Password <span className="text-red-500 text-xl">*</span>
           </Label>
@@ -157,7 +162,39 @@ const SignInForm = () => {
           {errors.password && (
             <p className="text-red-500 text-sm">{errors.password}</p>
           )}
+        </div> */}
+
+       <div className="w-full flex flex-col items-start gap-1 relative">
+        <label htmlFor="password" className="text-lg font-normal">
+          Password <span className="text-red-500 text-xl">*</span>
+        </label>
+        <div className="w-full relative">
+          <input
+            id="password"
+            name="password"
+            type={showPassword ? "text" : "password"}
+            value={formData.password}
+            onChange={handleChange}
+            placeholder="Enter Your Password"
+            className="w-full py-[14px] px-4 pr-12 border rounded text-sm"
+          />
+          <button
+            type="button"
+            onClick={() => setShowPassword(!showPassword)}
+            className="absolute top-1/2 right-4 transform -translate-y-1/2 text-gray-500"
+          >
+            {showPassword ? (
+              <EyeIcon className="w-6 h-6" />
+            ) : (
+              <EyeOffIcon className="w-6 h-6" />
+            )}
+          </button>
         </div>
+        {errors.password && (
+          <p className="text-red-500 text-sm">{errors.password}</p>
+        )}
+      </div>
+
         <Link href="#">
           <button className="text-[#2563EB] text-left underline">
             Forget Password

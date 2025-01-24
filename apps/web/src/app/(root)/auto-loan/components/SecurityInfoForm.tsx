@@ -131,6 +131,7 @@ const SecurityInfoForm: React.FC<securityInfoFormProps> = ({
               value={formData.collateralType}
               onValueChange={(value) => handleRadioChange("collateralType", value)}
               className="py-3 w-full flex flex-col items-start sm:flex-row  sm:items-center justify-between font-normal"
+              disabled={activeTab === "confirm"}
             >
               <div className="flex items-center space-x-5">
                 <RadioGroupItem value="property" id="property" />
@@ -162,6 +163,7 @@ const SecurityInfoForm: React.FC<securityInfoFormProps> = ({
               onChange={handleChange}
               placeholder="Includes details like make model,registration, or account number if applicable. "
               className="w-full py-6"
+              readOnly={activeTab === "confirm"}
             />
             {errors.collateralDesc && (
               <p className="text-red-500 text-sm">{errors.collateralDesc}</p>
@@ -178,6 +180,7 @@ const SecurityInfoForm: React.FC<securityInfoFormProps> = ({
               onChange={handleChange}
               placeholder=""
               className="w-full py-6"
+              readOnly={activeTab === "confirm"}
             />
             {errors.estimatedValue && (
               <p className="text-red-500 text-sm">{errors.estimatedValue}</p>
@@ -194,6 +197,7 @@ const SecurityInfoForm: React.FC<securityInfoFormProps> = ({
               onChange={handleChange}
               placeholder=""
               className="w-full py-6"
+              readOnly={activeTab === "confirm"}
             />
             {errors.guarantorName && (
               <p className="text-red-500 text-sm">{errors.guarantorName}</p>
@@ -210,6 +214,7 @@ const SecurityInfoForm: React.FC<securityInfoFormProps> = ({
               onChange={handleChange}
               placeholder=""
               className="w-full py-6"
+              readOnly={activeTab === "confirm"}
             />
             {errors.contactInfo && (
               <p className="text-red-500 text-sm">{errors.contactInfo}</p>
@@ -226,6 +231,7 @@ const SecurityInfoForm: React.FC<securityInfoFormProps> = ({
               onChange={handleChange}
               placeholder=""
               className="w-full py-6"
+              readOnly={activeTab === "confirm"}
             />
             {errors.guarantorRel && (
               <p className="text-red-500 text-sm">{errors.guarantorRel}</p>

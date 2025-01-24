@@ -200,7 +200,7 @@ const LoanInfoForm: React.FC<LoanInfoFormProps> = ({
                 onChange={handleChange}
                 placeholder="Type Here"
                 className="w-full  py-6 "
-                readOnly
+                readOnly={activeTab === "confirm"}
               />
               {errors.loanAmount && (
                 <p className="text-red-500 text-sm">{errors.loanAmount}</p>
@@ -249,7 +249,7 @@ const LoanInfoForm: React.FC<LoanInfoFormProps> = ({
                 onChange={handleChange}
                 placeholder="Type Rate"
                 className="w-full  py-6 "
-                readOnly
+                readOnly={activeTab === "confirm"}
               />
 
               {errors.rateType && (

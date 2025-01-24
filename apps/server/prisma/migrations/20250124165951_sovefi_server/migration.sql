@@ -19,6 +19,9 @@ CREATE TYPE "MaritialState" AS ENUM ('Single', 'Married', 'Other');
 -- CreateEnum
 CREATE TYPE "CollateralType" AS ENUM ('Property', 'Vehicle', 'SavingsInvestment', 'Other');
 
+-- CreateEnum
+CREATE TYPE "status" AS ENUM ('Approved', 'Pending', 'Rejected');
+
 -- CreateTable
 CREATE TABLE "users" (
     "id" SERIAL NOT NULL,
@@ -59,6 +62,8 @@ CREATE TABLE "loan" (
     "interest" DOUBLE PRECISION NOT NULL,
     "purpose" TEXT NOT NULL,
     "hearAboutUs" "HowHear" NOT NULL,
+    "userId" INTEGER NOT NULL,
+    "status" "status" NOT NULL DEFAULT 'Pending',
 
     CONSTRAINT "loan_pkey" PRIMARY KEY ("id")
 );
@@ -113,6 +118,9 @@ CREATE UNIQUE INDEX "loanInformation_loanId_key" ON "loanInformation"("loanId");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "securityInfo_loanId_key" ON "securityInfo"("loanId");
+
+-- AddForeignKey
+ALTER TABLE "loan" ADD CONSTRAINT "loan_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "loanInformation" ADD CONSTRAINT "loanInformation_loanId_fkey" FOREIGN KEY ("loanId") REFERENCES "loan"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
