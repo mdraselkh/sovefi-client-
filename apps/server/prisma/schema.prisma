@@ -94,6 +94,7 @@ model Loan {
   purpose               String
   hearAboutUs           HowHear
   paymentMethod         payment
+  createdAt             DateTime          @default(now())
   userId                Int
   status                status  @default(Pending)
   
