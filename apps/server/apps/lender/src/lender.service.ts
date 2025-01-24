@@ -24,6 +24,7 @@ export class LenderService {
       });
       return createdLoan;
     } catch (error) {
+      console.log(error.message);
       throw new BadRequestException(
         error?.mete?.cause || error?.message || 'Failed to create loan',
       );
