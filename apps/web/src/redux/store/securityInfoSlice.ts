@@ -11,7 +11,7 @@ interface SecurityInfo {
   }
 
 const defaultState: SecurityInfo = {
-  collateralType: "property",
+  collateralType: "Property",
   collateralDesc: "",
   estimatedValue: "",
   guarantorName: "",

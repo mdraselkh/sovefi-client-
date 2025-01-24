@@ -175,8 +175,8 @@ const LoanInfoForm: React.FC<LoanInfoFormProps> = ({
               </SelectTrigger>
               <SelectContent>
                 <SelectGroup>
-                  <SelectItem value="individual">Individual</SelectItem>
-                  <SelectItem value="joint">Joint</SelectItem>
+                  <SelectItem value="Individual">Individual</SelectItem>
+                  <SelectItem value="Joint">Joint</SelectItem>
                 </SelectGroup>
               </SelectContent>
             </Select>
@@ -304,9 +304,9 @@ const LoanInfoForm: React.FC<LoanInfoFormProps> = ({
               </SelectTrigger>
               <SelectContent>
                 <SelectGroup>
-                  <SelectItem value="website">Website</SelectItem>
-                  <SelectItem value="facebook">Facebook</SelectItem>
-                  <SelectItem value="other">Other</SelectItem>
+                  <SelectItem value="Website">Website</SelectItem>
+                  <SelectItem value="Facebook">Facebook</SelectItem>
+                  <SelectItem value="Other">Other</SelectItem>
                 </SelectGroup>
               </SelectContent>
             </Select>
@@ -329,11 +329,11 @@ const LoanInfoForm: React.FC<LoanInfoFormProps> = ({
               disabled={activeTab === "confirm"}
             >
               <div className="flex items-center space-x-5">
-                <RadioGroupItem value="autopay" id="autopay" />
+                <RadioGroupItem value="Autopay" id="Autopay" />
                 <Label htmlFor="autopay">AutoPay</Label>
               </div>
               <div className="flex items-center space-x-5">
-                <RadioGroupItem value="invoice" id="invoice" />
+                <RadioGroupItem value="Invoice" id="invoice" />
                 <Label htmlFor="invoice">Invoice</Label>
               </div>
             </RadioGroup>

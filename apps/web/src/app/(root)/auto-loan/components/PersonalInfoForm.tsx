@@ -250,15 +250,15 @@ const PersonalInfoForm: React.FC<personalInfoFormProps> = ({
             disabled={activeTab === "confirm"}
           >
             <div className="flex items-center space-x-5">
-              <RadioGroupItem value="single" id="single" />
+              <RadioGroupItem value="Single" id="Single" />
               <Label htmlFor="single">Single</Label>
             </div>
             <div className="flex items-center space-x-5">
-              <RadioGroupItem value="married" id="married" />
+              <RadioGroupItem value="Married" id="Married" />
               <Label htmlFor="married">Married</Label>
             </div>
             <div className="flex items-center space-x-5">
-              <RadioGroupItem value="other" id="other" />
+              <RadioGroupItem value="Other" id="Other" />
               <Label htmlFor="other">Other</Label>
             </div>
           </RadioGroup>
