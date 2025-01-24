@@ -37,6 +37,7 @@ const Confirm = () => {
       router.push(`/sign-in?redirect=${pathname}`);
       return;
     }
+    console.log(isAuthenticated);
 
     const {
       applicationType,
@@ -72,6 +73,8 @@ const Confirm = () => {
       guarantorRel,
     } = securityInfo;
 
+    const dateOfBirth = new Date(dob).toISOString();
+
     const submissionData = {
       applicationType: applicationType,
       amount: Number(loanAmount),
@@ -83,13 +86,13 @@ const Confirm = () => {
       personalInfo: {
         fullName: fname,
         email: email,
-        dateOfBirth: dob,
+        dateOfBirth: dateOfBirth,
         phone: phone,
-        maritalState: maritalStatus,
+        maritialState: maritalStatus,
         address: address,
         streetAddress: streetAddress,
         city: city,
-        zipCode: zipCode,
+        zipCode: Number(zipCode),
         livedInAddress: livingYear,
         presentEmployer: presentEmp,
         occupation: occupation,
@@ -107,31 +110,24 @@ const Confirm = () => {
     };
 
     console.log("Submission Data:", submissionData);
-    // setIsLoading(true);
+    setIsLoading(true);
 
-    // axiosInstance
-    //   .post("/loans", submissionData)
-    //   .then((response: AxiosResponse) => {
-    //     console.log("Response:", response.data);
-    //     toast.success("Application Form submitted successfully!");
-    //     handleReset();
-    //   })
-    //   .catch((error: AxiosError) => {
-    //     console.error("Error:", error.response?.data || error.message);
-    //     toast.error(error.message || "Something went wrong");
-    //   })
-    //   .finally(() => {
-    //     setIsLoading(false);
-    //   });
-
-    // dispatch(completeSubmission(submissionData));
-    // console.log("Dispatched completeSubmission action.");
-    // console.log("Form submitted successfully:", submissionData);
-    // toast.success("Form submitted successfully");
-
-    // setIsSubmit(true);
-
-    // handleReset();
+    axiosInstance
+      .post("/loans", submissionData)
+      .then((response: AxiosResponse) => {
+        console.log("Response:", response.data);
+        toast.success("Application Form submitted successfully!");
+        dispatch(completeSubmission(submissionData));
+        setIsSubmit(true);
+        handleReset();
+      })
+      .catch((error: AxiosError) => {
+        console.error("Error:", error.response?.data || error.message);
+        toast.error(error.message || "Something went wrong");
+      })
+      .finally(() => {
+        setIsLoading(false);
+      });
   };
 
   const handleReset = () => {

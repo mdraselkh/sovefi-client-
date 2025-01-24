@@ -112,7 +112,7 @@ const SignInForm = () => {
       })
       .catch((error) => {
         console.error("Error during login:", error);
-        toast.error("An error occurred. Please try again.");
+        toast.error(error.message || "An error occurred. Please try again.");
       })
       .finally(() => {
         setIsLoading(false);
