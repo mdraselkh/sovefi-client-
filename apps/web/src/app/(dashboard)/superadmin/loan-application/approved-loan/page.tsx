@@ -1,92 +1,124 @@
 "use client";
+import axiosInstance from "@/lib/axiosInstance";
+import { AxiosError, AxiosResponse } from "axios";
 import Image from "next/image";
-import React from "react";
+import React, { useEffect, useState } from "react";
+import { toast } from "sonner";
 
 const Page = () => {
-  const data = [
-    {
-      id: 1,
-      type: "Investment",
-      sentDate: "2025-01-01",
-      name: "John Doe",
-      amount: 1000,
-      status: "Pending",
-    },
-    {
-      id: 2,
-      type: "Savings",
-      sentDate: "2025-01-10",
-      name: "Alice Smith",
-      amount: 500,
-      status: "Approved",
-    },
-    {
-      id: 3,
-      type: "Loan",
-      sentDate: "2025-01-15",
-      name: "Charlie Brown",
-      amount: 2000,
-      status: "Approved",
-    },
-    {
-      id: 4,
-      type: "Payment",
-      sentDate: "2025-01-20",
-      name: "Eve Johnson",
-      amount: 750,
-      status: "Pending",
-    },
-    {
-      id: 5,
-      type: "Deposit",
-      sentDate: "2025-01-25",
-      name: "Grace Lee",
-      amount: 1500,
-      status: "Approved",
-    },
-    {
-      id: 6,
-      type: "Investment",
-      sentDate: "2025-01-30",
-      name: "Ivy Wilson",
-      amount: 1800,
-      status: "Pending",
-    },
-    {
-      id: 7,
-      type: "Savings",
-      sentDate: "2025-02-01",
-      name: "Kelly Davis",
-      amount: 400,
-      status: "Approved",
-    },
-    {
-      id: 8,
-      type: "Loan",
-      sentDate: "2025-02-05",
-      name: "Mason Clark",
-      amount: 1200,
-      status: "Approved",
-    },
-    {
-      id: 9,
-      type: "Payment",
-      sentDate: "2025-02-10",
-      name: "Oliver Hall",
-      amount: 600,
-      status: "Pending",
-    },
-    {
-      id: 10,
-      type: "Deposit",
-      sentDate: "2025-02-15",
-      name: "Quinn Harris",
-      amount: 1400,
-      status: "Pending",
-    },
-  ];
+  // const data = [
+  //   {
+  //     id: 1,
+  //     type: "Investment",
+  //     sentDate: "2025-01-01",
+  //     name: "John Doe",
+  //     amount: 1000,
+  //     status: "Pending",
+  //   },
+  //   {
+  //     id: 2,
+  //     type: "Savings",
+  //     sentDate: "2025-01-10",
+  //     name: "Alice Smith",
+  //     amount: 500,
+  //     status: "Approved",
+  //   },
+  //   {
+  //     id: 3,
+  //     type: "Loan",
+  //     sentDate: "2025-01-15",
+  //     name: "Charlie Brown",
+  //     amount: 2000,
+  //     status: "Approved",
+  //   },
+  //   {
+  //     id: 4,
+  //     type: "Payment",
+  //     sentDate: "2025-01-20",
+  //     name: "Eve Johnson",
+  //     amount: 750,
+  //     status: "Pending",
+  //   },
+  //   {
+  //     id: 5,
+  //     type: "Deposit",
+  //     sentDate: "2025-01-25",
+  //     name: "Grace Lee",
+  //     amount: 1500,
+  //     status: "Approved",
+  //   },
+  //   {
+  //     id: 6,
+  //     type: "Investment",
+  //     sentDate: "2025-01-30",
+  //     name: "Ivy Wilson",
+  //     amount: 1800,
+  //     status: "Pending",
+  //   },
+  //   {
+  //     id: 7,
+  //     type: "Savings",
+  //     sentDate: "2025-02-01",
+  //     name: "Kelly Davis",
+  //     amount: 400,
+  //     status: "Approved",
+  //   },
+  //   {
+  //     id: 8,
+  //     type: "Loan",
+  //     sentDate: "2025-02-05",
+  //     name: "Mason Clark",
+  //     amount: 1200,
+  //     status: "Approved",
+  //   },
+  //   {
+  //     id: 9,
+  //     type: "Payment",
+  //     sentDate: "2025-02-10",
+  //     name: "Oliver Hall",
+  //     amount: 600,
+  //     status: "Pending",
+  //   },
+  //   {
+  //     id: 10,
+  //     type: "Deposit",
+  //     sentDate: "2025-02-15",
+  //     name: "Quinn Harris",
+  //     amount: 1400,
+  //     status: "Pending",
+  //   },
+  // ];
 
-  const filterData = data.filter((d) => d.status === "Approved");
+
+  // const filterData = data.filter((d) => d.status === "Approved");
+
+  const [pendingLoanData, setPendingLoanData] = useState<
+    {
+      id: number;
+      type: string;
+      sentDate: string;
+      name: string;
+      amount: number;
+      status: string;
+    }[]
+  >([]);
+
+  useEffect(() => {
+    fetchPendingLoan();
+  }, []);
+
+  const fetchPendingLoan = async () => {
+    try {
+      const response: AxiosResponse = await axiosInstance.get(
+        `/loans/admin?page=1&limit=10&status=Pending`
+      );
+      setPendingLoanData(response.data);
+      toast.success("Pending loans fetched successfully!");
+    } catch (error: AxiosError | any) {
+      console.error("Error fetching pending loans:", error?.response?.data || error.message);
+      toast.error(error.message || "Failed to fetch pending loans.");
+    }
+  };
 
   const handleEdit = (id: number) => {
     console.log(`Edit action triggered for ${id}`);
@@ -137,10 +169,10 @@ const Page = () => {
             </tr>
           </thead>
           <tbody>
-            {filterData.map((item) => (
-              <tr key={item.id} className="border-b">
-                <td className="px-8 py-6">{item.type}</td>
-                <td className="px-8 py-6">{item.sentDate}</td>
+            {pendingLoanData.map((item) => (
+              <tr key={item?.id} className="border-b">
+                <td className="px-8 py-6">{item?.type}</td>
+                <td className="px-8 py-6">{item?.sentDate}</td>
                 <td className="px-8 py-6">{item.name}</td>
                 <td className="px-8 py-6">${item.amount}</td>
                 <td className="px-8 py-6">
