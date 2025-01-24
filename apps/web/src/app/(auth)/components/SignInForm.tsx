@@ -89,8 +89,8 @@ const SignInForm = () => {
       .then((response) => {
         console.log(response);
         if (response.status===201) {
-          const accessToken = response.data.accessToken;
-          const user=response.data.user;
+          const accessToken = response.data.data.accessToken;
+          const user=response.data.data.user;
           console.log(accessToken,user);
           if (accessToken) {
             localStorage.setItem("accessToken", accessToken);
@@ -112,7 +112,7 @@ const SignInForm = () => {
       })
       .catch((error) => {
         console.error("Error during login:", error);
-        toast.error(error.message || "An error occurred. Please try again.");
+        toast.error(error.response.data.message || "An error occurred. Please try again.");
       })
       .finally(() => {
         setIsLoading(false);
