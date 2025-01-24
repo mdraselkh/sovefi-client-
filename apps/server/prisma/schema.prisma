@@ -116,13 +116,13 @@ model PersonalInformation {
   fullName              String  
   email                 String
   dateOfBirth           DateTime
-  phone                 Int
+  phone                 String
   maritialState         MaritialState
   address               String
   streetAddress         String
   city                  String
   zipCode               Int
-  livedInAddress        Int
+  livedInAddress        String
   presentEmployer       String
   occupation            String
   monthlyIncome         Float
@@ -138,7 +138,7 @@ model SecurityInfo {
   id                        Int             @id   @default(autoincrement())
   collateralType            CollateralType
   collateralDescription     String
-  estimatedValue            String
+  estimatedValue            Float
   guarantorsName            String
   guarantorsContact         String
   guarantorsRelationship    String

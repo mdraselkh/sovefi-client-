@@ -34,9 +34,9 @@ export class PersonalInformationDto {
   @Type(() => Date)
   dateOfBirth: Date;
 
-  @IsInt()
+  @IsString()
   @MaxLength(15)
-  phone: number; // Updated to match Prisma schema
+  phone: string; // Updated to match Prisma schema
 
   @IsEnum(MaritialState)
   maritialState: MaritialState;
@@ -57,9 +57,9 @@ export class PersonalInformationDto {
   @Min(10000) // Assuming a valid minimum for zip code
   zipCode: number; // Kept as Int to match Prisma schema
 
-  @IsInt()
+  @IsString()
   @Min(0)
-  livedInAddress: number; // Kept as Int to match Prisma schema
+  livedInAddress: string; // Kept as Int to match Prisma schema
 
   @IsString()
   @MaxLength(100)
@@ -88,7 +88,7 @@ export class SecurityInfoDto {
 
   @IsNumber()
   @IsPositive()
-  estimatedValue: string; // Updated to Number for accuracy
+  estimatedValue: number; // Updated to Number for accuracy
 
   @IsString()
   @MaxLength(100)
