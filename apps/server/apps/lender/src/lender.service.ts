@@ -96,12 +96,34 @@ export class LenderService {
     }
   }
 
-  async findAll(userId: number) {
+  async findAll(userId: number, page: number = 1, limit: number = 100) {
     try {
-      const loans = await this.prisma.loan.findMany({
-        where: { userId },
-      });
-      return loans;
+      // Validate and sanitize pagination inputs
+      page = isNaN(page) || page < 1 ? 1 : page; // Ensure page is at least 1
+      limit = isNaN(limit) || limit < 1 ? 10 : Math.min(limit, 100); // Ensure limit is at least 1 and capped at 100
+
+      const skip = (page - 1) * limit;
+
+      const [loans, totalItems] = await Promise.all([
+        this.prisma.loan.findMany({
+          skip,
+          take: limit,
+          orderBy: { createdAt: 'desc' },
+          where: { userId },
+        }),
+        this.prisma.loan.count({ where: { userId } }),
+      ]);
+
+      return {
+        success: true,
+        loans,
+        meta: {
+          currentPage: page,
+          totalPages: Math.ceil(totalItems / limit),
+          totalItems,
+          limit,
+        },
+      };
     } catch (error) {
       throw new BadRequestException(
         error?.meta?.cause || error?.message || 'Failed to fetch loans',
@@ -156,6 +178,41 @@ export class LenderService {
     } catch (error) {
       throw new BadRequestException(
         error?.meta?.cause || error?.message || 'Failed to delete loan',
+      );
+    }
+  }
+
+  async findAllLoanForAdmin(
+    page: number = 1,
+    limit: number = 10,
+    status?: status,
+  ) {
+    try {
+      const skip = (page - 1) * limit;
+
+      const [loans, totalCount] = await Promise.all([
+        this.prisma.loan.findMany({
+          skip,
+          take: limit,
+          where: {
+            status: status ? status : undefined,
+          },
+          orderBy: { createdAt: 'desc' },
+        }),
+        this.prisma.loan.count({
+          where: { status: status ? status : undefined },
+        }), // Total count for pagination metadata
+      ]);
+
+      return {
+        loans,
+        totalCount,
+        currentPage: page,
+        totalPages: Math.ceil(totalCount / limit),
+      };
+    } catch (error) {
+      throw new BadRequestException(
+        error?.meta?.cause || error?.message || 'Failed to fetch loans',
       );
     }
   }
