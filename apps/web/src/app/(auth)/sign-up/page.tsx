@@ -50,6 +50,7 @@ const SignUpPage = () => {
             Sign Up
           </button>
         </div>
+        
         {activeTab === "sign-in" && <SignInForm />}
         {activeTab === "sign-up" && <SignUpForm />}
       </div>

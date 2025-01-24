@@ -1,6 +1,6 @@
 "use client";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import SignInForm from "../components/SignInForm";
 import SignUpForm from "../components/SignUpForm";
 
@@ -50,7 +50,9 @@ const SignInPage = () => {
             Sign Up
           </button>
         </div>
-        {activeTab === "sign-in" && <SignInForm />}
+        <Suspense fallback={<div>Loading...</div>}>
+          {activeTab === "sign-in" && <SignInForm />}
+        </Suspense>
         {activeTab === "sign-up" && <SignUpForm />}
       </div>
     </div>

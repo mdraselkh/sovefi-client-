@@ -16,7 +16,7 @@ import { RootState } from "@/redux/store";
 import { usePathname, useRouter } from "next/navigation";
 import axiosInstance from "@/lib/axiosInstance";
 import { AxiosError, AxiosResponse } from "axios";
-import path from "path";
+
 
 const Confirm = () => {
   const [isSubmit, setIsSubmit] = useState<boolean>(false);
