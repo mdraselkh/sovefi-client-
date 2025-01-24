@@ -14,7 +14,9 @@ import { LenderService } from './lender.service';
 import { CreateLoanDto } from './dto/createLoan.dto';
 import { JwtAuthGuard } from 'apps/auth/src/guards/jwt-auth-guard';
 import { UpdateLoanDto } from './dto/updateLoan.dto';
-import { status } from '@prisma/client';
+import { Role, status } from '@prisma/client';
+import { RolesGuard } from 'apps/auth/src/roles.guard';
+import { Roles } from 'apps/auth/src/roles.decorator';
 
 @Controller('loans')
 export class LenderController {
@@ -38,29 +40,13 @@ export class LenderController {
     return this.lenderService.update(userId, +loanId, updateLoanDto);
   }
 
-  @Get('/status')
-  @UseGuards(JwtAuthGuard)
-  statusUpdate(
-    @Req() req,
-    @Query('loanId') loanId: number,
-    @Query('status') status: status,
-  ) {
-    const userId = req.user.id;
-    return this.lenderService.statusUpdate(userId, +loanId, status);
-  }
-
   @Get()
   @UseGuards(JwtAuthGuard)
-  findAll(@Req() req) {
+  findAll(@Req() req, @Query() query) {
+    console.log(query);
+    const { page, limit } = query;
     const userId = req.user.id;
-    return this.lenderService.findAll(userId);
-  }
-
-  @Get(':loanId')
-  @UseGuards(JwtAuthGuard)
-  findOne(@Req() req, @Param('loanId') loanId: number) {
-    const userId = req.user.id;
-    return this.lenderService.findOne(userId, +loanId);
+    return this.lenderService.findAll(userId, Number(page), Number(limit));
   }
 
   @Delete(':loanId')
@@ -68,5 +54,37 @@ export class LenderController {
   remove(@Req() req, @Param('loanId') loanId: number) {
     const userId = req.user.id;
     return this.lenderService.delete(userId, +loanId);
+  }
+
+  @Put('/status/:loanId')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.SUPERADMIN)
+  statusUpdate(
+    @Req() req,
+    @Param('loanId') loanId: number,
+    @Body('status') status: status,
+  ) {
+    const userId = req.user.id;
+    return this.lenderService.statusUpdate(userId, +loanId, status);
+  }
+
+  @Get('/admin')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.SUPERADMIN)
+  findAllAdmin(@Query() query) {
+    const { page, limit, status } = query;
+    console.log(query);
+    return this.lenderService.findAllLoanForAdmin(
+      Number(page),
+      Number(limit),
+      status,
+    );
+  }
+
+  @Get('single/:loanId')
+  @UseGuards(JwtAuthGuard)
+  findOne(@Req() req, @Param('loanId') loanId: number) {
+    const userId = req.user.id;
+    return this.lenderService.findOne(userId, +loanId);
   }
 }
