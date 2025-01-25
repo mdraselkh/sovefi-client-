@@ -15,6 +15,24 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/components/ui/pagination";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+
+interface Loan {
+  id: number;
+  applicationType: string;
+  createdAt: string;
+  personalInfo: {
+    fullName: string;
+  };
+  amount: number;
+  status: string;
+}
 
 const Page = () => {
   const user = useSelector((state: RootState) => state.user.user);
@@ -24,12 +42,20 @@ const Page = () => {
 
   console.log(isAuthenticated, user);
 
-  const [approvedLoanData, setApprovedLoanData] = useState<[]>([]);
+  // const [approvedLoanData, setApprovedLoanData] = useState<Loan[]>([]);
+  // const [approvedLoanData, setApprovedLoanData] = useState({});
+  const [approvedLoanData, setApprovedLoanData] = useState<{
+    loans: Loan[];
+    totalPages: number;
+  }>({
+    loans: [],
+    totalPages: 1,
+  });
 
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const limit = 10;
-  const status = "Pending";
+  const status = "Approved";
 
   useEffect(() => {
     fetchPendingLoan(currentPage);
@@ -37,16 +63,22 @@ const Page = () => {
 
   const fetchPendingLoan = async (page: number) => {
     try {
-
       axiosInstance
         .get(`/admin/loan?page=${page}&limit=${limit}&status=${status}`)
         .then((response: AxiosResponse) => {
           console.log("Response:", response.data);
-          setTotalPages(response.data.totalPages || 1);
-          setApprovedLoanData(response.data.loans);
-          console.log(approvedLoanData);
-          console.log(response.data.loans);
-          toast.success("Approved loans fetched successfully!");
+          const data = response.data.data;
+          if (data?.loans && Array.isArray(data.loans)) {
+            setTotalPages(data.totalPages || 1);
+            setApprovedLoanData({
+              loans: data.loans,
+              totalPages: data.totalPages || 1,
+            });
+            toast.success("Approved loans fetched successfully!");
+          } else {
+            setApprovedLoanData({ loans: [], totalPages: 1 });
+            toast.error("Invalid response format.");
+          }
         });
     } catch (error: unknown) {
       if (axios.isAxiosError(error)) {
@@ -65,18 +97,27 @@ const Page = () => {
     }
   };
 
+  console.log(approvedLoanData);
+
   const handleStatusChange = async (id: number, newStatus: string) => {
-    // try {
-    //   await axiosInstance.put(`/loans/${id}/status`, { status: newStatus });
-    //   setApprovedLoanData((prevData) =>
-    //     prevData.map((loan) =>
-    //       loan.id === id ? { ...loan, status: newStatus } : loan
-    //     )
-    //   );
-    //   toast.success(`Status updated to ${newStatus}`);
-    // } catch (error) {
-    //   toast.error("Failed to update status.");
-    // }
+    try {
+      axiosInstance
+        .put(`/admin/loanstatus/${id}`, { status: newStatus })
+        .then(() => {
+          setApprovedLoanData((prevData) => {
+            const updatedLoans = prevData.loans.filter(
+              (loan) => loan.id !== id
+            );
+            toast.success(`Status updated to ${newStatus}`);
+            return {
+              ...prevData,
+              loans: updatedLoans,
+            };
+          });
+        });
+    } catch (error) {
+      console.error("Failed to update status.", error);
+    }
   };
 
   const handleView = (id: number) => {
@@ -125,13 +166,24 @@ const Page = () => {
               </tr>
             </thead>
             <tbody>
-              {approvedLoanData.length > 0 ? (
-                approvedLoanData.map((item) => (
+              {Array.isArray(approvedLoanData.loans) &&
+              approvedLoanData.loans.length > 0 ? (
+                approvedLoanData.loans.map((item) => (
                   <tr key={item?.id} className="border-b">
-                    <td className="px-8 py-6">{item?.type}</td>
-                    <td className="px-8 py-6">{item?.sentDate}</td>
-                    <td className="px-8 py-6">{item.name}</td>
-                    <td className="px-8 py-6">${item.amount}</td>
+                    <td className="px-8 py-6">{item?.applicationType}</td>
+                    <td className="px-8 py-6">
+                      {item?.createdAt
+                        ? new Date(item.createdAt).toLocaleDateString("en-US", {
+                            month: "short",
+                            day: "numeric",
+                            year: "numeric",
+                          })
+                        : "N/A"}
+                    </td>
+                    <td className="px-8 py-6">
+                      {item?.personalInfo?.fullName}
+                    </td>
+                    <td className="px-8 py-6">${item?.amount}</td>
                     <td className="px-8 py-6">
                       <span
                         className={`px-4 py-1 font-semibold rounded-r-full rounded-l-full ${
@@ -145,7 +197,7 @@ const Page = () => {
                         {item.status}
                       </span>
                     </td>
-                    <td className="px-8 py-6 flex gap-3">
+                    <td className="px-8 py-6 flex gap-2">
                       {/* <button onClick={() => handleEdit(item.id)}>
                         <Image
                           src="/edit.svg"
@@ -154,16 +206,22 @@ const Page = () => {
                           height={20}
                         />
                       </button> */}
-                      <select
+
+                      <Select
                         value={item.status}
-                        onChange={(e) =>
-                          handleStatusChange(item.id, e.target.value)
+                        onValueChange={(value: string) =>
+                          handleStatusChange(item.id, value)
                         }
-                        className="px-4 py-1 font-semibold rounded-r-full rounded-l-full bg-gray-100 border"
                       >
-                        <option value="Approved">Approved</option>
-                        <option value="Pending">Pending</option>
-                      </select>
+                        <SelectTrigger className="w-28 text-sm font-semibold bg-transparent border-none shadow-none focus:outline-none focus:border-none focus:ring-0">
+                          <SelectValue>{item.status}</SelectValue>
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="Approved">Approved</SelectItem>
+                          <SelectItem value="Pending">Pending</SelectItem>
+                          <SelectItem value="Rejected">Rejected</SelectItem>
+                        </SelectContent>
+                      </Select>
                       <button onClick={() => handleView(item.id)}>
                         <Image
                           src="/view.svg"

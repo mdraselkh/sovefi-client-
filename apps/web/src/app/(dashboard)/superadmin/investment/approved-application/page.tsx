@@ -86,6 +86,8 @@ const page = () => {
     },
   ];
 
+  const filterData=data.filter((d)=>d.status==='Approved')
+
   const handleEdit = (id: number) => {
     console.log(`Edit action triggered for ${id}`);
   };
@@ -116,7 +118,7 @@ const page = () => {
             </tr>
           </thead>
           <tbody>
-            {data.map((item) => (
+            {filterData.map((item) => (
               <tr key={item.id} className="border-b">
                 <td className="px-8 py-6">
                   <div className="flex flex-col items-start gap-2">

@@ -66,8 +66,8 @@ const SideBar: React.FC<{ user?: User | null }> = ({ user }) => {
       children: [
         {
           id: 51,
-          title: "Investment Application",
-          path: "/superadmin/investment-application",
+          title: "Pending Application",
+          path: "/superadmin/investment/pending-application",
         },
         {
           id: 52,
