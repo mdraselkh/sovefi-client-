@@ -13,7 +13,7 @@ const axiosInstance = axios.create({
   baseURL,
   headers: {
     'Content-Type': 'application/json',
-    "Authorization": accessToken ? `Bearer ${accessToken}` : '',
+    "Authorization":`Bearer ${accessToken}`,
   },
 });
 
