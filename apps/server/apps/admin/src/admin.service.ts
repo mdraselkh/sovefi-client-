@@ -40,6 +40,10 @@ export class AdminService {
           where: {
             status: status ? status : undefined,
           },
+          include: {
+            personalInfo: true,
+            securityInfo: true,
+          },
           orderBy: { createdAt: 'desc' },
         }),
         this.prisma.loan.count({
