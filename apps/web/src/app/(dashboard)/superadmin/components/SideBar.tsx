@@ -3,6 +3,8 @@ import Image from "next/image";
 import React, { useState } from "react";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { useDispatch } from "react-redux";
+import { logout } from "@/redux/store/userSlice";
 
 type MenuItem = {
   id: number;
@@ -137,15 +139,26 @@ const SideBar: React.FC<{ user?: User | null }> = ({ user }) => {
       id: 11,
       title: "Logout",
       icon: "/logout-icon.png",
-      path: "/superadmin/logout",
+      path: "/sign-in",
     },
   ];
 
+  // const handleMenuClick = (id: number, path?: string) => {
+  //   setActiveMenu(activeMenu === id ? null : id);
+  //   setActiveChildId(null);
+  //   if (path) {
+  //     router.push(path);
+  //   }
+  // };
+  const dispatch=useDispatch();
   const handleMenuClick = (id: number, path?: string) => {
-    setActiveMenu(activeMenu === id ? null : id);
-    setActiveChildId(null);
-    if (path) {
-      router.push(path);
+    if (id === 11) {
+      dispatch(logout());
+      router.push("/sign-in");
+    } else {
+      setActiveMenu(activeMenu === id ? null : id);
+      setActiveChildId(null);
+      if (path) router.push(path);
     }
   };
 

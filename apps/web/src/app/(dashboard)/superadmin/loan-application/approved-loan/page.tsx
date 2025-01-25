@@ -41,9 +41,6 @@ const Page = () => {
   );
 
   console.log(isAuthenticated, user);
-
-  // const [approvedLoanData, setApprovedLoanData] = useState<Loan[]>([]);
-  // const [approvedLoanData, setApprovedLoanData] = useState({});
   const [approvedLoanData, setApprovedLoanData] = useState<{
     loans: Loan[];
     totalPages: number;
