@@ -14,9 +14,6 @@ import { LenderService } from './lender.service';
 import { CreateLoanDto } from './dto/createLoan.dto';
 import { JwtAuthGuard } from 'apps/auth/src/guards/jwt-auth-guard';
 import { UpdateLoanDto } from './dto/updateLoan.dto';
-import { Role, status } from '@prisma/client';
-import { RolesGuard } from 'apps/auth/src/roles.guard';
-import { Roles } from 'apps/auth/src/roles.decorator';
 
 @Controller('loans')
 export class LenderController {
@@ -54,31 +51,6 @@ export class LenderController {
   remove(@Req() req, @Param('loanId') loanId: number) {
     const userId = req.user.id;
     return this.lenderService.delete(userId, +loanId);
-  }
-
-  @Put('/status/:loanId')
-  @UseGuards(JwtAuthGuard, RolesGuard)
-  @Roles(Role.SUPERADMIN)
-  statusUpdate(
-    @Req() req,
-    @Param('loanId') loanId: number,
-    @Body('status') status: status,
-  ) {
-    const userId = req.user.id;
-    return this.lenderService.statusUpdate(userId, +loanId, status);
-  }
-
-  @Get('/admin')
-  @UseGuards(JwtAuthGuard, RolesGuard)
-  @Roles(Role.SUPERADMIN)
-  findAllAdmin(@Query() query) {
-    const { page, limit, status } = query;
-    console.log(query);
-    return this.lenderService.findAllLoanForAdmin(
-      Number(page),
-      Number(limit),
-      status,
-    );
   }
 
   @Get('single/:loanId')
