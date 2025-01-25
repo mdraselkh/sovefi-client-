@@ -40,4 +40,13 @@ export class AdminController {
     const userId = req.user.id;
     return this.adminService.statusUpdate(userId, +loanId, status);
   }
+
+  @Put('/userole/:userId')
+  findOne(
+    @Req() req,
+    @Param('userId') userId: number,
+    @Body('role') role: Role,
+  ) {
+    return this.adminService.userstatus(+userId, role);
+  }
 }

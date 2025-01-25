@@ -8,7 +8,7 @@ import {
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcrypt';
 import * as crypto from 'crypto';
-import { Role } from '@prisma/client';
+// import { Role } from '@prisma/client';
 import { ConfigService } from '@nestjs/config';
 import { PrismaService } from '@app/prisma';
 import { EmailService } from './services/email.service';
@@ -16,12 +16,11 @@ import { UserEntity } from './entities/user.entity';
 import {
   LoginResponseEntity,
   PasswordResetEntity,
-  VerificationEntity,
 } from './entities/auth.entity';
-import { VerifyEmailDto } from './dto/verify-email.dto';
 import { LoginDto } from './dto/login.dto';
 import { RegisterDto } from './dto/register.dto';
 import { PasswordResetDto } from './dto/password-reset.dto';
+import { Role } from '@prisma/client';
 
 @Injectable()
 export class AuthService {
@@ -35,7 +34,7 @@ export class AuthService {
   ) {}
 
   async register(registerDto: RegisterDto): Promise<UserEntity> {
-    const { email, password, role = Role.LENDER, gender } = registerDto;
+    const { email, password, gender } = registerDto;
 
     try {
       // Check if user already exists
@@ -48,7 +47,6 @@ export class AuthService {
       }
 
       // Generate email verification token
-      const verificationToken = crypto.randomBytes(32).toString('hex');
 
       // Hash password
       const hashedPassword = await bcrypt.hash(password, 10);
@@ -58,15 +56,12 @@ export class AuthService {
         data: {
           email,
           password: hashedPassword,
-          role: role,
+          role: Role.UNVERIFIED,
           gender,
-          verified: false,
-          verificationToken,
         },
       });
 
       // Send verification email
-      await this.sendVerificationEmail(email, verificationToken);
 
       // Convert to UserEntity
       return {
@@ -76,12 +71,9 @@ export class AuthService {
         role: user.role,
         createdAt: user.createdAt,
         updatedAt: user.updatedAt,
-        verified: user.verified,
-        verificationToken: user.verificationToken,
       };
     } catch (error) {
       throw new BadRequestException(
-        console.log(error),
         error?.meta?.cause || error?.message || 'Registration failed',
       );
     }
@@ -104,11 +96,6 @@ export class AuthService {
         throw new UnauthorizedException('Invalid credentials');
       }
 
-      // Check if user is verified
-      if (!user.verified) {
-        throw new UnauthorizedException('Please verify your email first');
-      }
-
       // Generate tokens
       const accessToken = this.generateAccessToken(user);
       const refreshToken = this.generateRefreshToken(user);
@@ -120,42 +107,11 @@ export class AuthService {
           id: user.id,
           email: user.email,
           role: user.role,
+          verify: user.verify,
         },
       };
     } catch (error) {
       this.logger.error(`Login error: ${error.message}`);
-      throw error;
-    }
-  }
-
-  async verifyEmail(verifyDto: VerifyEmailDto): Promise<VerificationEntity> {
-    const { token } = verifyDto;
-
-    try {
-      const user = await this.prisma.user.findUnique({
-        where: { verificationToken: token },
-      });
-
-      if (!user) {
-        throw new BadRequestException('Invalid verification token');
-      }
-
-      // Update user as verified
-      await this.prisma.user.update({
-        where: { id: user.id },
-        data: {
-          verified: true,
-          verificationToken: null,
-        },
-      });
-
-      return {
-        token,
-        expiresAt: new Date(), // Token is now used
-        isVerified: true,
-      };
-    } catch (error) {
-      this.logger.error(`Email verification error: ${error.message}`);
       throw error;
     }
   }
@@ -229,44 +185,6 @@ export class AuthService {
       this.logger.error(`Password reset error: ${error.message}`);
       throw error;
     }
-  }
-
-  async resendVerificationEmail(email: string): Promise<void> {
-    try {
-      const user = await this.prisma.user.findUnique({
-        where: { email },
-      });
-
-      if (!user) {
-        throw new BadRequestException('User not found');
-      }
-
-      if (user.verified) {
-        throw new BadRequestException('User is already verified');
-      }
-
-      // Generate a new verification token
-      const verificationToken = crypto.randomBytes(32).toString('hex');
-
-      // Update user with new verification token
-      await this.prisma.user.update({
-        where: { id: user.id },
-        data: { verificationToken },
-      });
-
-      // Resend verification email
-      await this.sendVerificationEmail(email, verificationToken);
-    } catch (error) {
-      this.logger.error(`Resend verification email error: ${error.message}`);
-      throw error;
-    }
-  }
-
-  private async sendVerificationEmail(
-    email: string,
-    token: string,
-  ): Promise<void> {
-    await this.emailService.sendVerificationEmail(email, token);
   }
 
   private generateAccessToken(user: any): string {
