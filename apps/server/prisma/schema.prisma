@@ -14,6 +14,7 @@ enum Gender {
 }
 
 enum Role {
+  UNVERIFIED
   SUPERADMIN
   BORROWER
   LENDER
@@ -58,14 +59,11 @@ model User {
   id                Int       @id @default(autoincrement())
   email             String    @unique
   password          String
-  expiresAt         DateTime?
-  otp               String?   @db.VarChar(6)
-  role              Role
+  role              Role      @default(UNVERIFIED)
   gender            Gender
   createdAt         DateTime  @default(now())
   updatedAt         DateTime  @updatedAt
-  verified          Boolean   @default(false)
-  verificationToken String?   @unique
+  verify            Boolean   @default(false)
   resetToken        String?   @unique
   resetTokenExpiry  DateTime?
   loan              Loan[]    
@@ -141,4 +139,18 @@ model SecurityInfo {
   loan                      Loan            @relation(fields: [loanId],references: [id])
 
   @@map("securityInfo")
+}
+
+model invester {
+  id                        Int           @id   @default(autoincrement())
+  fullName                  String
+  email                     String
+  city                      String
+  phone                     String
+  planName                  String
+  price                     Float
+  state                     String
+  status                    status
+  streetAddress             String
+  zipCode                   Int
 }
