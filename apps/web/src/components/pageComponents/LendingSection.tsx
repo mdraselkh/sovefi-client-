@@ -11,7 +11,7 @@ const LendingSection = () => {
       bgImg: "/ellipseImg1.png",
       description:
         "Select the perfect plan for your needs and start growing with us today.",
-      price: "20K",
+      price: "20",
     },
     {
       id: 2,
@@ -21,7 +21,7 @@ const LendingSection = () => {
       bgImg: "/ellipseImg2.png",
       description:
         "An investment opportunity that rewards you long term without going too extreme.",
-      price: "41K",
+      price: "41",
     },
     {
       id: 3,
@@ -31,7 +31,7 @@ const LendingSection = () => {
       bgImg: "/ellipseImg3.png",
       description:
         "Balance your risk and return with our carefully crafted gold plan.",
-      price: "81K",
+      price: "81",
     },
     {
       id: 4,
@@ -41,7 +41,7 @@ const LendingSection = () => {
       bgImg: "/ellipseImg4.png",
       description:
         "Invest now for tremendous growth and profitability in the future.",
-      price: "204K",
+      price: "204",
     },
     {
       id: 5,
@@ -51,7 +51,7 @@ const LendingSection = () => {
       bgImg: "/ellipseImg5.png",
       description:
         "Maximize your growth and returns with our most ambitious plan.",
-      price: "409K",
+      price: "409",
     },
   ];
 

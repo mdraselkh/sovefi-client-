@@ -1,7 +1,9 @@
 "use client";
+import { RootState } from "@/redux/store";
 import axiosInstance from "@/lib/axiosInstance";
 import { AxiosError, AxiosResponse } from "axios";
 import Image from "next/image";
+import { useSelector } from "react-redux";
 import React, { useEffect, useState } from "react";
 import { toast } from "sonner";
 
@@ -90,9 +92,17 @@ const Page = () => {
   ];
 
 
-  const filterData = data.filter((d) => d.status === "Approved");
 
-  const [pendingLoanData, setPendingLoanData] = useState<
+
+  const filterData = data.filter((d) => d.status === "Approved");
+  const user = useSelector((state: RootState) => state.user.user);
+  const isAuthenticated = useSelector(
+    (state: RootState) => state.user.isAuthenticated
+  );
+
+  console.log(isAuthenticated,user);
+
+  const [approvedLoanData, setApprovedLoanData] = useState<
     {
       id: number;
       type: string;
@@ -103,29 +113,33 @@ const Page = () => {
     }[]
   >([]);
 
-  // useEffect(() => {
-  //   fetchPendingLoan();
-  // }, []);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const limit = 10; 
+  const status = "Approved";
 
-  // const fetchPendingLoan = async () => {
-  //   try {
-  //     // const response: AxiosResponse = await axiosInstance.get(
-  //     //   `/loans/admin?page=1&limit=10&status=Approved`
-  //     // );
-  //     axiosInstance
-  //     .post(`/loans/admin?page=1&limit=10&status=Approved`)
-  //     .then((response: AxiosResponse) => {
-  //       console.log("Response:", response.data);
-  //       setPendingLoanData(response.data);
-  //       toast.success("Approved loans fetched successfully!");
+  useEffect(() => {
+    fetchPendingLoan(currentPage);
+  }, [currentPage]);
+
+  const fetchPendingLoan = async (page: number) => {
+    try {
+      
+      axiosInstance
+      .get(`/loans/admin?page=${page}&limit=${limit}&status=${status}`)
+      .then((response: AxiosResponse) => {
+        console.log("Response:", response.data);
+        setTotalPages(response.data.totalPages || 1);
+        // setPendingLoanData(response.data);
+        // toast.success("Approved loans fetched successfully!");
        
-  //     })
+      })
     
-  //   } catch (error: AxiosError | any) {
-  //     console.error("Error fetching approved loans:", error?.response?.data || error.message);
-  //     toast.error(error.message || "Failed to fetch approved loans.");
-  //   }
-  // };
+    } catch (error: AxiosError | any) {
+      console.error("Error fetching approved loans:", error?.response?.data || error.message);
+      toast.error(error.message || "Failed to fetch approved loans.");
+    }
+  };
 
   const handleEdit = (id: number) => {
     console.log(`Edit action triggered for ${id}`);

@@ -2,6 +2,7 @@
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import Image from "next/image";
+import {useSearchParams } from "next/navigation";
 import React, { useState } from "react";
 import { toast } from "sonner";
 import { z } from "zod";
@@ -40,6 +41,12 @@ const LendingCommunity = () => {
     zipCode: "",
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const searchParams = useSearchParams();
+
+  const planName = searchParams.get("planName");
+  const price = searchParams.get("price");
+
+  console.log(planName, price);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -83,8 +90,23 @@ const LendingCommunity = () => {
     }
 
     setErrors({});
-    console.log("Form submitted successfully:", formData);
-    toast.success("Form submitted successfully");
+
+    const formattedData = {
+      fullName: formData.mname
+        ? `${formData.fname} ${formData.mname} ${formData.lname}`.trim()
+        : `${formData.fname} ${formData.lname}`.trim(),
+      email: formData.email,
+      phone: formData.phone,
+      streetAddress: formData.streetAddress,
+      city: formData.city,
+      state: formData.state,
+      zipCode: Number(formData.zipCode),
+      planName,
+      price:Number(price),
+    };
+    console.log(formattedData);
+    console.log("Form submitted successfully:", formattedData);
+    toast.success("Lending Community Form submitted successfully");
     handleReset();
   };
 

@@ -1,7 +1,8 @@
+'use client'
 import React from "react";
 import { Button } from "./button";
 import Image from "next/image";
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 interface LendingDataProps {
   planName: string;
@@ -20,6 +21,16 @@ const LendingCard: React.FC<LendingDataProps> = ({
   price,
   description,
 }) => {
+
+
+  const router = useRouter();
+
+  const handleSelectPlan = () => {
+    router.push(
+      `/lending-community?planName=${encodeURIComponent(planName)}&price=${encodeURIComponent(price)}`
+    );
+  };
+
   return (
     <div className="w-auto h-[380px] sm:w-[300px] md:w-[350px] lg:w-[400px] md:h-[395px] rounded border border-gray-100 shadow-md pt-6 flex flex-col items-start gap-2 relative">
       <div className="flex flex-col items-start px-5 md:px-10 gap-1">
@@ -27,15 +38,25 @@ const LendingCard: React.FC<LendingDataProps> = ({
         <p className="text-text-gray text-sm">{planType}</p>
         <p className="text-sm">{description}</p>
         <div className="gap-2 flex text-2xl font-semibold text-text-darkblue">
-          Starting at <span className="text-text-blue">${price}</span>
+          Starting at <span className="text-text-blue">${price}K</span>
         </div>
       </div>
       <div className="flex items-start justify-center pl-5 md:pl-10">
-        <Link href="/lending-community">
-          <Button variant="primary" size="primary_sm" className="mt-10">
+        {/* <Link
+          href={{
+            pathname: "/lending-community",
+            query: {
+              planName,
+              planType,
+              price,
+              description,
+            },
+          }}
+        > */}
+          <Button variant="primary" size="primary_sm" className="mt-10" onClick={handleSelectPlan}>
             Select Plan
           </Button>
-        </Link>
+        {/* </Link> */}
         <Image
           src={bgImg}
           alt="image"
