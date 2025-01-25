@@ -142,3 +142,17 @@ model SecurityInfo {
 
   @@map("securityInfo")
 }
+
+model invester {
+  id                        Int           @id   @default(autoincrement())
+  fullName                  String
+  email                     String
+  city                      String
+  phone                     String
+  planName                  String
+  price                     Float
+  state                     String
+  status                    status
+  streetAddress             String
+  zipCode                   Int
+}

@@ -90,6 +90,10 @@ export class LenderService {
           take: limit,
           orderBy: { createdAt: 'desc' },
           where: { userId },
+          include: {
+            personalInfo: true,
+            securityInfo: true,
+          },
         }),
         this.prisma.loan.count({ where: { userId } }),
       ]);
@@ -115,6 +119,7 @@ export class LenderService {
     try {
       const loan = await this.prisma.loan.findUnique({
         where: { id: loanId, userId },
+        include: { personalInfo: true, securityInfo: true },
       });
 
       if (!loan) {
