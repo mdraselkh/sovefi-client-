@@ -129,8 +129,8 @@ const AboutPage = () => {
                   Meet Sovefi
                 </AccordionTrigger>
                 <AccordionContent>
-                  Sovefi offers various loan options, including personal loans,
-                  business loans, student loans, and home loans. We work with a
+                  Sovefi offers various loan options, including auto loans, personal loans,
+                  business loans, student loans. We work with a
                   network of lenders to provide options tailored to your needs.
                 </AccordionContent>
               </AccordionItem>
@@ -175,7 +175,7 @@ const AboutPage = () => {
                   At Sovefi, we believe in providing personalized financial
                   solutions to help you achieve your goals. Whether you’re
                   looking to start a business, pursue education, or buy your
-                  dream home, we offer a variety of loan options to suit your
+                  dream car, we offer a variety of loan options to suit your
                   needs.
                 </AccordionContent>
               </AccordionItem>

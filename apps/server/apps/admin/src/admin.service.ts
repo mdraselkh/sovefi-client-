@@ -1,0 +1,80 @@
+import { PrismaService } from '@app/prisma';
+import { BadRequestException, Injectable } from '@nestjs/common';
+import { Role, status } from '@prisma/client';
+
+@Injectable()
+export class AdminService {
+  constructor(private readonly prisma: PrismaService) {}
+  async statusUpdate(userId: number, loanId: number, status: status) {
+    try {
+      const existingLoan = await this.prisma.loan.findUnique({
+        where: { id: loanId, userId },
+      });
+      if (!existingLoan) {
+        throw new BadRequestException('Loan not found');
+      }
+      const updatedLoan = await this.prisma.loan.update({
+        where: { id: loanId, userId },
+        data: { status },
+      });
+      return updatedLoan;
+    } catch (error) {
+      throw new BadRequestException(
+        error?.meta?.cause || error?.message || 'Failed to update loan',
+      );
+    }
+  }
+
+  async findAllLoanForAdmin(
+    page: number = 1,
+    limit: number = 10,
+    status?: status,
+  ) {
+    try {
+      const skip = (page - 1) * limit;
+
+      const [loans, totalCount] = await Promise.all([
+        this.prisma.loan.findMany({
+          skip,
+          take: limit,
+          where: {
+            status: status ? status : undefined,
+          },
+          include: {
+            personalInfo: true,
+            securityInfo: true,
+          },
+          orderBy: { createdAt: 'desc' },
+        }),
+        this.prisma.loan.count({
+          where: { status: status ? status : undefined },
+        }), // Total count for pagination metadata
+      ]);
+
+      return {
+        loans,
+        totalCount,
+        currentPage: page,
+        totalPages: Math.ceil(totalCount / limit),
+      };
+    } catch (error) {
+      throw new BadRequestException(
+        error?.meta?.cause || error?.message || 'Failed to fetch loans',
+      );
+    }
+  }
+
+  async userstatus(userId: number, role: Role) {
+    try {
+      const user = await this.prisma.user.update({
+        where: { id: userId },
+        data: { role, verify: true },
+      });
+      return user;
+    } catch (error) {
+      throw new BadRequestException(
+        error?.meta?.cause || error?.message || 'Failed to update user',
+      );
+    }
+  }
+}

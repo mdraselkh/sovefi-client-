@@ -34,9 +34,8 @@ const SignInForm = () => {
   const searchParams = useSearchParams();
   const redirectPath = searchParams.get("redirect") || "/";
   const dispatch = useDispatch();
-    const [showPassword, setShowPassword] = useState(false);
-  
- 
+  const [showPassword, setShowPassword] = useState(false);
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
 
@@ -88,10 +87,10 @@ const SignInForm = () => {
       .post("/auth/login", formData)
       .then((response) => {
         console.log(response);
-        if (response.status===201) {
-          const accessToken = response.data.accessToken;
-          const user=response.data.user;
-          console.log(accessToken,user);
+        if (response.status === 201) {
+          const accessToken = response.data.data.accessToken;
+          const user = response.data.data.user;
+          console.log(accessToken, user);
           if (accessToken) {
             localStorage.setItem("accessToken", accessToken);
             console.log("Accesstoken set in localstorage");
@@ -105,14 +104,20 @@ const SignInForm = () => {
           dispatch(login(user));
 
           handleReset();
-          router.push(redirectPath);
+          if (user.role === "SUPERADMIN") {
+            router.push("/superadmin/dashboard");
+          } else {
+            router.push(redirectPath);
+          }
         } else {
           toast.error(response.data.message || "Login failed");
         }
       })
       .catch((error) => {
         console.error("Error during login:", error);
-        toast.error(error.message || "An error occurred. Please try again.");
+        toast.error(
+          error.response.data.message || "An error occurred. Please try again."
+        );
       })
       .finally(() => {
         setIsLoading(false);
@@ -166,36 +171,36 @@ const SignInForm = () => {
           )}
         </div> */}
 
-       <div className="w-full flex flex-col items-start gap-1 relative">
-        <label htmlFor="password" className="text-lg font-normal">
-          Password <span className="text-red-500 text-xl">*</span>
-        </label>
-        <div className="w-full relative">
-          <input
-            id="password"
-            name="password"
-            type={showPassword ? "text" : "password"}
-            value={formData.password}
-            onChange={handleChange}
-            placeholder="Enter Your Password"
-            className="w-full py-[14px] px-4 pr-12 border rounded text-sm"
-          />
-          <button
-            type="button"
-            onClick={() => setShowPassword(!showPassword)}
-            className="absolute top-1/2 right-4 transform -translate-y-1/2 text-gray-500"
-          >
-            {showPassword ? (
-              <EyeIcon className="w-6 h-6" />
-            ) : (
-              <EyeOffIcon className="w-6 h-6" />
-            )}
-          </button>
+        <div className="w-full flex flex-col items-start gap-1 relative">
+          <label htmlFor="password" className="text-lg font-normal">
+            Password <span className="text-red-500 text-xl">*</span>
+          </label>
+          <div className="w-full relative">
+            <input
+              id="password"
+              name="password"
+              type={showPassword ? "text" : "password"}
+              value={formData.password}
+              onChange={handleChange}
+              placeholder="Enter Your Password"
+              className="w-full py-[14px] px-4 pr-12 border rounded text-sm"
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword(!showPassword)}
+              className="absolute top-1/2 right-4 transform -translate-y-1/2 text-gray-500"
+            >
+              {showPassword ? (
+                <EyeIcon className="w-6 h-6" />
+              ) : (
+                <EyeOffIcon className="w-6 h-6" />
+              )}
+            </button>
+          </div>
+          {errors.password && (
+            <p className="text-red-500 text-sm">{errors.password}</p>
+          )}
         </div>
-        {errors.password && (
-          <p className="text-red-500 text-sm">{errors.password}</p>
-        )}
-      </div>
 
         <Link href="#">
           <button className="text-[#2563EB] text-left underline">
@@ -206,7 +211,7 @@ const SignInForm = () => {
         <div className="w-full">
           <button
             type="submit"
-            className={`rounded-md bg-[#2563EB] text-center py-[8px] w-full text-xl text-white font-semibold ${isLoading ? 'bg-[#4e78d3]' : 'bg-[#2563EB]'} `}
+            className={`rounded-md bg-[#2563EB] text-center py-[8px] w-full text-xl text-white font-semibold ${isLoading ? "bg-[#4e78d3]" : "bg-[#2563EB]"} `}
             disabled={isLoading}
           >
             {isLoading ? "Loading..." : "Login"}

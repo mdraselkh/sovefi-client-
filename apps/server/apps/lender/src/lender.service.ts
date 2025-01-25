@@ -76,32 +76,38 @@ export class LenderService {
     }
   }
 
-  async statusUpdate(userId: number, loanId: number, status: status) {
+  async findAll(userId: number, page: number = 1, limit: number = 100) {
     try {
-      const existingLoan = await this.prisma.loan.findUnique({
-        where: { id: loanId, userId },
-      });
-      if (!existingLoan) {
-        throw new BadRequestException('Loan not found');
-      }
-      const updatedLoan = await this.prisma.loan.update({
-        where: { id: loanId, userId },
-        data: { status },
-      });
-      return updatedLoan;
-    } catch (error) {
-      throw new BadRequestException(
-        error?.meta?.cause || error?.message || 'Failed to update loan',
-      );
-    }
-  }
+      // Validate and sanitize pagination inputs
+      page = isNaN(page) || page < 1 ? 1 : page; // Ensure page is at least 1
+      limit = isNaN(limit) || limit < 1 ? 10 : Math.min(limit, 100); // Ensure limit is at least 1 and capped at 100
 
-  async findAll(userId: number) {
-    try {
-      const loans = await this.prisma.loan.findMany({
-        where: { userId },
-      });
-      return loans;
+      const skip = (page - 1) * limit;
+
+      const [loans, totalItems] = await Promise.all([
+        this.prisma.loan.findMany({
+          skip,
+          take: limit,
+          orderBy: { createdAt: 'desc' },
+          where: { userId },
+          include: {
+            personalInfo: true,
+            securityInfo: true,
+          },
+        }),
+        this.prisma.loan.count({ where: { userId } }),
+      ]);
+
+      return {
+        success: true,
+        loans,
+        meta: {
+          currentPage: page,
+          totalPages: Math.ceil(totalItems / limit),
+          totalItems,
+          limit,
+        },
+      };
     } catch (error) {
       throw new BadRequestException(
         error?.meta?.cause || error?.message || 'Failed to fetch loans',
@@ -113,6 +119,7 @@ export class LenderService {
     try {
       const loan = await this.prisma.loan.findUnique({
         where: { id: loanId, userId },
+        include: { personalInfo: true, securityInfo: true },
       });
 
       if (!loan) {

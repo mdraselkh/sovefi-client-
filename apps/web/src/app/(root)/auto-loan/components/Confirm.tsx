@@ -17,7 +17,6 @@ import { usePathname, useRouter } from "next/navigation";
 import axiosInstance from "@/lib/axiosInstance";
 import { AxiosError, AxiosResponse } from "axios";
 
-
 const Confirm = () => {
   const [isSubmit, setIsSubmit] = useState<boolean>(false);
   const dispatch = useDispatch();
@@ -26,9 +25,11 @@ const Confirm = () => {
   const isAuthenticated = useSelector(
     (state: RootState) => state.user.isAuthenticated
   );
+  const user = useSelector((state: RootState) => state.user.user);
+
   const router = useRouter();
   const pathname = usePathname();
-  // console.log(pathname);
+  console.log(user);
   const [isLoading, setIsLoading] = useState(false);
 
   const handleSubmit = () => {
@@ -83,6 +84,7 @@ const Confirm = () => {
       hearAboutUs: source,
       paymentMethod: paymentMethod,
       interest: parseFloat(rateType),
+      // userId: user?.id,
       personalInfo: {
         fullName: fname,
         email: email,

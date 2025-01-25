@@ -31,6 +31,24 @@ const Navbar = () => {
     (state: RootState) => state.user.isAuthenticated
   );
 
+
+
+
+  const role = user?.role;
+
+  const getRoleBasedLink = (defaultLink: string): string => {
+    switch (role) {
+      case "SUPERADMIN":
+        return `/superadmin${defaultLink}`;
+      case "LENDER":
+        return `/lender${defaultLink}`;
+      case "BORROWER":
+        return `/borrower${defaultLink}`;
+      default:
+        return defaultLink;
+    }
+  };
+
   const menuItems: MenuItem[] = [
     {
       id: 1,
@@ -78,8 +96,8 @@ const Navbar = () => {
         ? [
             {
               id: 31,
-              name: "Profile",
-              link: "/profile",
+              name: "Dashboard",
+              link: getRoleBasedLink("/dashboard"),
             },
             {
               id: 32,

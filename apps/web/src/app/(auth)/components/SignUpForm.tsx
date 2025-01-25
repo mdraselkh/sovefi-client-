@@ -15,6 +15,7 @@ import { z } from "zod";
 import { AxiosResponse, AxiosError } from "axios";
 import axiosInstance from "@/lib/axiosInstance";
 import { EyeIcon, EyeOffIcon } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 const signUpBaseSchema = z.object({
   fname: z.string().nonempty("First Name is required"),
@@ -48,6 +49,7 @@ const SignUpForm = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const router=useRouter();
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -134,6 +136,7 @@ const SignUpForm = () => {
       .then((response: AxiosResponse) => {
         console.log("Response:", response.data);
         toast.success("Sign Up Form submitted successfully!");
+        router.push('/sign-in');
         handleReset();
       })
       .catch((error: AxiosError) => {

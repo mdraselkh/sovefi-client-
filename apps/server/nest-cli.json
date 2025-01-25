@@ -45,6 +45,24 @@
       "compilerOptions": {
         "tsConfigPath": "apps/lender/tsconfig.app.json"
       }
+    },
+    "admin": {
+      "type": "application",
+      "root": "apps/admin",
+      "entryFile": "main",
+      "sourceRoot": "apps/admin/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/admin/tsconfig.app.json"
+      }
+    },
+    "invester": {
+      "type": "application",
+      "root": "apps/invester",
+      "entryFile": "main",
+      "sourceRoot": "apps/invester/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/invester/tsconfig.app.json"
+      }
     }
   }
 }

@@ -8,9 +8,6 @@ CREATE TYPE "Role" AS ENUM ('SUPERADMIN', 'BORROWER', 'LENDER');
 CREATE TYPE "LoanApplication" AS ENUM ('Individual', 'Joint');
 
 -- CreateEnum
-CREATE TYPE "LoanTerm" AS ENUM ('Daily', 'Weekly', 'Monthly', 'Annually');
-
--- CreateEnum
 CREATE TYPE "HowHear" AS ENUM ('Website', 'Facebook', 'Other');
 
 -- CreateEnum
@@ -21,6 +18,9 @@ CREATE TYPE "CollateralType" AS ENUM ('Property', 'Vehicle', 'SavingsInvestment'
 
 -- CreateEnum
 CREATE TYPE "status" AS ENUM ('Approved', 'Pending', 'Rejected');
+
+-- CreateEnum
+CREATE TYPE "payment" AS ENUM ('Autopay', 'Invoice');
 
 -- CreateTable
 CREATE TABLE "users" (
@@ -58,10 +58,12 @@ CREATE TABLE "loan" (
     "id" SERIAL NOT NULL,
     "applicationType" "LoanApplication" NOT NULL,
     "amount" DOUBLE PRECISION NOT NULL,
-    "term" "LoanTerm" NOT NULL,
+    "term" TEXT NOT NULL,
     "interest" DOUBLE PRECISION NOT NULL,
     "purpose" TEXT NOT NULL,
     "hearAboutUs" "HowHear" NOT NULL,
+    "paymentMethod" "payment" NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "userId" INTEGER NOT NULL,
     "status" "status" NOT NULL DEFAULT 'Pending',
 
@@ -74,13 +76,13 @@ CREATE TABLE "loanInformation" (
     "fullName" TEXT NOT NULL,
     "email" TEXT NOT NULL,
     "dateOfBirth" TIMESTAMP(3) NOT NULL,
-    "phone" INTEGER NOT NULL,
+    "phone" TEXT NOT NULL,
     "maritialState" "MaritialState" NOT NULL,
     "address" TEXT NOT NULL,
     "streetAddress" TEXT NOT NULL,
     "city" TEXT NOT NULL,
     "zipCode" INTEGER NOT NULL,
-    "livedInAddress" INTEGER NOT NULL,
+    "livedInAddress" TEXT NOT NULL,
     "presentEmployer" TEXT NOT NULL,
     "occupation" TEXT NOT NULL,
     "monthlyIncome" DOUBLE PRECISION NOT NULL,
@@ -95,13 +97,30 @@ CREATE TABLE "securityInfo" (
     "id" SERIAL NOT NULL,
     "collateralType" "CollateralType" NOT NULL,
     "collateralDescription" TEXT NOT NULL,
-    "estimatedValue" TEXT NOT NULL,
+    "estimatedValue" DOUBLE PRECISION NOT NULL,
     "guarantorsName" TEXT NOT NULL,
     "guarantorsContact" TEXT NOT NULL,
     "guarantorsRelationship" TEXT NOT NULL,
     "loanId" INTEGER NOT NULL,
 
     CONSTRAINT "securityInfo_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "invester" (
+    "id" SERIAL NOT NULL,
+    "fullName" TEXT NOT NULL,
+    "email" TEXT NOT NULL,
+    "city" TEXT NOT NULL,
+    "phone" TEXT NOT NULL,
+    "planName" TEXT NOT NULL,
+    "price" DOUBLE PRECISION NOT NULL,
+    "state" TEXT NOT NULL,
+    "status" "status" NOT NULL,
+    "streetAddress" TEXT NOT NULL,
+    "zipCode" INTEGER NOT NULL,
+
+    CONSTRAINT "invester_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateIndex
