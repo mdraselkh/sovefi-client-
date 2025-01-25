@@ -31,16 +31,4 @@ export class UserEntity {
 
   @ApiProperty({ description: 'Last profile update timestamp' })
   updatedAt: Date;
-
-  @ApiProperty({
-    description: 'Account verification status',
-    default: false,
-  })
-  verified: boolean;
-
-  @ApiProperty({
-    description: 'Verification token',
-    required: false,
-  })
-  verificationToken?: string;
 }

@@ -12,6 +12,7 @@ export class LoginResponseEntity {
     id: number;
     email: string;
     role: string;
+    verify: boolean;
   };
 }
 
