@@ -16,18 +16,17 @@ import { JwtAuthGuard } from 'apps/auth/src/guards/jwt-auth-guard';
 import { UpdateLoanDto } from './dto/updateLoan.dto';
 
 @Controller('loans')
+@UseGuards(JwtAuthGuard)
 export class LenderController {
   constructor(private readonly lenderService: LenderService) {}
 
   @Post()
-  @UseGuards(JwtAuthGuard)
   create(@Body() createLoanDto: CreateLoanDto, @Req() req) {
     const userId = req.user.id;
     return this.lenderService.create(userId, createLoanDto);
   }
 
   @Put(':loanId')
-  @UseGuards(JwtAuthGuard)
   update(
     @Body() updateLoanDto: UpdateLoanDto,
     @Req() req,
@@ -38,7 +37,6 @@ export class LenderController {
   }
 
   @Get()
-  @UseGuards(JwtAuthGuard)
   findAll(@Req() req, @Query() query) {
     console.log(query);
     const { page, limit } = query;
@@ -47,14 +45,12 @@ export class LenderController {
   }
 
   @Delete(':loanId')
-  @UseGuards(JwtAuthGuard)
   remove(@Req() req, @Param('loanId') loanId: number) {
     const userId = req.user.id;
     return this.lenderService.delete(userId, +loanId);
   }
 
   @Get('single/:loanId')
-  @UseGuards(JwtAuthGuard)
   findOne(@Req() req, @Param('loanId') loanId: number) {
     const userId = req.user.id;
     return this.lenderService.findOne(userId, +loanId);

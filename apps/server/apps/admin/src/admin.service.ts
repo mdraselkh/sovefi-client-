@@ -1,6 +1,6 @@
 import { PrismaService } from '@app/prisma';
 import { BadRequestException, Injectable } from '@nestjs/common';
-import { status } from '@prisma/client';
+import { Role, status } from '@prisma/client';
 
 @Injectable()
 export class AdminService {
@@ -60,6 +60,20 @@ export class AdminService {
     } catch (error) {
       throw new BadRequestException(
         error?.meta?.cause || error?.message || 'Failed to fetch loans',
+      );
+    }
+  }
+
+  async userstatus(userId: number, role: Role) {
+    try {
+      const user = await this.prisma.user.update({
+        where: { id: userId },
+        data: { role, verify: true },
+      });
+      return user;
+    } catch (error) {
+      throw new BadRequestException(
+        error?.meta?.cause || error?.message || 'Failed to update user',
       );
     }
   }

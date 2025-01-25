@@ -15,7 +15,6 @@ import {
 import { AuthService } from './auth.service';
 import { UserEntity } from './entities/user.entity';
 import { RegisterDto } from './dto/register.dto';
-import { VerifyEmailDto } from './dto/verify-email.dto';
 import { JwtAuthGuard } from './guards/jwt-auth-guard';
 import { LoginDto } from './dto/login.dto';
 
@@ -39,22 +38,10 @@ export class AuthController {
     return this.authService.register(registerDto);
   }
 
-  @Post('verify-email')
-  @ApiOperation({ summary: 'Verify user email' })
-  async verifyEmail(@Body() verifyEmailDto: VerifyEmailDto) {
-    return this.authService.verifyEmail(verifyEmailDto);
-  }
-
   @Post('login')
   @ApiOperation({ summary: 'Login user' })
   async login(@Body() loginDto: LoginDto) {
     return this.authService.login(loginDto);
-  }
-
-  @Post('resend-verification')
-  @ApiOperation({ summary: 'Resend email verification' })
-  async resendVerificationEmail(@Body('email') email: string) {
-    return this.authService.resendVerificationEmail(email);
   }
 
   @UseGuards(JwtAuthGuard)
