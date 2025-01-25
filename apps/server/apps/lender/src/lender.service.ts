@@ -76,26 +76,6 @@ export class LenderService {
     }
   }
 
-  async statusUpdate(userId: number, loanId: number, status: status) {
-    try {
-      const existingLoan = await this.prisma.loan.findUnique({
-        where: { id: loanId, userId },
-      });
-      if (!existingLoan) {
-        throw new BadRequestException('Loan not found');
-      }
-      const updatedLoan = await this.prisma.loan.update({
-        where: { id: loanId, userId },
-        data: { status },
-      });
-      return updatedLoan;
-    } catch (error) {
-      throw new BadRequestException(
-        error?.meta?.cause || error?.message || 'Failed to update loan',
-      );
-    }
-  }
-
   async findAll(userId: number, page: number = 1, limit: number = 100) {
     try {
       // Validate and sanitize pagination inputs
@@ -178,41 +158,6 @@ export class LenderService {
     } catch (error) {
       throw new BadRequestException(
         error?.meta?.cause || error?.message || 'Failed to delete loan',
-      );
-    }
-  }
-
-  async findAllLoanForAdmin(
-    page: number = 1,
-    limit: number = 10,
-    status?: status,
-  ) {
-    try {
-      const skip = (page - 1) * limit;
-
-      const [loans, totalCount] = await Promise.all([
-        this.prisma.loan.findMany({
-          skip,
-          take: limit,
-          where: {
-            status: status ? status : undefined,
-          },
-          orderBy: { createdAt: 'desc' },
-        }),
-        this.prisma.loan.count({
-          where: { status: status ? status : undefined },
-        }), // Total count for pagination metadata
-      ]);
-
-      return {
-        loans,
-        totalCount,
-        currentPage: page,
-        totalPages: Math.ceil(totalCount / limit),
-      };
-    } catch (error) {
-      throw new BadRequestException(
-        error?.meta?.cause || error?.message || 'Failed to fetch loans',
       );
     }
   }
