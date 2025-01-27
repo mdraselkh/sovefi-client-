@@ -138,4 +138,30 @@ export class AdminService {
       );
     }
   }
+
+  async allInvester(page: number = 1, limit: number = 10) {
+    try {
+      const skip = (page - 1) * limit;
+      const [invester, totalCount] = await Promise.all([
+        this.prisma.invester.findMany({
+          skip,
+          take: limit,
+          orderBy: { createdAt: 'desc' },
+        }),
+        this.prisma.invester.count(), // Total count for pagination metadata
+      ]);
+
+      return {
+        invester,
+        totalCount,
+        currentPage: page,
+        totalPages: Math.ceil(totalCount / limit),
+      };
+    } catch (error) {
+      console.log(error);
+      throw new BadRequestException(
+        error?.meta?.cause || error?.message || 'Failed to fetch all invester',
+      );
+    }
+  }
 }

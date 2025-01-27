@@ -59,11 +59,17 @@ export class AdminController {
   allUser(@Query() query, @Req() req) {
     const userId = req.user.id;
     const { page, limit } = query;
-    return this.adminService.allUser(page, limit, userId);
+    return this.adminService.allUser(+page, +limit, +userId);
   }
 
   @Delete('/user/:userId')
   deleteUser(@Param('userId') userId: number) {
     return this.adminService.deleteUser(+userId);
+  }
+
+  @Get('/invester')
+  findAllInvester(@Query() query) {
+    const { page, limit } = query;
+    return this.adminService.allInvester(page, limit);
   }
 }
