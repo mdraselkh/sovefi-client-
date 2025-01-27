@@ -1,13 +1,18 @@
 import { PrismaService } from '@app/prisma';
-import { BadRequestException, Injectable } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { CreateInvestorDto } from './dto/createInvester.dto';
+import { UpdateInvesterDto } from './dto/updateInvester.dto';
 
 @Injectable()
 export class InvesterService {
   constructor(private readonly Prisma: PrismaService) {}
-  create(body: CreateInvestorDto, userId: number) {
+  async create(body: CreateInvestorDto, userId: number) {
     try {
-      return this.Prisma.invester.create({
+      return await this.Prisma.invester.create({
         data: {
           ...body,
           status: 'Pending',
@@ -21,5 +26,26 @@ export class InvesterService {
     }
   }
 
-  // update(investerId: number, userId: number, )
+  async update(investerId: number, userId: number, body: UpdateInvesterDto) {
+    try {
+      const exist = await this.Prisma.invester.findFirst({
+        where: { id: investerId, userId },
+      });
+      if (!exist) {
+        throw new NotFoundException('invester not found');
+      }
+      await this.Prisma.invester.update({
+        where: { id: investerId, userId },
+        data: {
+          ...body,
+          status: 'Pending',
+        },
+      });
+      return 'Successfully Update invester';
+    } catch (error) {
+      throw new BadRequestException(
+        error?.meta?.cause || error?.message || 'Failed to update invester',
+      );
+    }
+  }
 }
