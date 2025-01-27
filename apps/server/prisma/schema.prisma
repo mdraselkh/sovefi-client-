@@ -57,6 +57,7 @@ enum payment {
 
 model User {
   id                Int       @id @default(autoincrement())
+  fullName          String
   email             String    @unique
   password          String
   role              Role      @default(UNVERIFIED)
@@ -66,7 +67,8 @@ model User {
   verify            Boolean   @default(false)
   resetToken        String?   @unique
   resetTokenExpiry  DateTime?
-  loan              Loan[]    
+  loan              Loan[]   
+  invest            Invester[]
 
 
   @@map("users")
@@ -141,7 +143,7 @@ model SecurityInfo {
   @@map("securityInfo")
 }
 
-model invester {
+model Invester {
   id                        Int           @id   @default(autoincrement())
   fullName                  String
   email                     String
@@ -150,7 +152,12 @@ model invester {
   planName                  String
   price                     Float
   state                     String
-  status                    status
+  status                    status      @default(Pending)
   streetAddress             String
   zipCode                   Int
+  createdAt                 DateTime    @default(now())
+  userId                    Int
+  user                      User        @relation(fields: [userId], references: [id])
+
+  @@map("invester")
 }

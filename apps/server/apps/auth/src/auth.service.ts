@@ -34,7 +34,7 @@ export class AuthService {
   ) {}
 
   async register(registerDto: RegisterDto): Promise<UserEntity> {
-    const { email, password, gender } = registerDto;
+    const { fullName, email, password, gender } = registerDto;
 
     try {
       // Check if user already exists
@@ -51,9 +51,11 @@ export class AuthService {
       // Hash password
       const hashedPassword = await bcrypt.hash(password, 10);
 
+      console.log(fullName);
       // Create user with profile and verification token
       const user = await this.prisma.user.create({
         data: {
+          fullName,
           email,
           password: hashedPassword,
           role: Role.UNVERIFIED,
@@ -66,6 +68,7 @@ export class AuthService {
       // Convert to UserEntity
       return {
         id: user.id,
+        fullName: user.fullName,
         email: user.email,
         password: user.password,
         role: user.role,
@@ -105,6 +108,7 @@ export class AuthService {
         refreshToken,
         user: {
           id: user.id,
+          fullName: user.fullName,
           email: user.email,
           role: user.role,
           verify: user.verify,
