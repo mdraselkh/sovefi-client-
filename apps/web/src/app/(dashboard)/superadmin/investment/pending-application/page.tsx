@@ -31,7 +31,7 @@ interface PendingData {
   city: string;
 }
 
-const page = () => {
+const Page = () => {
   const [pendingData, setPendingData] = useState<PendingData[]>([]);
 
   const [currentPage, setCurrentPage] = useState(1);
@@ -273,4 +273,4 @@ const page = () => {
   );
 };
 
-export default page;
+export default Page;

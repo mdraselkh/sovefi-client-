@@ -31,7 +31,7 @@ interface ApprovedData {
   city: string;
 }
 
-const page = () => {
+const Page = () => {
   const [approvedData, setApprovedData] = useState<ApprovedData[]>([]);
 
   const [currentPage, setCurrentPage] = useState(1);
@@ -275,4 +275,4 @@ const page = () => {
   );
 };
 
-export default page;
+export default Page;
