@@ -67,7 +67,7 @@ model User {
   verify            Boolean   @default(false)
   resetToken        String?   @unique
   resetTokenExpiry  DateTime?
-  loan              Loan[]   
+  loan              Loan[]    
   invest            Invester[]
 
 
@@ -98,7 +98,7 @@ model Loan {
   userId                Int
   status                status  @default(Pending)
   
-  user                  User                    @relation(fields: [userId],references: [id])
+  user                  User                    @relation(fields: [userId],references: [id], onDelete: Cascade)
   personalInfo           PersonalInformation?    
   securityInfo          SecurityInfo?           
 
@@ -123,7 +123,7 @@ model PersonalInformation {
   yearlyIncome          Float
 
   loanId                Int     @unique
-  loan                  Loan    @relation(fields: [loanId],references: [id])
+  loan                  Loan    @relation(fields: [loanId],references: [id], onDelete: Cascade)
 
   @@map("loanInformation")
 }
@@ -138,7 +138,7 @@ model SecurityInfo {
   guarantorsRelationship    String
 
   loanId                    Int             @unique
-  loan                      Loan            @relation(fields: [loanId],references: [id])
+  loan                      Loan            @relation(fields: [loanId],references: [id], onDelete: Cascade)
 
   @@map("securityInfo")
 }
@@ -157,7 +157,7 @@ model Invester {
   zipCode                   Int
   createdAt                 DateTime    @default(now())
   userId                    Int
-  user                      User        @relation(fields: [userId], references: [id])
+  user                      User        @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@map("invester")
 }

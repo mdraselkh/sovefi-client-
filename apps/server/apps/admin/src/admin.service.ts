@@ -1,5 +1,9 @@
 import { PrismaService } from '@app/prisma';
-import { BadRequestException, Injectable } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { Role, status } from '@prisma/client';
 
 @Injectable()
@@ -161,6 +165,22 @@ export class AdminService {
       console.log(error);
       throw new BadRequestException(
         error?.meta?.cause || error?.message || 'Failed to fetch all invester',
+      );
+    }
+  }
+
+  async findInvester(investerId: number) {
+    try {
+      const invester = await this.prisma.invester.findUnique({
+        where: { id: investerId },
+      });
+      if (!invester) {
+        throw new NotFoundException('Invester not found');
+      }
+      return invester;
+    } catch (error) {
+      throw new BadRequestException(
+        error?.meta?.cause || error?.message || 'Failed to find invester',
       );
     }
   }
