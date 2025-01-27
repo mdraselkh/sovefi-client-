@@ -5,16 +5,16 @@ import { Role, status } from '@prisma/client';
 @Injectable()
 export class AdminService {
   constructor(private readonly prisma: PrismaService) {}
-  async statusUpdate(userId: number, loanId: number, status: status) {
+  async statusUpdate(loanId: number, status: status) {
     try {
       const existingLoan = await this.prisma.loan.findUnique({
-        where: { id: loanId, userId },
+        where: { id: loanId },
       });
       if (!existingLoan) {
         throw new BadRequestException('Loan not found');
       }
       const updatedLoan = await this.prisma.loan.update({
-        where: { id: loanId, userId },
+        where: { id: loanId },
         data: { status },
       });
       return updatedLoan;
@@ -76,5 +76,14 @@ export class AdminService {
         error?.meta?.cause || error?.message || 'Failed to update user',
       );
     }
+  }
+
+  async allUser(page: number = 1, limit: number = 10, userId: number) {
+    return this.prisma.user.findMany({
+      skip: (page - 1) * limit,
+      take: limit,
+      where: { id: { not: userId } },
+      orderBy: { createdAt: 'desc' },
+    });
   }
 }
