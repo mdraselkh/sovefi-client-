@@ -35,15 +35,16 @@ const Navbar = () => {
 
 
   const role = user?.role;
+  console.log(role);
 
   const getRoleBasedLink = (defaultLink: string): string => {
     switch (role) {
       case "SUPERADMIN":
-        return `/superadmin${defaultLink}`;
+        return `/superadmin/${defaultLink}`;
       case "LENDER":
-        return `/lender${defaultLink}`;
+        return `/lender/${defaultLink}`;
       case "BORROWER":
-        return `/borrower${defaultLink}`;
+        return `/borrower/${defaultLink}`;
       default:
         return defaultLink;
     }
@@ -252,7 +253,7 @@ const Navbar = () => {
             </div>
           ))}
           <div className="flex items-center gap-6">
-            <Link href="/auto-loan">
+            <Link href="/auto-loan#upper-form">
               <Button
                 variant="primary"
                 size="primary_md"
@@ -328,7 +329,7 @@ const Navbar = () => {
               </div>
             ))}
             <div className="py-5">
-              <Link href="#">
+              <Link href="/auto-loan#upper-form">
                 <Button
                   variant="primary"
                   size="primary_md"

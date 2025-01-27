@@ -1,19 +1,83 @@
-'use client';
+"use client";
 import Image from "next/image";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import BasicPlan from "./components/BasicPlan";
 import SilverPlan from "./components/SilverPlan";
 import GoldPlan from "./components/GoldPlan";
+import DiamondPlan from "./components/Diamond";
+import PlatinumPlan from "./components/Platinum";
+import axiosInstance from "@/lib/axiosInstance";
+import axios, { AxiosResponse } from "axios";
+import { toast } from "sonner";
+import { InvestmentJoinedData } from "@/types/planType";
+
+
 
 const Page = () => {
   const [activeTab, setActiveTab] = useState<string>("basic");
+  const [approvedData, setApprovedData] = useState<InvestmentJoinedData[]>([]);
+
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  // const [totalCount, setTotalCount] = useState(1);
+  const limit = 10;
+
+  useEffect(() => {
+    fetchApprovedInvesment(currentPage);
+  }, [currentPage]);
+
+  const fetchApprovedInvesment = async (page: number) => {
+    try {
+      axiosInstance
+        .get(`/admin/invester?page=${page}&limit=${limit}`)
+        .then((response: AxiosResponse) => {
+          console.log("Response:", response.data);
+          const { totalPages, currentPage, invester } = response.data.data;
+          const investorApprovedData = invester.filter(
+            (p: InvestmentJoinedData) => p.status === "Approved"
+          );
+
+          if (investorApprovedData) {
+            // setTotalCount(totalCount);
+            setTotalPages(totalPages);
+            setCurrentPage(currentPage);
+            setApprovedData(investorApprovedData);
+            toast.success(
+              `Invesment ${investorApprovedData.planName} Data fetched successfully!`
+            );
+          } else {
+            setApprovedData([]);
+            toast.error(
+              `No Investment ${investorApprovedData.planName} Data Found.`
+            );
+          }
+        });
+    } catch (error: unknown) {
+      if (axios.isAxiosError(error)) {
+        console.error(
+          "Error fetching approved investment data:",
+          error.response?.data || error.message
+        );
+        toast.error(
+          error.response?.data?.message ||
+            error.message ||
+            "Failed to fetch investment plan list."
+        );
+      } else {
+        console.error("Unexpected error:", error);
+      }
+    }
+  };
+
+  console.log(approvedData);
 
   return (
     <div className="bg-white py-10 px-10 rounded-xl">
-      <h1 className="text-black text-xl font-semibold text-left">Manage Plans</h1>
+      <h1 className="text-black text-xl font-semibold text-left">
+        Manage Plans
+      </h1>
 
       <div className="flex items-center w-full justify-between mt-5">
-       
         <div className="flex items-center gap-5">
           <button
             onClick={() => setActiveTab("basic")}
@@ -39,6 +103,22 @@ const Page = () => {
           >
             Gold
           </button>
+          <button
+            onClick={() => setActiveTab("diamond")}
+            className={`text-lg font-medium ${
+              activeTab === "diamond" ? "text-[#2563EB]" : "text-black"
+            }`}
+          >
+            Diamond
+          </button>
+          <button
+            onClick={() => setActiveTab("platinum")}
+            className={`text-lg font-medium ${
+              activeTab === "platinum" ? "text-[#2563EB]" : "text-black"
+            }`}
+          >
+            Platinum
+          </button>
         </div>
 
         <div className="flex items-center gap-3">
@@ -54,13 +134,11 @@ const Page = () => {
             />
           </div>
 
-          
           <div className="flex items-center gap-3 px-3 py-2 border rounded-md">
             <Image src="/filter.svg" alt="filter icon" width={20} height={20} />
             <button className=" text-[#64748B]">Filters</button>
           </div>
 
-         
           {/* <div className="flex items-center gap-3 px-3 py-2 border rounded-md">
             <Image src="/add-icon.svg" alt="send icon" width={20} height={20} />
             <button className="text-[#64748B]">Add User</button>
@@ -68,11 +146,12 @@ const Page = () => {
         </div>
       </div>
 
-     
       <div>
-        {activeTab === "basic" && <BasicPlan />}
-        {activeTab === "silver" && <SilverPlan/>}
-        {activeTab === "gold" && <GoldPlan/>}
+        {activeTab === "basic" && <BasicPlan approvedData={approvedData} currentPage={currentPage} setCurrentPage={setCurrentPage} totalPages={totalPages}/>}
+        {activeTab === "silver" && <SilverPlan approvedData={approvedData} currentPage={currentPage} setCurrentPage={setCurrentPage} totalPages={totalPages}/>}
+        {activeTab === "gold" && <GoldPlan approvedData={approvedData} currentPage={currentPage} setCurrentPage={setCurrentPage} totalPages={totalPages}/>}
+        {activeTab === "diamond" && <DiamondPlan approvedData={approvedData} currentPage={currentPage} setCurrentPage={setCurrentPage} totalPages={totalPages}/>}
+        {activeTab === "platinum" && <PlatinumPlan approvedData={approvedData} currentPage={currentPage} setCurrentPage={setCurrentPage} totalPages={totalPages}/>}
       </div>
     </div>
   );

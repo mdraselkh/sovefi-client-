@@ -1,8 +1,10 @@
 "use client";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import axiosInstance from "@/lib/axiosInstance";
+import { AxiosError, AxiosResponse } from "axios";
 import Image from "next/image";
-import {useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import React, { useState } from "react";
 import { toast } from "sonner";
 import { z } from "zod";
@@ -42,6 +44,7 @@ const LendingCommunity = () => {
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const searchParams = useSearchParams();
+  const [isLoading, setIsLoading] = useState(false);
 
   const planName = searchParams.get("planName");
   const price = searchParams.get("price");
@@ -102,12 +105,25 @@ const LendingCommunity = () => {
       state: formData.state,
       zipCode: Number(formData.zipCode),
       planName,
-      price:Number(price),
+      price: Number(price),
     };
     console.log(formattedData);
-    console.log("Form submitted successfully:", formattedData);
-    toast.success("Lending Community Form submitted successfully");
-    handleReset();
+    setIsLoading(true);
+
+    axiosInstance
+      .post("/invester", formattedData)
+      .then((response: AxiosResponse) => {
+        console.log("Response:", response.data);
+        toast.success("Lending Coummunity Form submitted successfully!");
+        handleReset();
+      })
+      .catch((error: AxiosError) => {
+        console.error("Error:", error.response?.data || error.message);
+        toast.error(error.message || "Something went wrong");
+      })
+      .finally(() => {
+        setIsLoading(false);
+      });
   };
 
   const handleReset = () => {
@@ -213,6 +229,10 @@ const LendingCommunity = () => {
                 name="phone"
                 value={formData.phone}
                 onChange={handleChange}
+                onInput={(e) => {
+                  const input = e.target as HTMLInputElement;
+                  input.value = input.value.replace(/[^0-9+]/g, "");
+                }}
                 placeholder="Phone Number"
                 className="w-full py-6 "
               />
@@ -304,9 +324,10 @@ const LendingCommunity = () => {
             <div className="w-full">
               <button
                 type="submit"
-                className="rounded-md bg-[#2563EB] text-center py-[8px] w-full text-xl text-white font-semibold"
+                className={`rounded-md bg-[#2563EB] text-center py-[8px] w-full text-xl text-white font-semibold ${isLoading ? "bg-[#4e78d3]" : "bg-[#2563EB]"}`}
+                disabled={isLoading}
               >
-                Submit
+                {isLoading ? "Submitting" : "Submit"}
               </button>
             </div>
           </form>

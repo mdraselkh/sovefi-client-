@@ -19,7 +19,7 @@ const slides = [
     heading: "Apply for Loan",
     desc: "Apply today and get up to $100 off on your monthly payment! Explore borrowing options for new or used cars. Try our helpful tools and calculators. Empowering your dreams with easy loans.",
     buttonText: "APPLY NOW",
-    path: "/auto-loan",
+    path: "/auto-loan#upper-form",
   },
 ];
 
