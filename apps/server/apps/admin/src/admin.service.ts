@@ -106,4 +106,17 @@ export class AdminService {
       );
     }
   }
+
+  async deleteUser(userId: number) {
+    try {
+      const deletedUser = await this.prisma.user.delete({
+        where: { id: userId },
+      });
+      return deletedUser;
+    } catch (error) {
+      throw new BadRequestException(
+        error?.meta?.cause || error?.message || 'Failed to delete user',
+      );
+    }
+  }
 }
