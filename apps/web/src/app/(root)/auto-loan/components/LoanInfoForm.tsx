@@ -144,7 +144,7 @@ const LoanInfoForm: React.FC<LoanInfoFormProps> = ({
     console.log("Form submitted successfully:", formData);
     toast.success("LoanInfo Form submitted successfully");
     setActiveTab("loan-info");
-    router.push("/auto-loan#personal-form-section");
+    router.push("/auto-loan#upper-form");
   };
 
   if (!isMounted) {
@@ -153,6 +153,8 @@ const LoanInfoForm: React.FC<LoanInfoFormProps> = ({
 
   return (
     <div className="flex flex-col items-center justify-center gap-10 w-full">
+      
+
       <div className="w-full">
         <form
           onSubmit={handleSubmit}

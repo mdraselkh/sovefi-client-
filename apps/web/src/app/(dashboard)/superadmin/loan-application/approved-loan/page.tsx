@@ -121,9 +121,33 @@ const Page = () => {
     console.log(`View action triggered for ${id}`);
   };
 
-  const handleDelete = (id: number) => {
-    console.log(`Delete action triggered for ${id}`);
+
+
+  const handleDelete = async (id: number) => {
+    try {
+       axiosInstance
+        .delete(`/admin/loan/${id}`)
+        .then(() => {
+          setApprovedLoanData((prevData) => {
+            const updatedLoans = prevData.loans.filter((loan) => loan.id !== id);
+            toast.success("Approved Loan deleted successfully!");
+            return {
+              ...prevData,
+              loans: updatedLoans,
+            };
+          });
+        })
+        .catch((error) => {
+          console.error("Failed to delete loan:", error);
+          toast.error("Failed to delete loan.");
+        });
+    } catch (error) {
+      console.error("Unexpected error:", error);
+      toast.error("Failed to delete loan.");
+    }
   };
+  
+  
 
   return (
     <div className="bg-white py-10 px-10 rounded-xl">
@@ -251,10 +275,20 @@ const Page = () => {
         <Pagination>
           <PaginationContent className="mt-8">
             <PaginationItem>
-              <PaginationPrevious
-                href="#"
-                onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
-              />
+              <PaginationItem>
+                <PaginationPrevious
+                  href="#"
+                  className={`${
+                    currentPage === 1 ? "pointer-events-none opacity-50" : ""
+                  }`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    if (currentPage > 1) {
+                      setCurrentPage((prev) => prev - 1);
+                    }
+                  }}
+                />
+              </PaginationItem>
             </PaginationItem>
 
             {[...Array(totalPages)].map((_, index) => (
@@ -274,9 +308,17 @@ const Page = () => {
             <PaginationItem>
               <PaginationNext
                 href="#"
-                onClick={() =>
-                  setCurrentPage((prev) => Math.min(prev + 1, totalPages))
-                }
+                className={`${
+                  currentPage === totalPages
+                    ? "pointer-events-none opacity-50"
+                    : ""
+                }`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  if (currentPage < totalPages) {
+                    setCurrentPage((prev) => prev + 1);
+                  }
+                }}
               />
             </PaginationItem>
           </PaginationContent>

@@ -1,20 +1,26 @@
 import axios from 'axios';
-// const baseURL='http://localhost:5000';
-const baseURL='https://sovefi.onrender.com';
+const baseURL='http://localhost:5000';
 
-let accessToken: string | null = null;
-
-if (typeof window !== "undefined") {
-  accessToken = localStorage.getItem("accessToken");
-}
 
 const axiosInstance = axios.create({
   
   baseURL,
   headers: {
     'Content-Type': 'application/json',
-    "Authorization":`Bearer ${accessToken}`,
   },
 });
+
+axiosInstance.interceptors.request.use(
+  (config) => {
+    const token = typeof window !== "undefined" ? localStorage.getItem("accessToken") : null;
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+    return config;
+  },
+  (error) => {
+    return Promise.reject(error);
+  }
+);
 
 export default axiosInstance;

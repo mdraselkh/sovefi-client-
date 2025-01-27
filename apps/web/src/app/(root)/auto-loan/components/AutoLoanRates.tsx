@@ -58,7 +58,7 @@ const AutoLoanRates = () => {
               </li>
             </ul>
           </div>
-          <Link href='/auto-loan'><Button variant="default">Apply Now</Button></Link>
+          <Link href='/auto-loan#form-section'><Button variant="default">Apply Now</Button></Link>
 
         </div>
         <div className="h-4 w-[420px] md:w-4 md:h-[420px] bg-bg-secondary rounded-t-full rounded-b-full"></div>
@@ -101,7 +101,7 @@ const AutoLoanRates = () => {
               </li>
             </ul>
           </div>
-          <Link href='/auto-loan'><Button variant="default">Apply Now</Button></Link>
+          <Link href='/auto-loan#form-section'><Button variant="default">Apply Now</Button></Link>
         </div>
       </div>
     </div>
