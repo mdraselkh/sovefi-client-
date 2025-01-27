@@ -48,4 +48,31 @@ export class InvesterService {
       );
     }
   }
+
+  async findAll(page: number = 1, limit: number = 10, userId: number) {
+    try {
+      console.log(page, limit);
+      const skip = (page - 1) * limit;
+      const investers = await this.Prisma.invester.findMany({
+        skip,
+        where: { userId },
+        take: limit,
+        orderBy: { createdAt: 'desc' },
+      });
+      const totalCount = await this.Prisma.invester.count({
+        where: { userId },
+      });
+
+      return {
+        investers,
+        totalCount,
+        currentPage: page,
+        totalPages: Math.ceil(totalCount / limit),
+      };
+    } catch (error) {
+      throw new BadRequestException(
+        error?.meta?.cause || error?.message || 'Failed to update invester',
+      );
+    }
+  }
 }

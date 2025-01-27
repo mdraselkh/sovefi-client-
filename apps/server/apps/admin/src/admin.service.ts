@@ -100,6 +100,7 @@ export class AdminService {
         totalPages: Math.ceil(totalCount / limit),
       };
     } catch (error) {
+      console.log(error);
       throw new BadRequestException(
         error?.meta?.cause || error?.message || 'Failed to fetch all user',
       );
