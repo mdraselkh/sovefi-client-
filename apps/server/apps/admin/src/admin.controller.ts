@@ -37,16 +37,22 @@ export class AdminController {
     @Param('loanId') loanId: number,
     @Body('status') status: status,
   ) {
-    const userId = req.user.id;
-    return this.adminService.statusUpdate(userId, +loanId, status);
+    return this.adminService.statusUpdate(+loanId, status);
   }
 
   @Put('/userole/:userId')
-  findOne(
+  roleUpdate(
     @Req() req,
     @Param('userId') userId: number,
     @Body('role') role: Role,
   ) {
     return this.adminService.userstatus(+userId, role);
+  }
+
+  @Get('/user')
+  allUser(@Query() query, @Req() req) {
+    const userId = req.user.id;
+    const { page, limit } = query;
+    return this.adminService.allUser(page, limit, userId);
   }
 }
