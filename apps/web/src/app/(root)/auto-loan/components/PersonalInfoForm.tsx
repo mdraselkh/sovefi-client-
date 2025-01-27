@@ -155,11 +155,13 @@ const PersonalInfoForm: React.FC<personalInfoFormProps> = ({
     console.log("Form submitted successfully:", formData);
     toast.success("PersonalInfo Form submitted successfully");
     setActiveTab("personal-info");
-    router.push("/auto-loan#security-form-section");
+    router.push("/auto-loan#upper-form");
   };
 
   return (
-    <div className="w-full" id="personal-form-section">
+    <div className="w-full">
+      
+
       <form
         onSubmit={handleSubmit}
         className="flex flex-col  items-center w-full justify-between gap-6"
@@ -227,6 +229,10 @@ const PersonalInfoForm: React.FC<personalInfoFormProps> = ({
               name="phone"
               value={formData.phone}
               onChange={handleChange}
+              onInput={(e) => {
+                const input = e.target as HTMLInputElement; 
+                input.value = input.value.replace(/[^0-9+]/g, "");
+              }}
               placeholder="+013656445"
               className="w-full py-6 "
               readOnly={activeTab === "confirm"}

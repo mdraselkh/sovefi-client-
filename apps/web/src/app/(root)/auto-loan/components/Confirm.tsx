@@ -114,7 +114,8 @@ const Confirm = () => {
     console.log("Submission Data:", submissionData);
     setIsLoading(true);
 
-    axiosInstance
+    
+      axiosInstance
       .post("/loans", submissionData)
       .then((response: AxiosResponse) => {
         console.log("Response:", response.data);
@@ -130,6 +131,9 @@ const Confirm = () => {
       .finally(() => {
         setIsLoading(false);
       });
+    
+
+    
   };
 
   const handleReset = () => {

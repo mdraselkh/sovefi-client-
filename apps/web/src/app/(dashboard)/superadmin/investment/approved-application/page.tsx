@@ -1,95 +1,102 @@
-'use client'
+"use client";
 import Image from "next/image";
-import React from "react";
+import React, { useEffect, useState } from "react";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import axiosInstance from "@/lib/axiosInstance";
+import axios, { AxiosResponse } from "axios";
+import { toast } from "sonner";
+import {
+  Pagination,
+  PaginationContent,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from "@/components/ui/pagination";
 
-const page = () => {
-  const data = [
-    {
-      id: 1,
-      name: "John Doe",
-      email: "john@gmail.com",
-      address: "123 Main St",
-      contact: "+1 (399) 732-3743",
-      status: "Approved",
-    },
-    {
-      id: 2,
-      name: "Jane Smith",
-      email: "jane@gmail.com",
-      address: "456 Oak St",
-      contact: "+1 (399) 654-3210",
-      status: "Approved",
-    },
-    {
-      id: 3,
-      name: "Alice Johnson",
-      email: "alice@gmail.com",
-      address: "789 Pine St",
-      contact: "+1 (399) 777-8888",
-      status: "Pending",
-    },
-    {
-      id: 4,
-      name: "Bob Brown",
-      email: "bob@gmail.com",
-      address: "987 Cedar St",
-      contact: "+1 (399) 333-4444",
-      status: "Rejected",
-    },
-    {
-      id: 5,
-      name: "Charlie White",
-      email: "charlie@gmail.com",
-      address: "123 Birch St",
-      contact: "+1 (399) 111-2222",
-      status: "Approved",
-    },
-    {
-      id: 6,
-      name: "Emma Green",
-      email: "emma@gmail.com",
-      address: "654 Maple St",
-      contact: "+1 (399) 555-6666",
-      status: "Pending",
-    },
-    {
-      id: 7,
-      name: "Daniel Blue",
-      email: "daniel@gmail.com",
-      address: "321 Elm St",
-      contact: "+1 (399) 444-5555",
-      status: "Rejected",
-    },
-    {
-      id: 8,
-      name: "Sophia Gray",
-      email: "sophia@gmail.com",
-      address: "888 Aspen St",
-      contact: "+1 (399) 999-0000",
-      status: "Approved",
-    },
-    {
-      id: 9,
-      name: "Mason Black",
-      email: "mason@gmail.com",
-      address: "777 Cherry St",
-      contact: "+1 (399) 888-7777",
-      status: "Pending",
-    },
-    {
-      id: 10,
-      name: "Olivia Pink",
-      email: "olivia@gmail.com",
-      address: "999 Walnut St",
-      contact: "+1 (399) 222-1111",
-      status: "Approved",
-    },
-  ];
+interface ApprovedData {
+  id: number;
+  fullName: string;
+  streetAddress: string;
+  phone: string;
+  email: string;
+  status: string;
+  city: string;
+}
 
-  const filterData=data.filter((d)=>d.status==='Approved')
+const Page = () => {
+  const [approvedData, setApprovedData] = useState<ApprovedData[]>([]);
 
-  const handleEdit = (id: number) => {
-    console.log(`Edit action triggered for ${id}`);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  // const [totalCount, setTotalCount] = useState(1);
+  const limit = 10;
+
+  useEffect(() => {
+    fetchApprovedInvesment(currentPage);
+  }, [currentPage]);
+
+  const fetchApprovedInvesment = async (page: number) => {
+    try {
+      axiosInstance
+        .get(`/admin/invester?page=${page}&limit=${limit}`)
+        .then((response: AxiosResponse) => {
+          console.log("Response:", response.data);
+          const { totalPages, currentPage, invester } = response.data.data;
+          const investorApprovedData = invester.filter(
+            (p: ApprovedData) => p.status === "Approved"
+          );
+
+          if (investorApprovedData) {
+            // setTotalCount(totalCount);
+            setTotalPages(totalPages);
+            setCurrentPage(currentPage);
+            setApprovedData(investorApprovedData);
+            toast.success("Approved Data fetched successfully!");
+          } else {
+            setApprovedData([]);
+            toast.error("No Approved Data Found.");
+          }
+        });
+    } catch (error: unknown) {
+      if (axios.isAxiosError(error)) {
+        console.error(
+          "Error fetching approved data:",
+          error.response?.data || error.message
+        );
+        toast.error(
+          error.response?.data?.message ||
+            error.message ||
+            "Failed to fetch approved list."
+        );
+      } else {
+        console.error("Unexpected error:", error);
+      }
+    }
+  };
+
+  const handleStatusChange = async (id: number, newStatus: string) => {
+    try {
+      axiosInstance
+        .put(`/admin/invester/${id}`, { status: newStatus })
+        .then(() => {
+          setApprovedData((prevData) =>
+            prevData.map((user) =>
+              user.id === id ? { ...user, status: newStatus } : user
+            )
+          );
+          toast.success(`Status updated to ${newStatus}`);
+        });
+    } catch (error) {
+      console.error("Failed to update status.", error);
+    }
   };
 
   const handleView = (id: number) => {
@@ -97,7 +104,20 @@ const page = () => {
   };
 
   const handleDelete = (id: number) => {
-    console.log(`Delete action triggered for ${id}`);
+    axiosInstance
+      .delete(`/admin/invester/${id}`)
+      .then((response) => {
+        console.log("Delete successful:", response.data);
+        toast.success("User deleted successfully!");
+
+        setApprovedData((prevData) =>
+          prevData.filter((user) => user.id !== id)
+        );
+      })
+      .catch((error) => {
+        console.error("Delete failed:", error);
+        toast.error("Failed to delete user.");
+      });
   };
 
   return (
@@ -113,61 +133,146 @@ const page = () => {
               <th className="px-8 py-6 text-left">Name</th>
               <th className="px-8 py-6 text-left">Address</th>
               <th className="px-8 py-6 text-left">Contact</th>
+
               <th className="px-8 py-6 text-left">Status</th>
               <th className="px-8 py-6 text-left">Action</th>
             </tr>
           </thead>
           <tbody>
-            {filterData.map((item) => (
-              <tr key={item.id} className="border-b">
-                <td className="px-8 py-6">
-                  <div className="flex flex-col items-start gap-2">
-                    <p className="font-semibold text-[#020817]">{item.name}</p>
-                    <p className="text-[#64748B]">{item.email}</p>
-                  </div>
-                </td>
-                <td className="px-8 py-6">{item.address}</td>
-                <td className="px-8 py-6 text-[#020817] font-semibold">
-                  <p>{item.contact}</p>
-                </td>
-                <td className="px-8 py-6">
-                  <span
-                    className={`px-4 py-1 font-semibold rounded-r-full rounded-l-full ${
-                      item.status === "Approved"
-                        ? "bg-[#DBEFE2] text-[#26AF4A]"
-                        : item.status === "Pending"
-                          ? "bg-[#FEF3C7] text-[#D97706]"
-                          : item.status === "Rejected"
-                            ? "bg-[#FEE2E2] text-[#DC2626]"
-                            : "bg-gray-200 text-gray-700"
-                    }`}
-                  >
-                    {item.status}
-                  </span>
-                </td>
-                <td className="px-8 py-6 flex gap-3">
-                  <button onClick={() => handleEdit(item.id)}>
-                    <Image src="/edit.svg" alt="edit" width={20} height={20} />
-                  </button>
-                  <button onClick={() => handleView(item.id)}>
-                    <Image src="/view.svg" alt="edit" width={20} height={20} />
-                  </button>
-                  <button onClick={() => handleDelete(item.id)}>
-                    <Image
-                      src="/delete.svg"
-                      alt="edit"
-                      width={20}
-                      height={20}
-                    />
-                  </button>
+            {approvedData.length > 0 ? (
+              approvedData.map((item) => (
+                <tr key={item.id} className="border-b">
+                  <td className="px-8 py-6">
+                    <div className="flex flex-col items-start gap-2">
+                      <p className="font-semibold text-[#020817]">
+                        {item.fullName}
+                      </p>
+                      <p className="text-[#64748B]">{item.email}</p>
+                    </div>
+                  </td>
+                  <td className="px-8 py-6">
+                    {item.city},{item.streetAddress}
+                  </td>
+                  <td className="px-8 py-6 text-[#020817] font-semibold">
+                    <p>{item.phone}</p>
+                  </td>
+
+                  <td className="px-8 py-6">
+                    <span
+                      className={`px-4 py-1 font-semibold rounded-r-full rounded-l-full ${
+                        item.status === "Approved"
+                          ? "bg-[#DBEFE2] text-[#26AF4A]"
+                          : item.status === "Pending"
+                            ? "bg-[#FEF3C7] text-[#D97706]"
+                            : item.status === "Rejected"
+                              ? "bg-[#FEE2E2] text-[#DC2626]"
+                              : "bg-gray-200 text-gray-700"
+                      }`}
+                    >
+                      {item.status}
+                    </span>
+                  </td>
+                  <td className="px-8 py-6 flex gap-3">
+                    {/* <button onClick={() => handleEdit(item.id)}>
+                      <Image src="/edit.svg" alt="edit" width={20} height={20} />
+                    </button> */}
+                    <Select
+                      value={item.status}
+                      onValueChange={(value: string) =>
+                        handleStatusChange(item.id, value)
+                      }
+                    >
+                      <SelectTrigger className="w-28 text-sm font-semibold bg-transparent border-none shadow-none focus:outline-none focus:border-none focus:ring-0">
+                        <SelectValue>{item.status}</SelectValue>
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="Approved">Approved</SelectItem>
+                        <SelectItem value="Pending">Pending</SelectItem>
+                        <SelectItem value="Rejected">Rejected</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <button onClick={() => handleView(item.id)}>
+                      <Image
+                        src="/view.svg"
+                        alt="edit"
+                        width={20}
+                        height={20}
+                      />
+                    </button>
+                    <button onClick={() => handleDelete(item.id)}>
+                      <Image
+                        src="/delete.svg"
+                        alt="edit"
+                        width={20}
+                        height={20}
+                      />
+                    </button>
+                  </td>
+                </tr>
+              ))
+            ) : (
+              <tr>
+                <td colSpan={6} className="py-10 text-center text-gray-500">
+                  No approved invesment found.
                 </td>
               </tr>
-            ))}
+            )}
           </tbody>
         </table>
       </div>
+      <Pagination>
+        <PaginationContent className="mt-8">
+          <PaginationItem>
+            <PaginationItem>
+              <PaginationPrevious
+                href="#"
+                className={`${
+                  currentPage === 1 ? "pointer-events-none opacity-50" : ""
+                }`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  if (currentPage > 1) {
+                    setCurrentPage((prev) => prev - 1);
+                  }
+                }}
+              />
+            </PaginationItem>
+          </PaginationItem>
+
+          {[...Array(totalPages)].map((_, index) => (
+            <PaginationItem key={index}>
+              <PaginationLink
+                href="#"
+                isActive={currentPage === index + 1}
+                onClick={() => setCurrentPage(index + 1)}
+              >
+                {index + 1}
+              </PaginationLink>
+            </PaginationItem>
+          ))}
+
+          {totalPages > 5 && <PaginationEllipsis />}
+
+          <PaginationItem>
+            <PaginationNext
+              href="#"
+              className={`${
+                currentPage === totalPages
+                  ? "pointer-events-none opacity-50"
+                  : ""
+              }`}
+              onClick={(e) => {
+                e.preventDefault();
+                if (currentPage < totalPages) {
+                  setCurrentPage((prev) => prev + 1);
+                }
+              }}
+            />
+          </PaginationItem>
+        </PaginationContent>
+      </Pagination>
     </div>
   );
 };
 
-export default page;
+export default Page;
