@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
   Param,
   Put,
@@ -54,5 +55,10 @@ export class AdminController {
     const userId = req.user.id;
     const { page, limit } = query;
     return this.adminService.allUser(page, limit, userId);
+  }
+
+  @Delete('/user/:userId')
+  deleteUser(@Param('userId') userId: number) {
+    return this.adminService.deleteUser(+userId);
   }
 }
