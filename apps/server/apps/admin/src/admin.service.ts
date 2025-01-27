@@ -64,6 +64,25 @@ export class AdminService {
     }
   }
 
+  async deleteLoan(loanId: number) {
+    try {
+      await this.prisma.personalInformation.deleteMany({
+        where: { loanId },
+      });
+      await this.prisma.securityInfo.deleteMany({
+        where: { loanId },
+      });
+      const deletedLoan = await this.prisma.loan.delete({
+        where: { id: loanId },
+      });
+      return deletedLoan;
+    } catch (error) {
+      throw new BadRequestException(
+        error?.meta?.cause || error?.message || 'Failed to delete loan',
+      );
+    }
+  }
+
   async userstatus(userId: number, role: Role) {
     try {
       const user = await this.prisma.user.update({

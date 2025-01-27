@@ -41,6 +41,11 @@ export class AdminController {
     return this.adminService.statusUpdate(+loanId, status);
   }
 
+  @Delete('/loan/:loanId')
+  deleteLoan(@Param('loanId') loanId: number) {
+    return this.adminService.deleteLoan(+loanId);
+  }
+
   @Put('/userole/:userId')
   roleUpdate(
     @Req() req,
