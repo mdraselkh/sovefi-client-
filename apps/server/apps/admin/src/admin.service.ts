@@ -79,11 +79,30 @@ export class AdminService {
   }
 
   async allUser(page: number = 1, limit: number = 10, userId: number) {
-    return this.prisma.user.findMany({
-      skip: (page - 1) * limit,
-      take: limit,
-      where: { id: { not: userId } },
-      orderBy: { createdAt: 'desc' },
-    });
+    try {
+      const skip = (page - 1) * limit;
+      const [users, totalCount] = await Promise.all([
+        this.prisma.user.findMany({
+          skip,
+          where: { id: { not: userId } },
+          take: limit,
+          orderBy: { createdAt: 'desc' },
+        }),
+        this.prisma.user.count({
+          where: { id: { not: userId } },
+        }), // Total count for pagination metadata
+      ]);
+
+      return {
+        users,
+        totalCount,
+        currentPage: page,
+        totalPages: Math.ceil(totalCount / limit),
+      };
+    } catch (error) {
+      throw new BadRequestException(
+        error?.meta?.cause || error?.message || 'Failed to fetch all user',
+      );
+    }
   }
 }

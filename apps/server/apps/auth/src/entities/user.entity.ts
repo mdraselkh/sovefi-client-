@@ -8,6 +8,9 @@ export class UserEntity {
   @ApiProperty({ description: 'User email address' })
   email: string;
 
+  @ApiProperty({ description: 'User name' })
+  fullName: string;
+
   @ApiProperty({ description: 'User password (hashed)' })
   password: string;
 
