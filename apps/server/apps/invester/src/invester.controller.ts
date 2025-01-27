@@ -1,9 +1,11 @@
 import {
   Body,
   Controller,
+  Get,
   Param,
   Post,
   Put,
+  Query,
   Req,
   UseGuards,
 } from '@nestjs/common';
@@ -31,5 +33,12 @@ export class InvesterController {
   ) {
     const userId = req.user.id;
     return this.investerService.update(+investerId, +userId, body);
+  }
+
+  @Get()
+  findAll(@Req() req, @Query() query) {
+    const userId = req.user.id;
+    const { page, limit } = query;
+    return this.investerService.findAll(page, limit, +userId);
   }
 }
