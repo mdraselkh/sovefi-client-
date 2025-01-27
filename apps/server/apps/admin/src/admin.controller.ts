@@ -69,14 +69,25 @@ export class AdminController {
 
   @Get('/invester')
   findAllInvester(@Query() query) {
-    let { page, limit } = query;
+    // eslint-disable-next-line prefer-const
+    let { page, limit, planName, status } = query;
     page = page ? page : 1;
     limit = limit ? limit : 10;
-    return this.adminService.allInvester(+page, +limit);
+    return this.adminService.allInvester(+page, +limit, planName, status);
   }
 
   @Get('/invester/:investerId')
   findInvester(@Param('investerId') investerId: number) {
     return this.adminService.findInvester(+investerId);
+  }
+
+  @Put('/invester/:investerId')
+  updateInvester(@Param('investerId') investerId: number, @Body() body: any) {
+    return this.adminService.updateInvester(+investerId, body);
+  }
+
+  @Delete('/invester/:investerId')
+  deleteInvester(@Param('investerId') investerId: number) {
+    return this.adminService.deleteInvester(+investerId);
   }
 }

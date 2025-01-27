@@ -143,16 +143,31 @@ export class AdminService {
     }
   }
 
-  async allInvester(page: number = 1, limit: number = 10) {
+  async allInvester(
+    page: number = 1,
+    limit: number = 10,
+    planName?: string,
+    status?: status,
+  ) {
     try {
       const skip = (page - 1) * limit;
       const [invester, totalCount] = await Promise.all([
         this.prisma.invester.findMany({
           skip,
+          where: {
+            planName: planName ? planName : undefined,
+            status: status ? status : undefined,
+          },
           take: limit,
+
           orderBy: { createdAt: 'desc' },
         }),
-        this.prisma.invester.count(), // Total count for pagination metadata
+        this.prisma.invester.count({
+          where: {
+            planName: planName ? planName : undefined,
+            status: status ? status : undefined,
+          },
+        }), // Total count for pagination metadata
       ]);
 
       return {
@@ -181,6 +196,35 @@ export class AdminService {
     } catch (error) {
       throw new BadRequestException(
         error?.meta?.cause || error?.message || 'Failed to find invester',
+      );
+    }
+  }
+
+  async updateInvester(investerId: number, body: any) {
+    try {
+      const updatedInvester = await this.prisma.invester.update({
+        where: { id: investerId },
+        data: {
+          ...body,
+        },
+      });
+      return updatedInvester;
+    } catch (error) {
+      throw new BadRequestException(
+        error?.meta?.cause || error?.message || 'Failed to update invester',
+      );
+    }
+  }
+
+  async deleteInvester(investerId: number) {
+    try {
+      const deletedInvester = await this.prisma.invester.delete({
+        where: { id: investerId },
+      });
+      return deletedInvester;
+    } catch (error) {
+      throw new BadRequestException(
+        error?.meta?.cause || error?.message || 'Failed to delete invester',
       );
     }
   }
