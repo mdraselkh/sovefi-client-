@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
   Param,
   Put,
@@ -40,6 +41,11 @@ export class AdminController {
     return this.adminService.statusUpdate(+loanId, status);
   }
 
+  @Delete('/loan/:loanId')
+  deleteLoan(@Param('loanId') loanId: number) {
+    return this.adminService.deleteLoan(+loanId);
+  }
+
   @Put('/userole/:userId')
   roleUpdate(
     @Req() req,
@@ -53,6 +59,35 @@ export class AdminController {
   allUser(@Query() query, @Req() req) {
     const userId = req.user.id;
     const { page, limit } = query;
-    return this.adminService.allUser(page, limit, userId);
+    return this.adminService.allUser(+page, +limit, +userId);
+  }
+
+  @Delete('/user/:userId')
+  deleteUser(@Param('userId') userId: number) {
+    return this.adminService.deleteUser(+userId);
+  }
+
+  @Get('/invester')
+  findAllInvester(@Query() query) {
+    // eslint-disable-next-line prefer-const
+    let { page, limit, planName, status } = query;
+    page = page ? page : 1;
+    limit = limit ? limit : 10;
+    return this.adminService.allInvester(+page, +limit, planName, status);
+  }
+
+  @Get('/invester/:investerId')
+  findInvester(@Param('investerId') investerId: number) {
+    return this.adminService.findInvester(+investerId);
+  }
+
+  @Put('/invester/:investerId')
+  updateInvester(@Param('investerId') investerId: number, @Body() body: any) {
+    return this.adminService.updateInvester(+investerId, body);
+  }
+
+  @Delete('/invester/:investerId')
+  deleteInvester(@Param('investerId') investerId: number) {
+    return this.adminService.deleteInvester(+investerId);
   }
 }

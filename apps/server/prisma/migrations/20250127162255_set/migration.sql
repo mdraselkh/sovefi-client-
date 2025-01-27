@@ -25,6 +25,7 @@ CREATE TYPE "payment" AS ENUM ('Autopay', 'Invoice');
 -- CreateTable
 CREATE TABLE "users" (
     "id" SERIAL NOT NULL,
+    "fullName" TEXT NOT NULL,
     "email" TEXT NOT NULL,
     "password" TEXT NOT NULL,
     "role" "Role" NOT NULL DEFAULT 'UNVERIFIED',
@@ -113,9 +114,11 @@ CREATE TABLE "invester" (
     "planName" TEXT NOT NULL,
     "price" DOUBLE PRECISION NOT NULL,
     "state" TEXT NOT NULL,
-    "status" "status" NOT NULL,
+    "status" "status" NOT NULL DEFAULT 'Pending',
     "streetAddress" TEXT NOT NULL,
     "zipCode" INTEGER NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "userId" INTEGER NOT NULL,
 
     CONSTRAINT "invester_pkey" PRIMARY KEY ("id")
 );
@@ -140,3 +143,6 @@ ALTER TABLE "loanInformation" ADD CONSTRAINT "loanInformation_loanId_fkey" FOREI
 
 -- AddForeignKey
 ALTER TABLE "securityInfo" ADD CONSTRAINT "securityInfo_loanId_fkey" FOREIGN KEY ("loanId") REFERENCES "loan"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "invester" ADD CONSTRAINT "invester_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE RESTRICT ON UPDATE CASCADE;

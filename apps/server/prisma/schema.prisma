@@ -57,6 +57,7 @@ enum payment {
 
 model User {
   id                Int       @id @default(autoincrement())
+  fullName          String
   email             String    @unique
   password          String
   role              Role      @default(UNVERIFIED)
@@ -67,6 +68,7 @@ model User {
   resetToken        String?   @unique
   resetTokenExpiry  DateTime?
   loan              Loan[]    
+  invest            Invester[]
 
 
   @@map("users")
@@ -96,7 +98,7 @@ model Loan {
   userId                Int
   status                status  @default(Pending)
   
-  user                  User                    @relation(fields: [userId],references: [id])
+  user                  User                    @relation(fields: [userId],references: [id], onDelete: Cascade)
   personalInfo           PersonalInformation?    
   securityInfo          SecurityInfo?           
 
@@ -121,7 +123,7 @@ model PersonalInformation {
   yearlyIncome          Float
 
   loanId                Int     @unique
-  loan                  Loan    @relation(fields: [loanId],references: [id])
+  loan                  Loan    @relation(fields: [loanId],references: [id], onDelete: Cascade)
 
   @@map("loanInformation")
 }
@@ -136,12 +138,12 @@ model SecurityInfo {
   guarantorsRelationship    String
 
   loanId                    Int             @unique
-  loan                      Loan            @relation(fields: [loanId],references: [id])
+  loan                      Loan            @relation(fields: [loanId],references: [id], onDelete: Cascade)
 
   @@map("securityInfo")
 }
 
-model invester {
+model Invester {
   id                        Int           @id   @default(autoincrement())
   fullName                  String
   email                     String
@@ -150,7 +152,12 @@ model invester {
   planName                  String
   price                     Float
   state                     String
-  status                    status
+  status                    status      @default(Pending)
   streetAddress             String
   zipCode                   Int
+  createdAt                 DateTime    @default(now())
+  userId                    Int
+  user                      User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("invester")
 }

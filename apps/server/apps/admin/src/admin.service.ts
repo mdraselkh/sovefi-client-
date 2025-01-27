@@ -1,5 +1,9 @@
 import { PrismaService } from '@app/prisma';
-import { BadRequestException, Injectable } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { Role, status } from '@prisma/client';
 
 @Injectable()
@@ -64,6 +68,25 @@ export class AdminService {
     }
   }
 
+  async deleteLoan(loanId: number) {
+    try {
+      await this.prisma.personalInformation.deleteMany({
+        where: { loanId },
+      });
+      await this.prisma.securityInfo.deleteMany({
+        where: { loanId },
+      });
+      const deletedLoan = await this.prisma.loan.delete({
+        where: { id: loanId },
+      });
+      return deletedLoan;
+    } catch (error) {
+      throw new BadRequestException(
+        error?.meta?.cause || error?.message || 'Failed to delete loan',
+      );
+    }
+  }
+
   async userstatus(userId: number, role: Role) {
     try {
       const user = await this.prisma.user.update({
@@ -79,11 +102,130 @@ export class AdminService {
   }
 
   async allUser(page: number = 1, limit: number = 10, userId: number) {
-    return this.prisma.user.findMany({
-      skip: (page - 1) * limit,
-      take: limit,
-      where: { id: { not: userId } },
-      orderBy: { createdAt: 'desc' },
-    });
+    try {
+      const skip = (page - 1) * limit;
+      const [users, totalCount] = await Promise.all([
+        this.prisma.user.findMany({
+          skip,
+          where: { id: { not: userId } },
+          take: limit,
+          orderBy: { createdAt: 'desc' },
+        }),
+        this.prisma.user.count({
+          where: { id: { not: userId } },
+        }), // Total count for pagination metadata
+      ]);
+
+      return {
+        users,
+        totalCount,
+        currentPage: page,
+        totalPages: Math.ceil(totalCount / limit),
+      };
+    } catch (error) {
+      console.log(error);
+      throw new BadRequestException(
+        error?.meta?.cause || error?.message || 'Failed to fetch all user',
+      );
+    }
+  }
+
+  async deleteUser(userId: number) {
+    try {
+      const deletedUser = await this.prisma.user.delete({
+        where: { id: userId },
+      });
+      return deletedUser;
+    } catch (error) {
+      throw new BadRequestException(
+        error?.meta?.cause || error?.message || 'Failed to delete user',
+      );
+    }
+  }
+
+  async allInvester(
+    page: number = 1,
+    limit: number = 10,
+    planName?: string,
+    status?: status,
+  ) {
+    try {
+      const skip = (page - 1) * limit;
+      const [invester, totalCount] = await Promise.all([
+        this.prisma.invester.findMany({
+          skip,
+          where: {
+            planName: planName ? planName : undefined,
+            status: status ? status : undefined,
+          },
+          take: limit,
+
+          orderBy: { createdAt: 'desc' },
+        }),
+        this.prisma.invester.count({
+          where: {
+            planName: planName ? planName : undefined,
+            status: status ? status : undefined,
+          },
+        }), // Total count for pagination metadata
+      ]);
+
+      return {
+        invester,
+        totalCount,
+        currentPage: page,
+        totalPages: Math.ceil(totalCount / limit),
+      };
+    } catch (error) {
+      console.log(error);
+      throw new BadRequestException(
+        error?.meta?.cause || error?.message || 'Failed to fetch all invester',
+      );
+    }
+  }
+
+  async findInvester(investerId: number) {
+    try {
+      const invester = await this.prisma.invester.findUnique({
+        where: { id: investerId },
+      });
+      if (!invester) {
+        throw new NotFoundException('Invester not found');
+      }
+      return invester;
+    } catch (error) {
+      throw new BadRequestException(
+        error?.meta?.cause || error?.message || 'Failed to find invester',
+      );
+    }
+  }
+
+  async updateInvester(investerId: number, body: any) {
+    try {
+      const updatedInvester = await this.prisma.invester.update({
+        where: { id: investerId },
+        data: {
+          ...body,
+        },
+      });
+      return updatedInvester;
+    } catch (error) {
+      throw new BadRequestException(
+        error?.meta?.cause || error?.message || 'Failed to update invester',
+      );
+    }
+  }
+
+  async deleteInvester(investerId: number) {
+    try {
+      const deletedInvester = await this.prisma.invester.delete({
+        where: { id: investerId },
+      });
+      return deletedInvester;
+    } catch (error) {
+      throw new BadRequestException(
+        error?.meta?.cause || error?.message || 'Failed to delete invester',
+      );
+    }
   }
 }

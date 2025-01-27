@@ -10,6 +10,7 @@ export class LoginResponseEntity {
   @ApiProperty({ description: 'User information' })
   user: {
     id: number;
+    fullName: string;
     email: string;
     role: string;
     verify: boolean;
