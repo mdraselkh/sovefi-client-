@@ -152,7 +152,7 @@ const LoanCalculator = () => {
             </span>
             <div className="flex items-start justify-between">
               <p className="text-gray-300 text-left">Total Interest</p>
-              <Link href='/auto-loan'>
+              <Link href='/auto-loan#upper-form'>
               <button className="w-[120px] sm:w-[160px] lg:w-[240px] font-semibold py-2 bg-white text-text-darkblue">
                 Apply Now
               </button>
