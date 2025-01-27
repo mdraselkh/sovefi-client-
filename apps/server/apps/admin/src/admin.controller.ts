@@ -69,7 +69,14 @@ export class AdminController {
 
   @Get('/invester')
   findAllInvester(@Query() query) {
-    const { page, limit } = query;
-    return this.adminService.allInvester(page, limit);
+    let { page, limit } = query;
+    page = page ? page : 1;
+    limit = limit ? limit : 10;
+    return this.adminService.allInvester(+page, +limit);
+  }
+
+  @Get('/invester/:investerId')
+  findInvester(@Param('investerId') investerId: number) {
+    return this.adminService.findInvester(+investerId);
   }
 }
