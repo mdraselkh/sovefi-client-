@@ -75,4 +75,39 @@ export class InvesterService {
       );
     }
   }
+
+  async findOne(userId: number, investerId: number) {
+    try {
+      const invester = await this.Prisma.invester.findUnique({
+        where: { id: investerId, userId },
+      });
+      if (!invester) {
+        throw new NotFoundException('invester not found');
+      }
+      return invester;
+    } catch (error) {
+      throw new BadRequestException(
+        error?.meta?.cause || error?.message || 'Failed to fetch invester',
+      );
+    }
+  }
+
+  async delete(userId: number, investerId: number) {
+    try {
+      const exist = await this.Prisma.invester.findFirst({
+        where: { id: investerId, userId },
+      });
+      if (!exist) {
+        throw new NotFoundException('invester not found');
+      }
+      await this.Prisma.invester.delete({
+        where: { id: investerId, userId },
+      });
+      return 'Successfully Delete invester';
+    } catch (error) {
+      throw new BadRequestException(
+        error?.meta?.cause || error?.message || 'Failed to delete invester',
+      );
+    }
+  }
 }

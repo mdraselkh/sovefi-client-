@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
   Param,
   Post,
@@ -40,5 +41,17 @@ export class InvesterController {
     const userId = req.user.id;
     const { page, limit } = query;
     return this.investerService.findAll(+page, +limit, +userId);
+  }
+
+  @Get('/:investerId')
+  findOne(@Req() req, @Param('investerId') investerId: number) {
+    const userId = req.user.id;
+    return this.investerService.findOne(+userId, +investerId);
+  }
+
+  @Delete('/:investerId')
+  delete(@Req() req, @Param('investerId') investerId: number) {
+    const userId = req.user.id;
+    return this.investerService.delete(+userId, +investerId);
   }
 }
