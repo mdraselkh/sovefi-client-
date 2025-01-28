@@ -11,8 +11,6 @@ import axios, { AxiosResponse } from "axios";
 import { toast } from "sonner";
 import { InvestmentJoinedData } from "@/types/planType";
 
-
-
 const Page = () => {
   const [activeTab, setActiveTab] = useState<string>("basic");
   const [approvedData, setApprovedData] = useState<InvestmentJoinedData[]>([]);
@@ -34,22 +32,20 @@ const Page = () => {
           console.log("Response:", response.data);
           const { totalPages, currentPage, invester } = response.data.data;
           const investorApprovedData = invester.filter(
-            (p: InvestmentJoinedData) => p.status === "Approved"
+            (p: { status: string }) => p.status === "Approved"
           );
+
+          console.log("Filtered Approved Data:", investorApprovedData);
 
           if (investorApprovedData) {
             // setTotalCount(totalCount);
             setTotalPages(totalPages);
             setCurrentPage(currentPage);
             setApprovedData(investorApprovedData);
-            toast.success(
-              `Invesment ${investorApprovedData.planName} Data fetched successfully!`
-            );
+            toast.success(`Invesment Plans Data fetched successfully!`);
           } else {
             setApprovedData([]);
-            toast.error(
-              `No Investment ${investorApprovedData.planName} Data Found.`
-            );
+            toast.error(`No Investment Plans Data Found.`);
           }
         });
     } catch (error: unknown) {
@@ -147,11 +143,51 @@ const Page = () => {
       </div>
 
       <div>
-        {activeTab === "basic" && <BasicPlan approvedData={approvedData} currentPage={currentPage} setCurrentPage={setCurrentPage} totalPages={totalPages}/>}
-        {activeTab === "silver" && <SilverPlan approvedData={approvedData} currentPage={currentPage} setCurrentPage={setCurrentPage} totalPages={totalPages}/>}
-        {activeTab === "gold" && <GoldPlan approvedData={approvedData} currentPage={currentPage} setCurrentPage={setCurrentPage} totalPages={totalPages}/>}
-        {activeTab === "diamond" && <DiamondPlan approvedData={approvedData} currentPage={currentPage} setCurrentPage={setCurrentPage} totalPages={totalPages}/>}
-        {activeTab === "platinum" && <PlatinumPlan approvedData={approvedData} currentPage={currentPage} setCurrentPage={setCurrentPage} totalPages={totalPages}/>}
+        {activeTab === "basic" && (
+          <BasicPlan
+            approvedData={approvedData}
+            currentPage={currentPage}
+            setCurrentPage={setCurrentPage}
+            totalPages={totalPages}
+            setApprovedData={setApprovedData}
+          />
+        )}
+        {activeTab === "silver" && (
+          <SilverPlan
+            approvedData={approvedData}
+            currentPage={currentPage}
+            setCurrentPage={setCurrentPage}
+            totalPages={totalPages}
+            setApprovedData={setApprovedData}
+          />
+        )}
+        {activeTab === "gold" && (
+          <GoldPlan
+            approvedData={approvedData}
+            currentPage={currentPage}
+            setCurrentPage={setCurrentPage}
+            totalPages={totalPages}
+            setApprovedData={setApprovedData}
+          />
+        )}
+        {activeTab === "diamond" && (
+          <DiamondPlan
+            approvedData={approvedData}
+            currentPage={currentPage}
+            setCurrentPage={setCurrentPage}
+            totalPages={totalPages}
+            setApprovedData={setApprovedData}
+          />
+        )}
+        {activeTab === "platinum" && (
+          <PlatinumPlan
+            approvedData={approvedData}
+            currentPage={currentPage}
+            setCurrentPage={setCurrentPage}
+            totalPages={totalPages}
+            setApprovedData={setApprovedData}
+          />
+        )}
       </div>
     </div>
   );

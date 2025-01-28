@@ -81,62 +81,30 @@ const SideBar: React.FC<{ user?: User | null }> = ({ user }) => {
           title: "Balances",
           path: "/superadmin/investment/balances",
         },
-        {
-          id: 54,
-          title: "Recurring Investments",
-          path: "/superadmin/investment/recurring-investments",
-        },
+        
       ],
     },
+  
     {
       id: 6,
-      title: "Borrower",
-      icon: "/borrower-icon.png",
-      children: [
-        {
-          id: 61,
-          title: "Deposits",
-          path: "/superadmin/deposits",
-        },
-        {
-          id: 62,
-          title: "Withdrawals",
-          path: "/superadmin/withdrawals",
-        },
-      ],
-    },
-    {
-      id: 7,
-      title: "Transfer",
-      icon: "/transfer-icon.png",
-      children: [
-        {
-          id: 71,
-          title: "Transfer",
-          path: "/superadmin/transfer",
-        },
-      ],
-    },
-    {
-      id: 8,
       title: "Plans",
-      icon: "/plan.png",
+      icon: "/plans.png",
       path: "/superadmin/plans",
     },
     {
-      id: 9,
+      id: 7,
       title: "Users",
       icon: "/users-icon.png",
       path: "/superadmin/users",
     },
     {
-      id: 10,
+      id: 8,
       title: "Inbox",
       icon: "/inbox-icon.png",
       path: "/superadmin/inbox",
     },
     {
-      id: 11,
+      id: 9,
       title: "Logout",
       icon: "/logout-icon.png",
       path: "/sign-in",
@@ -152,7 +120,7 @@ const SideBar: React.FC<{ user?: User | null }> = ({ user }) => {
   // };
   const dispatch=useDispatch();
   const handleMenuClick = (id: number, path?: string) => {
-    if (id === 11) {
+    if (id === 9) {
       dispatch(logout());
       router.push("/sign-in");
     } else {

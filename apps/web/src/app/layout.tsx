@@ -4,12 +4,13 @@ import { Toaster } from "sonner";
 import "./globals.css";
 import Head from "next/head";
 // import Navbar from "@/components/shared/Navigation/Navbar";
-import Footer from "@/components/shared/Navigation/Footer";
+// import Footer from "@/components/shared/Navigation/Footer";
 import { Providers } from "./provider/providers";
 import { usePathname } from "next/navigation";
 import dynamic from "next/dynamic";
 
 const Navbar = dynamic(() => import('@/components/shared/Navigation/Navbar'), { ssr: false });
+const Footer = dynamic(() => import('@/components/shared/Navigation/Footer'), { ssr: false });
 
 
 // export const metadata: Metadata = {
@@ -24,6 +25,8 @@ export default function MainLayout({
 }>) {
   const pathname = usePathname();
   const isSuperAdminDashboard = pathname?.startsWith("/superadmin");
+  const isLenderDashboard = pathname?.startsWith("/lender");
+  const isBorrowerDashboard = pathname?.startsWith("/borrower");
   return (
     <html lang="en">
       <Head>
@@ -32,9 +35,11 @@ export default function MainLayout({
       <body>
         <Providers>
         <Toaster richColors/>
-          {!isSuperAdminDashboard && <Navbar />}
+          {!isSuperAdminDashboard && !isLenderDashboard && !isBorrowerDashboard && <Navbar />}
+         
           {children}
-          {!isSuperAdminDashboard && <Footer />}
+          {!isSuperAdminDashboard && !isLenderDashboard && !isBorrowerDashboard && <Footer />}
+          
         </Providers>
       </body>
     </html>

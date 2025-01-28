@@ -20,6 +20,8 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/components/ui/pagination";
+import { Modal } from "@/components/ui/Modal";
+import ViewUserModal from "./ViewUserModel";
 
 interface Users {
   id: number;
@@ -28,10 +30,14 @@ interface Users {
   email: string;
   role: string;
   lastActive?: string;
+  gender?: string;
+  phone?: string;
 }
 
 const Borrower = () => {
   const [borrower, setBorrowerData] = useState<Users[]>([]);
+    const [selectedUser, setSelectedUser] = useState<Users | null>(null);
+    const [isModalOpen, setIsModalOpen] = useState(false);
 
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
@@ -93,7 +99,19 @@ const Borrower = () => {
   };
 
   const handleView = (id: number) => {
-    console.log(`View action triggered for ${id}`);
+    console.log(id);
+    const userData = borrower.find((u) => u.id === id);
+    if (userData) {
+      setSelectedUser(userData);
+      setIsModalOpen(true);
+    }
+    console.log(selectedUser);
+
+  };
+
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+    setSelectedUser(null);
   };
 
   const handleDelete = (id: number) => {
@@ -112,6 +130,7 @@ const Borrower = () => {
   };
 
   return (
+    <>
     <div>
       <div className="overflow-x-auto mt-10 border rounded-xl border-[#64748B]">
         <table className="min-w-full table-auto">
@@ -263,6 +282,10 @@ const Borrower = () => {
         </PaginationContent>
       </Pagination>
     </div>
+     <Modal isOpen={isModalOpen} onClose={handleCloseModal} title="Borrower Info">
+     {selectedUser && <ViewUserModal selectedUser={selectedUser} />}
+   </Modal>
+ </>
   );
 };
 

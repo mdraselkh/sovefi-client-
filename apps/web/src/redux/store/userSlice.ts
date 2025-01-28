@@ -4,6 +4,7 @@ interface User {
   id: string;
   role: string;
   email: string;
+  fullName?:string;
 
 }
 
