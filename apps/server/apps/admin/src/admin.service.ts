@@ -5,6 +5,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { Role, status } from '@prisma/client';
+import { UAParser } from 'ua-parser-js';
 
 @Injectable()
 export class AdminService {
@@ -227,5 +228,44 @@ export class AdminService {
         error?.meta?.cause || error?.message || 'Failed to delete invester',
       );
     }
+  }
+
+  async logVisit(ip: string, userAgent: string) {
+    try {
+      const parser = new UAParser(userAgent);
+      const deviceType = parser.getDevice().type || 'desktop';
+      console.log(parser.getDevice());
+      const exists = await this.prisma.visit.findMany({
+        where: { ip },
+      });
+      if (exists) {
+        return null;
+      }
+      return this.prisma.visit.create({
+        data: { ip, userAgent, deviceType },
+      });
+    } catch (error) {
+      throw new BadRequestException(
+        error?.meta?.cause || error?.message || 'Failed to log visit',
+      );
+    }
+  }
+
+  async getTotalVisits(): Promise<number> {
+    return this.prisma.visit.count();
+  }
+
+  async getVisitStats() {
+    const mobileCount = await this.prisma.visit.count({
+      where: { deviceType: 'mobile' },
+    });
+    const tabletCount = await this.prisma.visit.count({
+      where: { deviceType: 'tablet' },
+    });
+    const desktopCount = await this.prisma.visit.count({
+      where: { deviceType: 'desktop' },
+    });
+
+    return { mobile: mobileCount, tablet: tabletCount, desktop: desktopCount };
   }
 }

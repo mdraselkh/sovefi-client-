@@ -74,6 +74,15 @@ model User {
   @@map("users")
 }
 
+model Visit {
+  id         Int      @id @default(autoincrement())
+  ip         String   @unique
+  userAgent  String?
+  deviceType String
+  visitedAt  DateTime @default(now())
+}
+
+
 model Tickets {
   id            Int         @id   @default(autoincrement())
   name          String
