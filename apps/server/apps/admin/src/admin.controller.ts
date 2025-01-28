@@ -81,6 +81,11 @@ export class AdminController {
     return this.adminService.findInvester(+investerId);
   }
 
+  @Get('/oportunity')
+  oportunity() {
+    return this.adminService.oportunity();
+  }
+
   @Put('/invester/:investerId')
   updateInvester(@Param('investerId') investerId: number, @Body() body: any) {
     return this.adminService.updateInvester(+investerId, body);

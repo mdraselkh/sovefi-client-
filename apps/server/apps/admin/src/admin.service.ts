@@ -201,6 +201,24 @@ export class AdminService {
     }
   }
 
+  async oportunity() {
+    try {
+      const total = await this.prisma.invester.aggregate({
+        _sum: {
+          price: true,
+        },
+      });
+
+      return { totalPrice: total._sum.price || 0 }; // Ensure fallback to 0 if no data
+    } catch (error) {
+      throw new BadRequestException(
+        error?.meta?.cause ||
+          error?.message ||
+          'Failed to calculate total price',
+      );
+    }
+  }
+
   async updateInvester(investerId: number, body: any) {
     try {
       const updatedInvester = await this.prisma.invester.update({
