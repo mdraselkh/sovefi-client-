@@ -10,6 +10,7 @@ import React, { useState } from "react";
 import { useDispatch } from "react-redux";
 import { toast } from "sonner";
 import { z } from "zod";
+import Cookies from "js-cookie";
 
 const signInFormSchema = z.object({
   email: z.string().nonempty("Email is required").email("Invalid email format"),
@@ -93,6 +94,14 @@ const SignInForm = () => {
           console.log(accessToken, user);
           if (accessToken) {
             localStorage.setItem("accessToken", accessToken);
+            Cookies.set("accessToken", accessToken, {
+              secure: true,
+              sameSite: "strict",
+            });
+            Cookies.set("userRole", user?.role, {
+              secure: true,
+              sameSite: "strict",
+            });
             console.log("Accesstoken set in localstorage");
           } else {
             console.log("No accesstoken");

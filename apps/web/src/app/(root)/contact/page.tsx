@@ -6,6 +6,7 @@ import React, { useState } from "react";
 import ContactSection from "../sovefi-invest/components/ContactSection";
 import Link from "next/link";
 import { z } from "zod";
+import { toast } from "sonner";
 
 const contactFormSchema = z.object({
   fname: z.string().nonempty("First Name is required"),
@@ -77,6 +78,7 @@ const ContactPage = () => {
 
     setErrors({});
     console.log("Form submitted successfully:", formData);
+    toast.success(" Contact Form submitted successfully");
     handleReset();
   };
 
@@ -165,7 +167,7 @@ const ContactPage = () => {
             className="px-2 w-full  md:w-[650px] flex flex-col items-center gap-10 justify-center"
             onSubmit={handleSubmit}
           >
-            <div className="w-full flex flex-col md:flex-row items-center justify-between gap-10">
+            <div className="w-full flex flex-col md:flex-row items-start justify-between gap-10">
               <div className="flex w-full md:w-1/2 flex-col items-start gap-2">
                 <Label htmlFor="fname" className="text-[#3D83FF]">
                   First Name
@@ -199,7 +201,7 @@ const ContactPage = () => {
                 )}
               </div>
             </div>
-            <div className="w-full flex flex-col md:flex-row items-center justify-between gap-10">
+            <div className="w-full flex flex-col md:flex-row items-start justify-between gap-10">
               <div className="flex w-full md:w-1/2 flex-col items-start gap-2">
                 <Label htmlFor="email" className="text-[#3D83FF]">
                   Email
@@ -225,6 +227,10 @@ const ContactPage = () => {
                   name="phone"
                   value={formData.phone}
                   onChange={handleChange}
+                  onInput={(e) => {
+                    const input = e.target as HTMLInputElement; 
+                    input.value = input.value.replace(/[^0-9+]/g, "");
+                  }}
                   className="w-full py-2 border-b border-[#3D83FF] bg-transparent focus:outline-none"
                   placeholder="Enter Your Phone Number"
                 />

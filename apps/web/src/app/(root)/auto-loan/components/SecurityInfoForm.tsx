@@ -112,7 +112,7 @@ const SecurityInfoForm: React.FC<securityInfoFormProps> = ({
     console.log("Form submitted successfully:", formData);
     toast.success(" Security Info Form submitted successfully");
     setActiveTab("security-info");
-    router.push("/auto-loan#confirm-form-section");
+    router.push("/auto-loan#upper-form");
   };
 
   return (
