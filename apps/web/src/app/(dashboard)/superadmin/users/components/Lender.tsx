@@ -20,6 +20,8 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/components/ui/pagination";
+import { Modal } from "@/components/ui/Modal";
+import ViewUserModal from "./ViewUserModel";
 
 interface Users {
   id: number;
@@ -28,10 +30,14 @@ interface Users {
   email: string;
   role: string;
   lastActive?: string;
+  gender?: string;
+  phone?: string;
 }
 
 const Lender = () => {
   const [lender, setLenderData] = useState<Users[]>([]);
+  const [selectedUser, setSelectedUser] = useState<Users | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
@@ -42,24 +48,26 @@ const Lender = () => {
     fetchAllLender(currentPage);
   }, [currentPage]);
 
-  const fetchAllLender = async (page:number) => {
+  const fetchAllLender = async (page: number) => {
     try {
-      axiosInstance.get(`/admin/user?page=${page}&limit=${limit}`).then((response: AxiosResponse) => {
-        console.log("Response:", response.data);
-        const { totalPages, currentPage, users } = response.data.data;
+      axiosInstance
+        .get(`/admin/user?page=${page}&limit=${limit}`)
+        .then((response: AxiosResponse) => {
+          console.log("Response:", response.data);
+          const { totalPages, currentPage, users } = response.data.data;
 
-        const lender = users.filter((u: Users) => u.role === "LENDER");
-        if (lender) {
-          // setTotalCount(totalCount);
-          setTotalPages(totalPages);
-          setCurrentPage(currentPage);
-          setLenderData(lender);
-          toast.success("All Lender fetched successfully!");
-        } else {
-          setLenderData([]);
-          toast.error("No Lender Found.");
-        }
-      });
+          const lender = users.filter((u: Users) => u.role === "LENDER");
+          if (lender) {
+            // setTotalCount(totalCount);
+            setTotalPages(totalPages);
+            setCurrentPage(currentPage);
+            setLenderData(lender);
+            toast.success("All Lender fetched successfully!");
+          } else {
+            setLenderData([]);
+            toast.error("No Lender Found.");
+          }
+        });
     } catch (error: unknown) {
       if (axios.isAxiosError(error)) {
         console.error(
@@ -93,7 +101,18 @@ const Lender = () => {
   };
 
   const handleView = (id: number) => {
-    console.log(`View action triggered for ${id}`);
+    console.log(id);
+    const userData = lender.find((u) => u.id === id);
+    if (userData) {
+      setSelectedUser(userData);
+      setIsModalOpen(true);
+    }
+    console.log(selectedUser);
+  };
+
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+    setSelectedUser(null);
   };
 
   const handleDelete = (id: number) => {
@@ -102,7 +121,7 @@ const Lender = () => {
       .then((response) => {
         console.log("Delete successful:", response.data);
         toast.success("Lender deleted successfully!");
-        
+
         setLenderData((prevData) => prevData.filter((user) => user.id !== id));
       })
       .catch((error) => {
@@ -112,157 +131,166 @@ const Lender = () => {
   };
 
   return (
-    <div>
-      <div className="overflow-x-auto mt-10 border rounded-xl border-[#64748B]">
-        <table className="min-w-full table-auto">
-          <thead>
-            <tr className="bg-gray-100 shadow-md border-b border-gray-200 text-[#64748B] text-lg">
-              <th className="px-8 py-6 text-left">Username</th>
-              <th className="px-8 py-6 text-left">Role</th>
-              <th className="px-8 py-6 text-left">Last Active</th>
-              <th className="px-8 py-6 text-left">Date Joined</th>
-              <th className="px-8 py-6 text-left">Action</th>
-            </tr>
-          </thead>
-          <tbody>
-            {lender.length > 0 ? (
-              lender.map((item) => (
-                <tr key={item.id} className="border-b">
-                  <td className="px-8 py-6 flex items-center gap-3">
-                    <Image
-                      src="/user-icon.png"
-                      alt="profile"
-                      width={40}
-                      height={40}
-                      className="w-14 h-14"
-                    />
-                    <div className="flex flex-col items-start gap-1">
-                      <p className="font-semibold text-[#020817]">
-                        {item.fullName}
-                      </p>
-                      <p className="text-[#64748B]">{item.email}</p>
-                    </div>
-                  </td>
-                  <td className="px-8 py-6">
-                    <span
-                      className={`px-4 py-1 font-semibold rounded-r-full rounded-l-full ${
-                        item.role === "Lender"
-                          ? "bg-[#DBEFE2] text-[#26AF4A]"
-                          : item.role === "Borrower"
-                            ? "bg-[#E5EBFD] text-[#162176]"
-                            : "bg-gray-200 text-gray-700"
-                      }`}
-                    >
-                      {item.role}
-                    </span>
-                  </td>
-                  <td className="px-8 py-6 text-[#64748B]">
-                    {item.lastActive}
-                  </td>
-                  <td className="px-8 py-6 text-[#64748B]">
-                    {item?.createdAt
-                      ? new Date(item.createdAt).toLocaleDateString("en-US", {
-                          month: "short",
-                          day: "numeric",
-                          year: "numeric",
-                        })
-                      : "N/A"}
-                  </td>
-                  <td className="px-4 py-6 flex gap-3 ">
-                    <Select
-                      value={item.role}
-                      onValueChange={(value: string) =>
-                        handleRoleChange(item.id, value)
-                      }
-                    >
-                      <SelectTrigger className="w-32 text-sm font-semibold bg-transparent border-none shadow-none focus:outline-none focus:border-none focus:ring-0">
-                        <SelectValue>{item.role}</SelectValue>
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="UNVERIFIED">Unverified</SelectItem>
-                        <SelectItem value="LENDER">Lender</SelectItem>
-                        <SelectItem value="BORROWER">Borrower</SelectItem>
-                      </SelectContent>
-                    </Select>
-                    <button onClick={() => handleView(item.id)}>
+    <>
+      <div>
+        <div className="overflow-x-auto mt-10 border rounded-xl border-[#64748B]">
+          <table className="min-w-full table-auto">
+            <thead>
+              <tr className="bg-gray-100 shadow-md border-b border-gray-200 text-[#64748B] text-lg">
+                <th className="px-8 py-6 text-left">Username</th>
+                <th className="px-8 py-6 text-left">Role</th>
+                <th className="px-8 py-6 text-left">Last Active</th>
+                <th className="px-8 py-6 text-left">Date Joined</th>
+                <th className="px-8 py-6 text-left">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {lender.length > 0 ? (
+                lender.map((item) => (
+                  <tr key={item.id} className="border-b">
+                    <td className="px-8 py-6 flex items-center gap-3">
                       <Image
-                        src="/view.svg"
-                        alt="edit"
-                        width={20}
-                        height={20}
+                        src="/user-icon.png"
+                        alt="profile"
+                        width={40}
+                        height={40}
+                        className="w-14 h-14"
                       />
-                    </button>
-                    <button onClick={() => handleDelete(item.id)}>
-                      <Image
-                        src="/delete.svg"
-                        alt="edit"
-                        width={20}
-                        height={20}
-                      />
-                    </button>
+                      <div className="flex flex-col items-start gap-1">
+                        <p className="font-semibold text-[#020817]">
+                          {item.fullName}
+                        </p>
+                        <p className="text-[#64748B]">{item.email}</p>
+                      </div>
+                    </td>
+                    <td className="px-8 py-6">
+                      <span
+                        className={`px-4 py-1 font-semibold rounded-r-full rounded-l-full ${
+                          item.role === "Lender"
+                            ? "bg-[#DBEFE2] text-[#26AF4A]"
+                            : item.role === "Borrower"
+                              ? "bg-[#E5EBFD] text-[#162176]"
+                              : "bg-gray-200 text-gray-700"
+                        }`}
+                      >
+                        {item.role}
+                      </span>
+                    </td>
+                    <td className="px-8 py-6 text-[#64748B]">
+                      {item.lastActive}
+                    </td>
+                    <td className="px-8 py-6 text-[#64748B]">
+                      {item?.createdAt
+                        ? new Date(item.createdAt).toLocaleDateString("en-US", {
+                            month: "short",
+                            day: "numeric",
+                            year: "numeric",
+                          })
+                        : "N/A"}
+                    </td>
+                    <td className="px-4 py-6 flex gap-3 ">
+                      <Select
+                        value={item.role}
+                        onValueChange={(value: string) =>
+                          handleRoleChange(item.id, value)
+                        }
+                      >
+                        <SelectTrigger className="w-32 text-sm font-semibold bg-transparent border-none shadow-none focus:outline-none focus:border-none focus:ring-0">
+                          <SelectValue>{item.role}</SelectValue>
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="UNVERIFIED">Unverified</SelectItem>
+                          <SelectItem value="LENDER">Lender</SelectItem>
+                          <SelectItem value="BORROWER">Borrower</SelectItem>
+                        </SelectContent>
+                      </Select>
+                      <button onClick={() => handleView(item.id)}>
+                        <Image
+                          src="/view.svg"
+                          alt="edit"
+                          width={20}
+                          height={20}
+                        />
+                      </button>
+                      <button onClick={() => handleDelete(item.id)}>
+                        <Image
+                          src="/delete.svg"
+                          alt="edit"
+                          width={20}
+                          height={20}
+                        />
+                      </button>
+                    </td>
+                  </tr>
+                ))
+              ) : (
+                <tr>
+                  <td colSpan={6} className="py-10 text-center text-gray-500">
+                    No lender found.
                   </td>
                 </tr>
-              ))
-            ) : (
-              <tr>
-                <td colSpan={6} className="py-10 text-center text-gray-500">
-                  No lender found.
-                </td>
-              </tr>
-            )}
-          </tbody>
-        </table>
-      </div>
-      <Pagination>
-        <PaginationContent className="mt-8">
-          <PaginationItem>
-            <PaginationPrevious
-              href="#"
-              className={`${
-                currentPage === 1 ? "pointer-events-none opacity-50" : ""
-              }`}
-              onClick={(e) => {
-                e.preventDefault();
-                if (currentPage > 1) {
-                  setCurrentPage((prev) => prev - 1);
-                }
-              }}
-            />
-          </PaginationItem>
-
-          {[...Array(totalPages)].map((_, index) => (
-            <PaginationItem key={index}>
-              <PaginationLink
+              )}
+            </tbody>
+          </table>
+        </div>
+        <Pagination>
+          <PaginationContent className="mt-8">
+            <PaginationItem>
+              <PaginationPrevious
                 href="#"
-                isActive={currentPage === index + 1}
-                onClick={() => setCurrentPage(index + 1)}
-              >
-                {index + 1}
-              </PaginationLink>
+                className={`${
+                  currentPage === 1 ? "pointer-events-none opacity-50" : ""
+                }`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  if (currentPage > 1) {
+                    setCurrentPage((prev) => prev - 1);
+                  }
+                }}
+              />
             </PaginationItem>
-          ))}
 
-          {totalPages > 5 && <PaginationEllipsis />}
+            {[...Array(totalPages)].map((_, index) => (
+              <PaginationItem key={index}>
+                <PaginationLink
+                  href="#"
+                  isActive={currentPage === index + 1}
+                  onClick={() => setCurrentPage(index + 1)}
+                >
+                  {index + 1}
+                </PaginationLink>
+              </PaginationItem>
+            ))}
 
-          <PaginationItem>
-            <PaginationNext
-              href="#"
-              className={`${
-                currentPage === totalPages
-                  ? "pointer-events-none opacity-50"
-                  : ""
-              }`}
-              onClick={(e) => {
-                e.preventDefault();
-                if (currentPage < totalPages) {
-                  setCurrentPage((prev) => prev + 1);
-                }
-              }}
-            />
-          </PaginationItem>
-        </PaginationContent>
-      </Pagination>
-    </div>
+            {totalPages > 5 && <PaginationEllipsis />}
+
+            <PaginationItem>
+              <PaginationNext
+                href="#"
+                className={`${
+                  currentPage === totalPages
+                    ? "pointer-events-none opacity-50"
+                    : ""
+                }`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  if (currentPage < totalPages) {
+                    setCurrentPage((prev) => prev + 1);
+                  }
+                }}
+              />
+            </PaginationItem>
+          </PaginationContent>
+        </Pagination>
+      </div>
+      <Modal
+        isOpen={isModalOpen}
+        onClose={handleCloseModal}
+        title="Lender Info"
+      >
+        {selectedUser && <ViewUserModal selectedUser={selectedUser} />}
+      </Modal>
+    </>
   );
 };
 

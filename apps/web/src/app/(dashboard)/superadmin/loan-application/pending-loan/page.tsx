@@ -22,6 +22,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Modal } from "@/components/ui/Modal";
+import ViewModal from "../approved-loan/components/ViewModal";
 
 interface Loan {
   id: number;
@@ -34,11 +36,55 @@ interface Loan {
   status: string;
 }
 
+interface LoanDetails {
+  id: number;
+  amount: number;
+  interest: number;
+  paymentMethod: string;
+  applicationType: string;
+  personalInfo: {
+    fullName: string;
+    email: string;
+    phone: string;
+    address: string;
+    city: string;
+    streetAddress: string;
+    dateOfBirth: string;
+    maritalStatus: string;
+    occupation: string;
+    presentEmployer: string;
+    yearlyIncome: number;
+    monthlyIncome: number;
+    zipCode: string;
+    livedInAddress: string;
+  };
+  purpose: string;
+  securityInfo: {
+    collateralDescription: string;
+    collateralType: string;
+    estimatedValue: number;
+    guarantorsContact: string;
+    guarantorsName: string;
+    guarantorsRelationship: string;
+  };
+  status: string;
+  term: string;
+  createdAt: string;
+  hearAboutUs: string;
+  loanId: number;
+  userId: number;
+}
+
 const Page = () => {
   const user = useSelector((state: RootState) => state.user.user);
   const isAuthenticated = useSelector(
     (state: RootState) => state.user.isAuthenticated
   );
+  
+    const [selectedLoan, setSelectedLoan] = useState<LoanDetails | null>(null);
+    const [allLoanData, setAllLoanData] = useState<LoanDetails[]>([]);
+  
+    const [isModalOpen, setIsModalOpen] = useState(false);
 
   console.log(isAuthenticated, user);
 
@@ -68,6 +114,7 @@ const Page = () => {
           const data = response.data.data;
           if (data?.loans && Array.isArray(data.loans)) {
             setTotalPages(data.totalPages || 1);
+            setAllLoanData(data.loans);
             setPendingLoanData({
               loans: data.loans,
               totalPages: data.totalPages || 1,
@@ -119,7 +166,16 @@ const Page = () => {
   };
 
   const handleView = (id: number) => {
-    console.log(`View action triggered for ${id}`);
+    const loan = allLoanData.find((loan) => loan.id === id);
+    if (loan) {
+      setSelectedLoan(loan);
+      setIsModalOpen(true);
+    }
+  };
+
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+    setSelectedLoan(null);
   };
 
   const handleDelete = async (id: number) => {
@@ -147,6 +203,7 @@ const Page = () => {
   };
 
   return (
+    <>
     <div className="bg-white py-10 px-10 rounded-xl">
       <h1 className="text-black text-xl font-semibold text-left">
         Pending Loan Application
@@ -320,6 +377,14 @@ const Page = () => {
         </Pagination>
       </div>
     </div>
+    <Modal
+    isOpen={isModalOpen}
+    onClose={handleCloseModal}
+    title="Pending Applications Info"
+  >
+    {selectedLoan && <ViewModal selectedLoan={selectedLoan} />}
+  </Modal>
+  </>
   );
 };
 

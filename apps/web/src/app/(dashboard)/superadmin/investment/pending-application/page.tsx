@@ -20,6 +20,8 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/components/ui/pagination";
+import { Modal } from "@/components/ui/Modal";
+import ViewInvestmentModal from "../components/ViewInvestmentModel";
 
 interface PendingData {
   id: number;
@@ -29,10 +31,18 @@ interface PendingData {
   email: string;
   status: string;
   city: string;
+  updatedAt?: string;
+  createdAt?: string;
+  price?: number;
+  state?: string;
+  zipCode?: number;
+  planName?: string;
 }
 
 const Page = () => {
   const [pendingData, setPendingData] = useState<PendingData[]>([]);
+    const [selectedData, setSelectedData] = useState<PendingData | null>(null);
+    const [isModalOpen, setIsModalOpen] = useState(false);
 
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
@@ -87,10 +97,13 @@ const Page = () => {
       axiosInstance
         .put(`/admin/invester/${id}`, { status: newStatus })
         .then(() => {
+          // setPendingData((prevData) =>
+          //   prevData.map((user) =>
+          //     user.id === id ? { ...user, status: newStatus } : user
+          //   )
+          // );
           setPendingData((prevData) =>
-            prevData.map((user) =>
-              user.id === id ? { ...user, status: newStatus } : user
-            )
+            prevData.filter((user) => user.id !== id)
           );
           toast.success(`Status updated to ${newStatus}`);
         });
@@ -100,7 +113,16 @@ const Page = () => {
   };
 
   const handleView = (id: number) => {
-    console.log(`View action triggered for ${id}`);
+    const planData = pendingData.find((item) => item.id === id);
+    if (planData) {
+      setSelectedData(planData);
+      setIsModalOpen(true);
+    }
+  };
+
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+    setSelectedData(null);
   };
 
   const handleDelete = (id: number) => {
@@ -119,6 +141,7 @@ const Page = () => {
   };
 
   return (
+    <>
     <div className=" bg-white py-10 px-10 rounded-xl ">
       <h1 className="text-black text-xl font-semibold text-left">
         Pending Application
@@ -270,6 +293,10 @@ const Page = () => {
         </PaginationContent>
       </Pagination>
     </div>
+    <Modal isOpen={isModalOpen} onClose={handleCloseModal} title="Investment Info">
+    {selectedData && <ViewInvestmentModal selectedData={selectedData} />}
+  </Modal>
+</>
   );
 };
 

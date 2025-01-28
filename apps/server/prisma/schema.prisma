@@ -65,14 +65,25 @@ model User {
   createdAt         DateTime  @default(now())
   updatedAt         DateTime  @updatedAt
   verify            Boolean   @default(false)
+  verifiedAt        DateTime?
   resetToken        String?   @unique
   resetTokenExpiry  DateTime?
+  lastActive        DateTime  @updatedAt
   loan              Loan[]    
   invest            Invester[]
 
 
   @@map("users")
 }
+
+model Visit {
+  id         Int      @id @default(autoincrement())
+  ip         String   @unique
+  userAgent  String?
+  deviceType String
+  visitedAt  DateTime @default(now())
+}
+
 
 model Tickets {
   id            Int         @id   @default(autoincrement())
