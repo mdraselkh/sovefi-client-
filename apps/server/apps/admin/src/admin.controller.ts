@@ -90,4 +90,25 @@ export class AdminController {
   deleteInvester(@Param('investerId') investerId: number) {
     return this.adminService.deleteInvester(+investerId);
   }
+
+  @Get('log')
+  async logVisit(@Req() req) {
+    const ip =
+      req.headers['x-forwarded-for'] || req.socket.remoteAddress || 'unknown';
+    const userAgent = req.headers['user-agent'] || 'unknown';
+
+    return await this.adminService.logVisit(ip as string, userAgent);
+  }
+
+  @Get('count')
+  async getTotalVisits() {
+    const count = await this.adminService.getTotalVisits();
+    return { totalVisits: count };
+  }
+
+  @Get('device')
+  async getVisitStats() {
+    const stats = await this.adminService.getVisitStats();
+    return stats;
+  }
 }
