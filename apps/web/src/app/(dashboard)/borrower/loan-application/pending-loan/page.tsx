@@ -15,13 +15,7 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/components/ui/pagination";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+
 import { Modal } from "@/components/ui/Modal";
 import ViewModal from "../approved-loan/components/ViewModal";
 import EditLoanModal from "../components/EditLoanModal";
