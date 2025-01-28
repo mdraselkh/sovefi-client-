@@ -213,4 +213,11 @@ export class AuthService {
       expiresIn: '7d',
     });
   }
+
+  async updateLastActive(userId: number) {
+    return this.prisma.user.update({
+      where: { id: userId },
+      data: { lastActive: new Date() },
+    });
+  }
 }
