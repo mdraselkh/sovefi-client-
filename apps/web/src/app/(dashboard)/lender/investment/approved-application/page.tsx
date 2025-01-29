@@ -11,15 +11,15 @@ import {
 import axiosInstance from "@/lib/axiosInstance";
 import axios, { AxiosResponse } from "axios";
 import { toast } from "sonner";
-import {
-  Pagination,
-  PaginationContent,
-  PaginationEllipsis,
-  PaginationItem,
-  PaginationLink,
-  PaginationNext,
-  PaginationPrevious,
-} from "@/components/ui/pagination";
+// import {
+//   Pagination,
+//   PaginationContent,
+//   PaginationEllipsis,
+//   PaginationItem,
+//   PaginationLink,
+//   PaginationNext,
+//   PaginationPrevious,
+// } from "@/components/ui/pagination";
 import { Modal } from "@/components/ui/Modal";
 import ViewInvestmentModal from "../components/ViewInvestmentModel";
 
@@ -48,6 +48,7 @@ const Page = () => {
   const [totalPages, setTotalPages] = useState(1);
   // const [totalCount, setTotalCount] = useState(1);
   const limit = 10;
+  console.log(totalPages);
 
   useEffect(() => {
     fetchApprovedInvesment(currentPage);
