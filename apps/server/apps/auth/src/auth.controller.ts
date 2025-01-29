@@ -5,6 +5,7 @@ import {
   UseGuards,
   Request,
   Get,
+  Req,
 } from '@nestjs/common';
 import {
   ApiResponse,
@@ -50,5 +51,14 @@ export class AuthController {
   @ApiOperation({ summary: 'Get user profile' })
   getProfile(@Request() req) {
     return req.user;
+  }
+
+  @Get('log')
+  async logVisit(@Req() req) {
+    const ip =
+      req.headers['x-forwarded-for'] || req.socket.remoteAddress || 'unknown';
+    const userAgent = req.headers['user-agent'] || 'unknown';
+
+    return await this.authService.logVisit(ip as string, userAgent);
   }
 }

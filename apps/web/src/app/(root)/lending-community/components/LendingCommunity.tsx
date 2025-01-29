@@ -2,10 +2,12 @@
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import axiosInstance from "@/lib/axiosInstance";
+import { RootState } from "@/redux/store";
 import { AxiosError, AxiosResponse } from "axios";
 import Image from "next/image";
-import { useSearchParams } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import React, { useState } from "react";
+import { useSelector } from "react-redux";
 import { toast } from "sonner";
 import { z } from "zod";
 
@@ -45,6 +47,8 @@ const LendingCommunity = () => {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const searchParams = useSearchParams();
   const [isLoading, setIsLoading] = useState(false);
+  const pathname = usePathname();
+
 
   const planName = searchParams.get("planName");
   const price = searchParams.get("price");
@@ -76,8 +80,19 @@ const LendingCommunity = () => {
     });
   };
 
+  const isAuthenticated = useSelector(
+    (state: RootState) => state.user.isAuthenticated
+  );
+  const router=useRouter();
+
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+
+     if (!isAuthenticated) {
+          toast.error("You must be logged in to submit the form.");
+          router.push(`/sign-in?redirect=${pathname}`);
+          return;
+        }
 
     const result = lendingFormSchema.safeParse(formData);
 

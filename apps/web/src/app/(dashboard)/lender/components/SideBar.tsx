@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useDispatch } from "react-redux";
@@ -16,6 +16,8 @@ type MenuItem = {
 type User = {
   email: string;
   role: string;
+  fullName?: string;
+
 };
 
 const SideBar: React.FC<{ user?: User | null }> = ({ user }) => {
@@ -23,6 +25,13 @@ const SideBar: React.FC<{ user?: User | null }> = ({ user }) => {
   const [activeMenu, setActiveMenu] = useState<number | null>(null);
   const [activeChildId, setActiveChildId] = useState<number | null>(null);
   // const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
+    const [loadedUser, setLoadedUser] = useState<User | null>(null); 
+  
+    useEffect(() => {
+      if (user) {
+        setLoadedUser(user); 
+      }
+    }, [user]);
 
   const menuItems: MenuItem[] = [
     {
@@ -39,28 +48,10 @@ const SideBar: React.FC<{ user?: User | null }> = ({ user }) => {
     },
     {
       id: 3,
-      title: "Your Account",
+      title: "Profile",
       icon: "/profile-icon.png",
       path: "/lender/profile",
     },
-
-    // {
-    //   id: 4,
-    //   title: "Loan Application",
-    //   icon: "/loan-icon.png",
-    //   children: [
-    //     {
-    //       id: 41,
-    //       title: "Pending Loan Application",
-    //       path: "/lender/loan-application/pending-loan",
-    //     },
-    //     {
-    //       id: 42,
-    //       title: "Approved Loan Application",
-    //       path: "/lender/loan-application/approved-loan",
-    //     },
-    //   ],
-    // },
     {
       id: 4,
       title: "Investment",
@@ -76,35 +67,15 @@ const SideBar: React.FC<{ user?: User | null }> = ({ user }) => {
           title: "Approved Application",
           path: "/lender/investment/approved-application",
         },
+
         {
           id: 43,
-          title: "Balances",
-          path: "/lender/investment/balances",
-        },
-        {
-          id: 44,
           title: "Recurring Investments",
           path: "/lender/investment/recurring-investments",
         },
       ],
     },
-    // {
-    //   id: 6,
-    //   title: "Borrower",
-    //   icon: "/borrower-icon.png",
-    //   children: [
-    //     {
-    //       id: 61,
-    //       title: "Deposits",
-    //       path: "/superadmin/deposits",
-    //     },
-    //     {
-    //       id: 62,
-    //       title: "Withdrawals",
-    //       path: "/superadmin/withdrawals",
-    //     },
-    //   ],
-    // },
+
     {
       id: 5,
       title: "Transfer",
@@ -120,33 +91,17 @@ const SideBar: React.FC<{ user?: User | null }> = ({ user }) => {
           title: "Withdrawals",
           path: "/lender/transfer/withdrawals",
         },
-        {
-          id: 51,
-          title: "Account Transfer",
-          path: "/lender/transfer/account-transfer",
-        },
       ],
     },
-    // {
-    //   id: 8,
-    //   title: "Plans",
-    //   icon: "/plan.png",
-    //   path: "/superadmin/plans",
-    // },
-    // {
-    //   id: 9,
-    //   title: "Users",
-    //   icon: "/users-icon.png",
-    //   path: "/superadmin/users",
-    // },
-    // {
-    //   id: 10,
-    //   title: "Inbox",
-    //   icon: "/inbox-icon.png",
-    //   path: "/superadmin/inbox",
-    // },
+
     {
       id: 6,
+      title: "Inbox",
+      icon: "/inbox-icon.png",
+      path: "/superadmin/inbox",
+    },
+    {
+      id: 7,
       title: "Logout",
       icon: "/logout-icon.png",
       path: "/sign-in",
@@ -160,9 +115,9 @@ const SideBar: React.FC<{ user?: User | null }> = ({ user }) => {
   //     router.push(path);
   //   }
   // };
-  const dispatch=useDispatch();
+  const dispatch = useDispatch();
   const handleMenuClick = (id: number, path?: string) => {
-    if (id === 6) {
+    if (id === 7) {
       dispatch(logout());
       router.push("/sign-in");
     } else {
@@ -190,7 +145,11 @@ const SideBar: React.FC<{ user?: User | null }> = ({ user }) => {
           className="object-cover w-16 h-16"
         />
 
-        {user && <p className="text-lg text-gray-100">{user.email}</p>}
+        {loadedUser ? (
+          <p className="text-lg text-gray-100">{loadedUser?.email}</p>
+        ) : (
+          <p>Loading...</p>
+        )}
       </div>
       <div className="px-6 py-2">
         <h2 className="text-lg font-semibold mb-3 text-white">Menu</h2>

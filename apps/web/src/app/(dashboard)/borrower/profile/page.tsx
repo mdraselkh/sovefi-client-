@@ -82,7 +82,7 @@ const Profile = () => {
             <h3 className="text-black font-semibold text-xl">Contact</h3>
             <div className="flex items-center gap-2">
               <Link
-                href="https://www.whatsapp.com"
+                href="mailto:info@sovefi.com"
                 target="_blank"
                 rel="noopener noreferrer"
               >
