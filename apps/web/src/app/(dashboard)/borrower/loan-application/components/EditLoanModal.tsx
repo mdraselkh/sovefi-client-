@@ -35,14 +35,12 @@ const loanInfoSchema = z.object({
   dateOfBirth: z
     .string()
     .nonempty("Date of Birth is required")
-
     .refine(
       (val) => /^(0[1-9]|1[0-2])\/(0[1-9]|[12][0-9]|3[01])\/\d{4}$/.test(val),
       "Date must be in MM/DD/YYYY format with valid month (01-12)"
     )
     .refine((val) => {
       const [month, day, year] = val.split("/").map(Number);
-      if (month < 1 || month > 12) return false;
       const date = new Date(year, month - 1, day);
       return (
         date.getFullYear() === year &&
@@ -56,8 +54,7 @@ const loanInfoSchema = z.object({
       const today = new Date();
       today.setHours(0, 0, 0, 0);
       return date <= today;
-    }, "Invalid date - please check month and day values"),
-
+    }, "Date of birth cannot be in the future"),
   email: z.string().nonempty("Email is required").email("Invalid email format"),
   phone: z
     .string()
@@ -66,7 +63,6 @@ const loanInfoSchema = z.object({
   maritalStatus: z.string().nonempty("Marital Status is required"),
   address: z.string().nonempty("Address is required"),
   streetAddress: z.string().nonempty("Street Address is required"),
-
   city: z.string().nonempty("City is required"),
   zipCode: z
     .string()
@@ -75,10 +71,8 @@ const loanInfoSchema = z.object({
   livingYear: z
     .string()
     .nonempty("Please fill up the year you have been living in this address"),
-
   presentEmp: z.string().nonempty("Present Employer is required"),
   occupation: z.string().nonempty("Occupation is required"),
-
   grossIncome: z
     .string()
     .nonempty("Monthly Gross Income is required")
@@ -88,60 +82,127 @@ const loanInfoSchema = z.object({
     .nonempty("Yearly Income is required")
     .regex(/^\d+$/, "Yearly Income should be a number"),
   collateralType: z.string().nonempty("Collateral Type is required"),
-  collateralDesc: z.string().nonempty("Collateral Description is required"),
+  collateralDescription: z.string().nonempty("Collateral Description is required"),
   estimatedValue: z
     .string()
     .nonempty("Estimated Value of Collateral is required")
     .regex(/^\d+$/, "Estimated Value of Collateral should be a number"),
-  guarantorName: z.string().nonempty("Guarantor's Name is required"),
-  contactInfo: z.string().nonempty("Guarantor's Contact Info is required"),
-  // .regex(/^[+0-9]{1}[0-9\-]{9,14}$/, "Invalid Contact number"),
-  guarantorRel: z
+    guarantorsName: z.string().nonempty("Guarantor's Name is required"),
+    guarantorsContact: z.string().nonempty("Guarantor's Contact Info is required"),
+  guarantorsRelationship: z
     .string()
     .nonempty("Guarantor's Relationship to Applicant is required"),
 });
 
 const EditLoanModal = ({ loan, onClose }: EditLoanModalProps) => {
-  const [formData, setFormData] = useState(loan);
+  const {
+    id,
+    applicationType,
+    amount,
+    purpose,
+    term,
+    hearAboutUs,
+    paymentMethod,
+    interest,
+    personalInfo,
+    securityInfo,
+  } = loan;
+  const {
+    fullName,
+    dateOfBirth,
+    email,
+    phone,
+    address,
+    city,
+    streetAddress,
+    maritialState,
+    zipCode,
+    livedInAddress,
+    monthlyIncome,
+    yearlyIncome,
+    presentEmployer,
+    occupation,
+  } = personalInfo;
+  const {
+    collateralType,
+    collateralDescription,
+    guarantorsContact,
+    guarantorsName,
+    guarantorsRelationship,
+    estimatedValue,
+  } = securityInfo;
+
+  const [formData, setFormData] = useState({
+    id,
+    applicationType,
+    amount,
+    purpose,
+    term,
+    hearAboutUs,
+    paymentMethod,
+    interest,
+
+    fullName,
+    dateOfBirth,
+    email,
+    phone,
+    address,
+    city,
+    streetAddress,
+    maritialState,
+    zipCode,
+    livedInAddress,
+    monthlyIncome,
+    yearlyIncome,
+    presentEmployer,
+    occupation,
+
+    collateralType,
+    collateralDescription,
+    guarantorsContact,
+    guarantorsName,
+    guarantorsRelationship,
+    estimatedValue,
+  });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = () => {
     const submissionData = {
-        applicationType: formData.applicationType,
-        amount: Number(formData.amount),
-        purpose: formData.purpose,
-        term: formData.term,
-        hearAboutUs: formData.hearAboutUs,
-        paymentMethod: formData.paymentMethod,
-        interest: formData.interest,
-        
-        personalInfo: {
-          fullName: formData.personalInfo.fullName,
-          email: formData.personalInfo.email,
-          dateOfBirth: formData.personalInfo.dateOfBirth,
-          phone: formData.personalInfo.phone,
-          maritialState: formData.personalInfo.maritialState,
-          address: formData.personalInfo.address,
-          streetAddress: formData.personalInfo.streetAddress,
-          city: formData.personalInfo.city,
-          zipCode: Number(formData.personalInfo.zipCode),
-          livedInAddress: formData.personalInfo.livedInAddress,
-          presentEmployer: formData.personalInfo.presentEmployer,
-          occupation: formData.personalInfo.occupation,
-          monthlyIncome: Number(formData.personalInfo.monthlyIncome),
-          yearlyIncome: Number(formData.personalInfo.yearlyIncome),
-        },
-        securityInfo: {
-          collateralType: formData.securityInfo.collateralType,
-          collateralDescription: formData.securityInfo.collateralDescription,
-          estimatedValue: Number(formData.securityInfo.estimatedValue),
-          guarantorsName: formData.securityInfo.guarantorsName,
-          guarantorsContact: formData.securityInfo.guarantorsContact,
-          guarantorsRelationship: formData.securityInfo.guarantorsRelationship,
-        },
-      };
-    
+      applicationType: formData.applicationType,
+      amount: Number(formData.amount),
+      purpose: formData.purpose,
+      term: formData.term,
+      hearAboutUs: formData.hearAboutUs,
+      paymentMethod: formData.paymentMethod,
+      interest: formData.interest,
+
+      personalInfo: {
+        fullName: formData.fullName,
+        email: formData.email,
+        dateOfBirth: formData.dateOfBirth,
+        phone: formData.phone,
+        maritialState: formData.maritialState,
+        address: formData.address,
+        streetAddress: formData.streetAddress,
+        city: formData.city,
+        zipCode: Number(formData.zipCode),
+        livedInAddress: formData.livedInAddress,
+        presentEmployer: formData.presentEmployer,
+        occupation: formData.occupation,
+        monthlyIncome: Number(formData.monthlyIncome),
+        yearlyIncome: Number(formData.yearlyIncome),
+      },
+      securityInfo: {
+        collateralType: formData.collateralType,
+        collateralDescription: formData.collateralDescription,
+        estimatedValue: Number(formData.estimatedValue),
+        guarantorsName: formData.guarantorsName,
+        guarantorsContact: formData.guarantorsContact,
+        guarantorsRelationship: formData.guarantorsRelationship,
+      },
+    };
+
     console.log("Updated Loan Data:", submissionData);
 
     setLoading(true);
@@ -429,7 +490,7 @@ const EditLoanModal = ({ loan, onClose }: EditLoanModalProps) => {
               <Input
                 id="fullName"
                 name="fullName"
-                value={formData.personalInfo.fullName}
+                value={formData.fullName}
                 onChange={handleChange}
                 placeholder="Enter your full name"
                 className="w-full py-6"
@@ -446,7 +507,7 @@ const EditLoanModal = ({ loan, onClose }: EditLoanModalProps) => {
               <Input
                 id="dateOfBirth"
                 name="dateOfBirth"
-                value={formData.personalInfo.dateOfBirth}
+                value={formData.dateOfBirth}
                 onChange={handleChange}
                 placeholder="mm/dd/yyyy"
                 className="w-full  py-6 "
@@ -465,7 +526,7 @@ const EditLoanModal = ({ loan, onClose }: EditLoanModalProps) => {
               <Input
                 id="email"
                 name="email"
-                value={formData.personalInfo.email}
+                value={formData.email}
                 onChange={handleChange}
                 placeholder="myname@gmail.com"
                 className="w-full  py-6"
@@ -481,7 +542,7 @@ const EditLoanModal = ({ loan, onClose }: EditLoanModalProps) => {
               <Input
                 id="phone"
                 name="phone"
-                value={formData.personalInfo.phone}
+                value={formData.phone}
                 onChange={handleChange}
                 onInput={(e) => {
                   const input = e.target as HTMLInputElement;
@@ -503,7 +564,7 @@ const EditLoanModal = ({ loan, onClose }: EditLoanModalProps) => {
 
             <RadioGroup
               name="maritalStatus"
-              value={formData.personalInfo.maritialState}
+              value={formData.maritialState}
               onValueChange={(value) =>
                 handleRadioChange("maritalStatus", value)
               }
@@ -531,7 +592,7 @@ const EditLoanModal = ({ loan, onClose }: EditLoanModalProps) => {
             <Input
               id="address"
               name="address"
-              value={formData.personalInfo.address}
+              value={formData.address}
               onChange={handleChange}
               placeholder=""
               className="w-full  py-6"
@@ -548,7 +609,7 @@ const EditLoanModal = ({ loan, onClose }: EditLoanModalProps) => {
             <Input
               id="streetAddress"
               name="streetAddress"
-              value={formData.personalInfo.streetAddress}
+              value={formData.streetAddress}
               onChange={handleChange}
               placeholder=""
               className="w-full  py-6"
@@ -566,7 +627,7 @@ const EditLoanModal = ({ loan, onClose }: EditLoanModalProps) => {
               <Input
                 id="city"
                 name="city"
-                value={formData.personalInfo.city}
+                value={formData.city}
                 onChange={handleChange}
                 placeholder="Enter City"
                 className="w-full py-6 "
@@ -582,7 +643,7 @@ const EditLoanModal = ({ loan, onClose }: EditLoanModalProps) => {
               <Input
                 id="zipCode"
                 name="zipCode"
-                value={formData.personalInfo.zipCode}
+                value={formData.zipCode}
                 onChange={handleChange}
                 placeholder="+12000"
                 className="w-full  py-6 "
@@ -601,7 +662,7 @@ const EditLoanModal = ({ loan, onClose }: EditLoanModalProps) => {
             <Input
               id="livingYear"
               name="livingYear"
-              value={formData.personalInfo.livedInAddress}
+              value={formData.livedInAddress}
               onChange={handleChange}
               placeholder=""
               className="w-full  py-6"
@@ -619,7 +680,7 @@ const EditLoanModal = ({ loan, onClose }: EditLoanModalProps) => {
               <Input
                 id="presentEmp"
                 name="presentEmp"
-                value={formData.personalInfo.presentEmployer}
+                value={formData.presentEmployer}
                 onChange={handleChange}
                 placeholder="Amazon"
                 className="w-full py-6 "
@@ -635,7 +696,7 @@ const EditLoanModal = ({ loan, onClose }: EditLoanModalProps) => {
               <Input
                 id="occupation"
                 name="occupation"
-                value={formData.personalInfo.occupation}
+                value={formData.occupation}
                 onChange={handleChange}
                 placeholder="Admin"
                 className="w-ful py-6 "
@@ -655,7 +716,7 @@ const EditLoanModal = ({ loan, onClose }: EditLoanModalProps) => {
               <Input
                 id="grossIncome"
                 name="grossIncome"
-                value={formData.personalInfo.monthlyIncome}
+                value={formData.monthlyIncome}
                 onChange={handleChange}
                 placeholder="Enter your monthly gross income"
                 className="w-full py-6"
@@ -671,7 +732,7 @@ const EditLoanModal = ({ loan, onClose }: EditLoanModalProps) => {
               <Input
                 id="yearlyIncome"
                 name="yearlyIncome"
-                value={formData.personalInfo.yearlyIncome}
+                value={formData.yearlyIncome}
                 onChange={handleChange}
                 placeholder="Enter your yearly income"
                 className="w-full py-6"
@@ -693,7 +754,7 @@ const EditLoanModal = ({ loan, onClose }: EditLoanModalProps) => {
 
             <RadioGroup
               name="collateralType"
-              value={formData.securityInfo.collateralType}
+              value={formData.collateralType}
               onValueChange={(value) =>
                 handleRadioChange("collateralType", value)
               }
@@ -727,15 +788,15 @@ const EditLoanModal = ({ loan, onClose }: EditLoanModalProps) => {
               <span className="text-red-500 text-xl">*</span>
             </p>
             <Input
-              id="collateralDesc"
-              name="collateralDesc"
-              value={formData.securityInfo.collateralDescription}
+              id="collateralDescription"
+              name="collateralDescription"
+              value={formData.collateralDescription}
               onChange={handleChange}
               placeholder="Includes details like make model,registration, or account number if applicable. "
               className="w-full py-6"
             />
-            {errors.collateralDesc && (
-              <p className="text-red-500 text-sm">{errors.collateralDesc}</p>
+            {errors.collateralDescription && (
+              <p className="text-red-500 text-sm">{errors.collateralDescription}</p>
             )}
           </div>
           <div className="w-full flex flex-col items-start gap-1">
@@ -746,7 +807,7 @@ const EditLoanModal = ({ loan, onClose }: EditLoanModalProps) => {
             <Input
               id="estimatedValue"
               name="estimatedValue"
-              value={formData.securityInfo.estimatedValue}
+              value={formData.estimatedValue}
               onChange={handleChange}
               placeholder=""
               className="w-full py-6"
@@ -761,15 +822,15 @@ const EditLoanModal = ({ loan, onClose }: EditLoanModalProps) => {
               <span className="text-red-500 text-xl">*</span>
             </p>
             <Input
-              id="guarantorName"
-              name="guarantorName"
-              value={formData.securityInfo.guarantorsName}
+              id="guarantorsName"
+              name="guarantorsName"
+              value={formData.guarantorsName}
               onChange={handleChange}
               placeholder=""
               className="w-full py-6"
             />
-            {errors.guarantorName && (
-              <p className="text-red-500 text-sm">{errors.guarantorName}</p>
+            {errors.guarantorsName && (
+              <p className="text-red-500 text-sm">{errors.guarantorsName}</p>
             )}
           </div>
           <div className="w-full flex flex-col items-start gap-1">
@@ -778,15 +839,15 @@ const EditLoanModal = ({ loan, onClose }: EditLoanModalProps) => {
               <span className="text-red-500 text-xl">*</span>
             </p>
             <Input
-              id="contactInfo"
-              name="contactInfo"
-              value={formData.securityInfo.guarantorsContact}
+              id="guarantorsContact"
+              name="guarantorsContact"
+              value={formData.guarantorsContact}
               onChange={handleChange}
               placeholder=""
               className="w-full py-6"
             />
-            {errors.contactInfo && (
-              <p className="text-red-500 text-sm">{errors.contactInfo}</p>
+            {errors.guarantorsContact && (
+              <p className="text-red-500 text-sm">{errors.guarantorsContact}</p>
             )}
           </div>
           <div className="w-full flex flex-col items-start gap-1">
@@ -795,15 +856,15 @@ const EditLoanModal = ({ loan, onClose }: EditLoanModalProps) => {
               <span className="text-red-500 text-xl">*</span>
             </p>
             <Input
-              id="guarantorRel"
-              name="guarantorRel"
-              value={formData.securityInfo.guarantorsRelationship}
+              id="guarantorsRelationship"
+              name="guarantorsRelationship"
+              value={formData.guarantorsRelationship}
               onChange={handleChange}
               placeholder=""
               className="w-full py-6"
             />
-            {errors.guarantorRel && (
-              <p className="text-red-500 text-sm">{errors.guarantorRel}</p>
+            {errors.guarantorsRelationship && (
+              <p className="text-red-500 text-sm">{errors.guarantorsRelationship}</p>
             )}
           </div>
         </div>

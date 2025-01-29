@@ -25,8 +25,13 @@ ChartJS.register(
   Legend
 );
 
-const LoanChart: React.FC = () => {
+interface LoanProps{
+  loanPost:number;
+}
+
+const LoanChart: React.FC<LoanProps> = ({loanPost}) => {
   const [activeTab, setActiveTab] = useState<"day" | "week" | "month">("day");
+  console.log(loanPost);
 
   const chartData = {
     day: {

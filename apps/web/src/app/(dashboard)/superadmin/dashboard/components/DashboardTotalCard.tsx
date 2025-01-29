@@ -3,7 +3,7 @@ import React from "react";
 
 interface CardProps {
   title: string;
-  value: string;
+  value: number;
   icon: string;
   direction: string;
   point: string;
@@ -21,7 +21,7 @@ const DashboardTotalCard: React.FC<CardProps> = ({
       <div className="h-full flex flex-col items-center justify-between">
         <Image src={icon} alt={title} width={40} height={40} />
         <div className="flex flex-col items-start gap-1">
-          <h3 className="text-lg text-black font-semibold">{value}</h3>
+          <h3 className="text-lg text-black font-semibold">{value === 45.2 ? `$45.2K` : value}</h3>
           <p className="text-black">{title}</p>
         </div>
       </div>

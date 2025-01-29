@@ -1,15 +1,111 @@
-import React from "react";
+"use client";
+import React, { useEffect, useState } from "react";
 import DashboardTotalCard from "./components/DashboardTotalCard";
 import LoanChart from "./components/LoanChart";
 import VisitorsAnalyticsChart from "./components/VisitorAnalyticsChart";
 import ProfitChart from "./components/ProfitChart";
+import axiosInstance from "@/lib/axiosInstance";
+import axios, { AxiosResponse } from "axios";
 
 const Dashboard = () => {
+  const [totalCount, setTotalCount] = useState(0);
+  const [currentPage, setCurrentPage] = useState(1);
+  const limit = 1000;
+  const [deviceData, setDeviceData] = useState({
+    mobile: 0,
+    tablet: 0,
+    desktop: 0,
+  });
+  const [totalVisits, setTotalVisits] = useState(0);
+  const [totalInvestor, setTotalInvestor] = useState(0);
+  const [totalBorrower, setTotalBorrower] = useState(0);
+
+  useEffect(() => {
+    const fetchStats = () => {
+      axiosInstance
+        .get("/admin/device")
+        .then((deviceResponse) => {
+          if (deviceResponse.data.success) {
+            setDeviceData(deviceResponse.data.data);
+          }
+        })
+        .catch((error) => console.error("Error fetching device data:", error));
+
+      axiosInstance
+        .get("/admin/count")
+        .then((visitResponse) => {
+          if (visitResponse.data.success) {
+            setTotalVisits(visitResponse.data.data.totalVisits);
+          }
+        })
+        .catch((error) => console.error("Error fetching total visits:", error));
+    };
+
+    fetchStats();
+    const interval = setInterval(fetchStats, 5000);
+    return () => clearInterval(interval);
+  }, []);
+
+  useEffect(() => {
+    fetchAllUsers(currentPage);
+    fetchInvestor(currentPage);
+    fetchBorrower(currentPage);
+  }, [currentPage]);
+
+  const fetchInvestor = async (page: number) => {
+    axiosInstance
+      .get(`/admin/invester?page=${page}&limit=${limit}`)
+      .then((response) => {
+        const { totalCount } = response.data.data;
+        setTotalInvestor(totalCount);
+      })
+      .catch((error) => console.error("Error fetching total investor:", error));
+  };
+  const fetchBorrower = async (page: number) => {
+    axiosInstance
+      .get(`/admin/loan?page=${page}&limit=${limit}`)
+      .then((response) => {
+        const { totalCount } = response.data.data;
+        setTotalBorrower(totalCount);
+      })
+      .catch((error) => console.error("Error fetching total borrower:", error));
+  };
+
+  const fetchAllUsers = async (page: number) => {
+    try {
+      axiosInstance
+        .get(`/admin/user?page=${page}&limit=${limit}`)
+        .then((response: AxiosResponse) => {
+          console.log("Response:", response.data);
+          const { totalCount, users, currentPage } = response.data.data;
+
+          if (users) {
+            setTotalCount(totalCount);
+            setCurrentPage(currentPage);
+
+            console.log("User count :", totalCount);
+          } else {
+            setTotalCount(0);
+            console.log("No User.");
+          }
+        });
+    } catch (error: unknown) {
+      if (axios.isAxiosError(error)) {
+        console.error(
+          "Error fetching user:",
+          error.response?.data || error.message
+        );
+      } else {
+        console.error("Unexpected error:", error);
+      }
+    }
+  };
+
   const totalCardData = [
     {
       id: 1,
       title: "Total Views",
-      value: "3.456K",
+      value: totalVisits,
       icon: "/eyeIcon.png",
       direction: "/upDir.png",
       point: "0.43%",
@@ -17,7 +113,7 @@ const Dashboard = () => {
     {
       id: 2,
       title: "Total Profit",
-      value: "$45.2K",
+      value: 45.2,
       icon: "/profitIcon.png",
       direction: "/downDir.png",
       point: "4.35%",
@@ -25,7 +121,7 @@ const Dashboard = () => {
     {
       id: 3,
       title: "Total Opportunity",
-      value: "2,450",
+      value: totalInvestor,
       icon: "/opportunityIcon.png",
       direction: "/upDir.png",
       point: "2.59%",
@@ -33,12 +129,14 @@ const Dashboard = () => {
     {
       id: 4,
       title: "Total Users",
-      value: "3,456",
+      value: totalCount,
       icon: "/userIcon.png",
       direction: "/upDir.png",
       point: "0.95%",
     },
   ];
+
+  console.log(totalVisits, deviceData, totalBorrower);
 
   return (
     <div className="px-2">
@@ -56,11 +154,10 @@ const Dashboard = () => {
           </div>
         ))}
       </div>
-      <LoanChart/>
+      <LoanChart loanPost={totalBorrower}/>
       <div className="flex flex-col md:flex-row w-full items-center md:items-start gap-5 my-5">
-        <VisitorsAnalyticsChart/>
-        <ProfitChart/>
-
+        <VisitorsAnalyticsChart deviceData={deviceData} />
+        <ProfitChart />
       </div>
     </div>
   );

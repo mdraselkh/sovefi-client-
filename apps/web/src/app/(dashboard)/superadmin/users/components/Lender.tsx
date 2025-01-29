@@ -32,6 +32,7 @@ interface Users {
   lastActive?: string;
   gender?: string;
   phone?: string;
+  verifiedAt?: string;
 }
 
 const Lender = () => {
@@ -177,11 +178,20 @@ const Lender = () => {
                       </span>
                     </td>
                     <td className="px-8 py-6 text-[#64748B]">
-                      {item.lastActive}
+                    {item.lastActive
+                        ? new Date(item.lastActive).toLocaleString("en-US", {
+                            month: "short",
+                            day: "numeric",
+                            year: "numeric",
+                            hour: "2-digit",
+                            minute: "2-digit",
+                            hour12: true,
+                          })
+                        : "N/A"}
                     </td>
                     <td className="px-8 py-6 text-[#64748B]">
-                      {item?.createdAt
-                        ? new Date(item.createdAt).toLocaleDateString("en-US", {
+                      {item?.verifiedAt
+                        ? new Date(item.verifiedAt).toLocaleDateString("en-US", {
                             month: "short",
                             day: "numeric",
                             year: "numeric",
