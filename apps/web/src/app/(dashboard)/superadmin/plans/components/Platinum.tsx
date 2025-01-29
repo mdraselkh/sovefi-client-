@@ -129,7 +129,16 @@ const PlatinumPlan: React.FC<PlatinumPlanProps> = ({
                       </span>
                     </td>
                     <td className="px-8 py-6 text-[#64748B]">
-                      {item.updatedAt}
+                    {item?.createdAt
+                        ? new Date(item.createdAt).toLocaleDateString(
+                            "en-US",
+                            {
+                              month: "short",
+                              day: "numeric",
+                              year: "numeric",
+                            }
+                          )
+                        : "N/A"}
                     </td>
                     <td className="px-8 py-6 flex gap-3">
                       {/* <button onClick={() => handleEdit(item.id)}>

@@ -3,29 +3,41 @@
 import React, { useState } from "react";
 import { Chart as ChartJS, ArcElement, Tooltip, Legend } from "chart.js";
 import { Doughnut } from "react-chartjs-2";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 ChartJS.register(ArcElement, Tooltip, Legend);
 
-const VisitorsAnalyticsChart: React.FC = () => {
+interface VisitorsAnalyticsChartProps {
+  deviceData: {
+    mobile: number;
+    tablet: number;
+    desktop: number;
+  };
+}
+
+const VisitorsAnalyticsChart: React.FC<VisitorsAnalyticsChartProps> = ({
+  deviceData,
+}) => {
   const [selectedPeriod, setSelectedPeriod] = useState<"monthly" | "weekly">(
     "monthly"
   );
 
-  const dataByPeriod = {
-    monthly: { labels: ["Desktop", "Tablet"], values: [65, 35] },
-    weekly: { labels: ["Desktop", "Tablet"], values: [45, 55] },
-  };
-
-  const { labels, values } = dataByPeriod[selectedPeriod];
+  const labels = ["Desktop", "Tablet", "Mobile"];
+  const values = [deviceData.desktop, deviceData.tablet, deviceData.mobile];
 
   const data = {
     labels,
     datasets: [
       {
         data: values,
-        backgroundColor: ["#3C50E0", "#6577F3"],
-        hoverBackgroundColor: ["#3C50E0", "#6577F3"],
+        backgroundColor: ["#3C50E0", "#6577F3", "#22C55E"],
+        hoverBackgroundColor: ["#3C50E0", "#6577F3", "#22C55E"],
         borderWidth: 1,
       },
     ],
@@ -53,7 +65,9 @@ const VisitorsAnalyticsChart: React.FC = () => {
         </h2>
         <Select value={selectedPeriod} onValueChange={handlePeriodChange}>
           <SelectTrigger className="w-24 text-sm font-semibold bg-transparent border-none shadow-none focus:outline-none focus:border-none focus:ring-0">
-          <SelectValue>{selectedPeriod === "monthly" ? "Monthly" : "Weekly"}</SelectValue>
+            <SelectValue>
+              {selectedPeriod === "monthly" ? "Monthly" : "Weekly"}
+            </SelectValue>
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="monthly">Monthly</SelectItem>
@@ -64,21 +78,21 @@ const VisitorsAnalyticsChart: React.FC = () => {
       <div className="relative flex items-center justify-center w-full h-[300px]">
         <Doughnut data={data} options={options} />
       </div>
-      <div className="flex justify-between mt-4 w-full gap-10">
-        <div className="flex items-center gap-2 w-1/2">
-          <span className="h-3 w-3 rounded-full bg-teal-500"></span>
-          <div className="flex items-center justify-between w-full">
-            <p className="text-sm font-medium">{labels[0]}</p>
-            <p className="text-sm text-gray-500">{values[0]}%</p>
+      <div className="flex justify-between mt-4 w-full gap-6">
+        {labels.map((label, index) => (
+          <div key={index} className="flex items-center gap-2 w-1/3">
+            <span
+              className="h-3 w-3 rounded-full"
+              style={{
+                backgroundColor: data.datasets[0].backgroundColor[index],
+              }}
+            ></span>
+            <div className="flex items-center justify-between w-full">
+              <p className="text-sm font-medium">{label}</p>
+              <p className="text-sm text-gray-500">{values[index]}%</p>
+            </div>
           </div>
-        </div>
-        <div className="flex items-center gap-2 w-1/2">
-          <span className="h-3 w-3 rounded-full bg-indigo-500"></span>
-          <div className="flex items-center justify-between w-full">
-            <p className="text-sm font-medium">{labels[1]}</p>
-            <p className="text-sm text-gray-500">{values[1]}%</p>
-          </div>
-        </div>
+        ))}
       </div>
     </div>
   );

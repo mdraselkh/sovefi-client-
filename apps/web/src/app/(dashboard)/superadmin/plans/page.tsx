@@ -143,7 +143,7 @@ const Page = () => {
       </div>
 
       <div>
-        {activeTab === "basic" && (
+        {activeTab === "basic" && approvedData.length > 0 && (
           <BasicPlan
             approvedData={approvedData}
             currentPage={currentPage}
