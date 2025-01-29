@@ -21,6 +21,7 @@ import { LoginDto } from './dto/login.dto';
 import { RegisterDto } from './dto/register.dto';
 import { PasswordResetDto } from './dto/password-reset.dto';
 import { Role } from '@prisma/client';
+import { UAParser } from 'ua-parser-js';
 
 @Injectable()
 export class AuthService {
@@ -219,5 +220,26 @@ export class AuthService {
       where: { id: userId },
       data: { lastActive: new Date() },
     });
+  }
+
+  async logVisit(ip: string, userAgent: string) {
+    try {
+      const parser = new UAParser(userAgent);
+      const deviceType = parser.getDevice().type || 'desktop';
+      console.log(parser.getDevice());
+      const exists = await this.prisma.visit.findMany({
+        where: { ip },
+      });
+      if (exists) {
+        return null;
+      }
+      return this.prisma.visit.create({
+        data: { ip, userAgent, deviceType },
+      });
+    } catch (error) {
+      throw new BadRequestException(
+        error?.meta?.cause || error?.message || 'Failed to log visit',
+      );
+    }
   }
 }
