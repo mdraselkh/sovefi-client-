@@ -39,9 +39,15 @@ export class LenderController {
   @Get()
   findAll(@Req() req, @Query() query) {
     console.log(query);
-    const { page, limit } = query;
+    const { page, limit, search, date } = query;
     const userId = req.user.id;
-    return this.lenderService.findAll(+userId, Number(page), Number(limit));
+    return this.lenderService.findAll(
+      +userId,
+      Number(page),
+      Number(limit),
+      search,
+      date,
+    );
   }
 
   @Delete(':loanId')
