@@ -39,8 +39,15 @@ export class InvesterController {
   @Get()
   findAll(@Req() req, @Query() query) {
     const userId = req.user.id;
-    const { page, limit } = query;
-    return this.investerService.findAll(+page, +limit, +userId);
+    const { page, limit, search, date, status } = query;
+    return this.investerService.findAll(
+      +page,
+      +limit,
+      +userId,
+      status,
+      search,
+      date,
+    );
   }
 
   @Get('/:investerId')

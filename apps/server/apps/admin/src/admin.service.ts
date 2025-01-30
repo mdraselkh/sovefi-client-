@@ -152,7 +152,7 @@ export class AdminService {
           where: {
             id: { not: userId },
             fullName: { contains: search, mode: 'insensitive' },
-            createdAt: {
+            verifiedAt: {
               gte: startDate,
               lte: endDate,
             },
@@ -164,7 +164,7 @@ export class AdminService {
           where: {
             id: { not: userId },
             fullName: { contains: search, mode: 'insensitive' },
-            createdAt: {
+            verifiedAt: {
               gte: startDate,
               lte: endDate,
             },
