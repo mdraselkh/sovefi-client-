@@ -36,7 +36,13 @@ interface Users {
   verifiedAt?: string;
 }
 
-const Borrower = () => {
+const Borrower = ({
+  searchData,
+  filterData,
+}: {
+  searchData: string;
+  filterData: string | null;
+}) => {
   const [borrower, setBorrowerData] = useState<Users[]>([]);
     const [selectedUser, setSelectedUser] = useState<Users | null>(null);
     const [isModalOpen, setIsModalOpen] = useState(false);
@@ -50,12 +56,28 @@ const Borrower = () => {
 
   useEffect(() => {
     fetchAllBorrower(currentPage);
-  }, [currentPage]);
+  }, [currentPage,searchData,filterData]);
 
   const fetchAllBorrower = async (page:number) => {
     try {
       setLoading(true);
-      axiosInstance.get(`/admin/user?page=${page}&limit=${limit}`).then((response: AxiosResponse) => {
+
+      const params: any = {
+        page,
+        limit,
+      };
+
+      if (filterData) {
+        params.date = filterData;
+      }
+
+      if (searchData) {
+        params.search = searchData;
+      }
+
+      const queryString = new URLSearchParams(params).toString();
+
+      axiosInstance.get(`/admin/user?${queryString}`).then((response: AxiosResponse) => {
         console.log("Response:", response.data);
         const { totalPages, currentPage, users } = response.data.data;
 

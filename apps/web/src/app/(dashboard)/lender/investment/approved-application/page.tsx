@@ -18,6 +18,16 @@ import { Modal } from "@/components/ui/Modal";
 import ViewInvestmentModal from "../components/ViewInvestmentModel";
 import LoadingSpinner from "@/app/(dashboard)/components/LoadingSpinner";
 import EditInvestModal from "../components/EditInvestModal";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import { Button } from "@/components/ui/button";
+import { Calendar1Icon } from "lucide-react";
+import { Calendar } from "@/components/ui/calendar";
+import { format } from "date-fns";
+import { cn } from "@/lib/utils";
 
 interface ApprovedData {
   id: number;
@@ -39,35 +49,58 @@ const Page = () => {
   const [approvedData, setApprovedData] = useState<ApprovedData[]>([]);
   const [selectedData, setSelectedData] = useState<ApprovedData | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  
+
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   // const [totalCount, setTotalCount] = useState(1);
   const limit = 10;
-  const [loading,setLoading]=useState(true);
-  
+  const [loading, setLoading] = useState(true);
+
   const [allInvestData, setAllInvestData] = useState<ApprovedData[]>([]);
-  
-    const [selectedEditInvest, setSelectedEditInvest] = useState<ApprovedData | null>(
-      null
-    );
-    const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+
+  const [selectedEditInvest, setSelectedEditInvest] =
+    useState<ApprovedData | null>(null);
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+  const [searchData, setSearchData] = useState<string>("");
+  const [filterData, setFilterData] = useState<string | null>(null);
+
+  const [date, setDate] = React.useState<Date>();
 
   useEffect(() => {
     fetchApprovedInvesment(currentPage);
-  }, [currentPage]);
+  }, [currentPage, searchData, filterData]);
+
+  const status = "";
 
   const fetchApprovedInvesment = async (page: number) => {
     try {
-
       setLoading(true);
+
+      const params: any = {
+        page,
+        limit,
+      };
+
+      if (filterData) {
+        params.date = filterData;
+      }
+
+      if (searchData) {
+        params.search = searchData;
+      }
+      if (status) {
+        params.status = status;
+      }
+
+      const queryString = new URLSearchParams(params).toString();
+
       axiosInstance
-        .get(`/invester?page=${page}&limit=${limit}`)
+        .get(`/invester?${queryString}`)
         .then((response: AxiosResponse) => {
           console.log("Response:", response.data);
           const { totalPages, currentPage, investers } = response.data.data;
           const investorApprovedData = investers.filter(
-            (p: {status:string}) => p.status === "Approved"
+            (p: { status: string }) => p.status === "Approved"
           );
 
           setAllInvestData(investorApprovedData);
@@ -97,12 +130,10 @@ const Page = () => {
       } else {
         console.error("Unexpected error:", error);
       }
-    } finally{
+    } finally {
       setLoading(false);
     }
   };
-
-
 
   const handleView = (id: number) => {
     const planData = approvedData.find((item) => item.id === id);
@@ -117,7 +148,6 @@ const Page = () => {
     setSelectedData(null);
   };
 
-
   const handleEdit = (id: number) => {
     const invest = allInvestData.find((item) => item.id === id);
     if (invest) {
@@ -130,7 +160,6 @@ const Page = () => {
     setIsEditModalOpen(false);
     setSelectedEditInvest(null);
   };
-
 
   const handleDelete = (id: number) => {
     axiosInstance
@@ -149,8 +178,22 @@ const Page = () => {
       });
   };
 
-  if(loading){
-    return <LoadingSpinner/>;
+  const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setSearchData(e.target.value);
+  };
+
+  const handleDateFilter = (selectedDate: Date | undefined) => {
+    if (selectedDate) {
+      setDate(selectedDate);
+      setFilterData(format(selectedDate, "yyyy-MM-dd"));
+    } else {
+      setDate(undefined);
+      setFilterData(null);
+    }
+  };
+
+  if (loading) {
+    return <LoadingSpinner />;
   }
 
   return (
@@ -159,6 +202,46 @@ const Page = () => {
         <h1 className="text-black text-xl font-semibold text-left">
           Approved Application
         </h1>
+        <div className="flex items-center justify-end gap-3">
+          {/* Search */}
+          <div className="flex items-center gap-3 px-3 py-3 border rounded-md">
+            <Image src="/search.png" alt="search icon" width={20} height={20} />
+            <input
+              id="search"
+              name="search"
+              type="text"
+              placeholder="Search"
+              className="bg-transparent focus:outline-none text-black"
+              value={searchData}
+              onChange={handleSearch}
+            />
+          </div>
+
+          <div className="flex flex-col items-start gap-3 ">
+            <Popover>
+              <PopoverTrigger asChild>
+                <Button
+                  variant={"outline"}
+                  className={cn(
+                    "w-[240px] justify-start text-left font-normal",
+                    !date && "text-muted-foreground"
+                  )}
+                >
+                  <Calendar1Icon />
+                  {date ? format(date, "PPP") : <span>Filter By Date</span>}
+                </Button>
+              </PopoverTrigger>
+              <PopoverContent className="w-auto p-0" align="start">
+                <Calendar
+                  mode="single"
+                  selected={date}
+                  onSelect={handleDateFilter}
+                  initialFocus
+                />
+              </PopoverContent>
+            </Popover>
+          </div>
+        </div>
 
         <div className="overflow-x-auto mt-10 border rounded-xl border-[#64748B]">
           <table className="min-w-full table-auto ">
@@ -208,9 +291,14 @@ const Page = () => {
                     </td>
                     <td className="px-8 py-10 flex items-center justify-center gap-3 h-full">
                       <button onClick={() => handleEdit(item.id)}>
-                      <Image src="/edit.svg" alt="edit" width={20} height={20} />
-                    </button>
-                    
+                        <Image
+                          src="/edit.svg"
+                          alt="edit"
+                          width={20}
+                          height={20}
+                        />
+                      </button>
+
                       <button onClick={() => handleView(item.id)}>
                         <Image
                           src="/view.svg"
@@ -290,7 +378,7 @@ const Page = () => {
               />
             </PaginationItem>
           </PaginationContent>
-        </Pagination> 
+        </Pagination>
       </div>
 
       <Modal
@@ -306,7 +394,11 @@ const Page = () => {
         )}
       </Modal>
 
-      <Modal isOpen={isModalOpen} onClose={handleCloseModal} title="Investment Info">
+      <Modal
+        isOpen={isModalOpen}
+        onClose={handleCloseModal}
+        title="Investment Info"
+      >
         {selectedData && <ViewInvestmentModal selectedData={selectedData} />}
       </Modal>
     </>

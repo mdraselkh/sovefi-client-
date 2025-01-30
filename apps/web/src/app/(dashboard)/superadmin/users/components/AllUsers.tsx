@@ -36,7 +36,13 @@ interface Users {
   verifiedAt?: string;
 }
 
-const AllUsers = () => {
+const AllUsers = ({
+  searchData,
+  filterData,
+}: {
+  searchData: string;
+  filterData: string | null;
+}) => {
   const [user, setUserData] = useState<Users[]>([]);
   const [selectedUser, setSelectedUser] = useState<Users | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -45,18 +51,35 @@ const AllUsers = () => {
   const [totalPages, setTotalPages] = useState(1);
   // const [totalCount, setTotalCount] = useState(1);
   const limit = 10;
-    const [loading, setLoading] = useState(true);
-  
+  const [loading, setLoading] = useState(true);
+
+  console.log(searchData, filterData);
 
   useEffect(() => {
     fetchAllUsers(currentPage);
-  }, [currentPage]);
+  }, [currentPage,searchData,filterData]);
 
   const fetchAllUsers = async (page: number) => {
     try {
       setLoading(true);
+
+      const params: any = {
+        page,
+        limit,
+      };
+
+      if (filterData) {
+        params.date = filterData;
+      }
+
+      if (searchData) {
+        params.search = searchData;
+      }
+
+      const queryString = new URLSearchParams(params).toString();
+
       axiosInstance
-        .get(`/admin/user?page=${page}&limit=${limit}`)
+        .get(`/admin/user?${queryString}`)
         .then((response: AxiosResponse) => {
           console.log("Response:", response.data);
           const { totalPages, currentPage, users } = response.data.data;
@@ -87,7 +110,7 @@ const AllUsers = () => {
       } else {
         console.error("Unexpected error:", error);
       }
-    }finally{
+    } finally {
       setLoading(false);
     }
   };
@@ -137,9 +160,8 @@ const AllUsers = () => {
       });
   };
 
-
-  if(loading){
-    return <LoadingSpinner/>;
+  if (loading) {
+    return <LoadingSpinner />;
   }
 
   return (
