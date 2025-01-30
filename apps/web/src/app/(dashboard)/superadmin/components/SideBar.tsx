@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useDispatch } from "react-redux";
@@ -23,6 +23,13 @@ const SideBar: React.FC<{ user?: User | null }> = ({ user }) => {
   const [activeMenu, setActiveMenu] = useState<number | null>(null);
   const [activeChildId, setActiveChildId] = useState<number | null>(null);
   // const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
+  const [loadedUser, setLoadedUser] = useState<User | null>(null);
+
+  useEffect(() => {
+    if (user) {
+      setLoadedUser(user);
+    }
+  }, [user]);
 
   const menuItems: MenuItem[] = [
     {
@@ -81,10 +88,9 @@ const SideBar: React.FC<{ user?: User | null }> = ({ user }) => {
           title: "Balances",
           path: "/superadmin/investment/balances",
         },
-        
       ],
     },
-  
+
     {
       id: 6,
       title: "Plans",
@@ -118,7 +124,7 @@ const SideBar: React.FC<{ user?: User | null }> = ({ user }) => {
   //     router.push(path);
   //   }
   // };
-  const dispatch=useDispatch();
+  const dispatch = useDispatch();
   const handleMenuClick = (id: number, path?: string) => {
     if (id === 9) {
       dispatch(logout());
@@ -148,7 +154,11 @@ const SideBar: React.FC<{ user?: User | null }> = ({ user }) => {
           className="object-cover w-16 h-16"
         />
 
-        {user && <p className="text-lg text-gray-100">{user.email}</p>}
+        {loadedUser ? (
+          <p className="text-lg text-gray-100">{loadedUser?.email}</p>
+        ) : (
+          <p>Loading...</p>
+        )}
       </div>
       <div className="px-6 py-2">
         <h2 className="text-lg font-semibold mb-3 text-white">Menu</h2>

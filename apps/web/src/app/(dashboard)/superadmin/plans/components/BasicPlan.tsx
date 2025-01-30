@@ -33,7 +33,9 @@ const BasicPlan: React.FC<BasicPlanProps> = ({
 }) => {
   const data = approvedData.filter((d) => d.planName === "Basic Plan");
   const [filterData, setFilterData] = useState<InvestmentJoinedData[]>(data);
-  const [selectedPlan, setSelectedPlan] = useState<InvestmentJoinedData | null>(null);
+  const [selectedPlan, setSelectedPlan] = useState<InvestmentJoinedData | null>(
+    null
+  );
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   // const handleEdit = (id: number) => {
@@ -60,14 +62,20 @@ const BasicPlan: React.FC<BasicPlanProps> = ({
         console.log("Delete successful:", response.data);
         toast.success("Plan Data deleted successfully!");
 
-        setFilterData((prevData) => prevData.filter((user) => user.userId !== id));
-        setApprovedData((prevData) => prevData.filter((user) => user.userId !== id));
+        setFilterData((prevData) =>
+          prevData.filter((user) => user.userId !== id)
+        );
+        setApprovedData((prevData) =>
+          prevData.filter((user) => user.userId !== id)
+        );
       })
       .catch((error) => {
         console.error("Delete failed:", error);
         toast.error("Failed to delete user.");
       });
   };
+
+  console.log(filterData);
 
   return (
     <>
@@ -124,15 +132,12 @@ const BasicPlan: React.FC<BasicPlanProps> = ({
                       </span>
                     </td>
                     <td className="px-8 py-6 text-[#64748B]">
-                    {item?.createdAt
-                        ? new Date(item.createdAt).toLocaleDateString(
-                            "en-US",
-                            {
-                              month: "short",
-                              day: "numeric",
-                              year: "numeric",
-                            }
-                          )
+                      {item?.createdAt
+                        ? new Date(item.createdAt).toLocaleDateString("en-US", {
+                            month: "short",
+                            day: "numeric",
+                            year: "numeric",
+                          })
                         : "N/A"}
                     </td>
                     <td className="px-8 py-6 flex gap-3">

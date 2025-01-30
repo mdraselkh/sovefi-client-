@@ -22,6 +22,7 @@ import {
 } from "@/components/ui/pagination";
 import { Modal } from "@/components/ui/Modal";
 import ViewUserModal from "./ViewUserModel";
+import LoadingSpinner from "@/app/(dashboard)/components/LoadingSpinner";
 
 interface Users {
   id: number;
@@ -35,23 +36,48 @@ interface Users {
   verifiedAt?: string;
 }
 
-const Borrower = () => {
+const Borrower = ({
+  searchData,
+  filterData,
+}: {
+  searchData: string;
+  filterData: string | null;
+}) => {
   const [borrower, setBorrowerData] = useState<Users[]>([]);
     const [selectedUser, setSelectedUser] = useState<Users | null>(null);
     const [isModalOpen, setIsModalOpen] = useState(false);
 
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
+    const [loading, setLoading] = useState(true);
+  
   // const [totalCount, setTotalCount] = useState(1);
   const limit = 10;
 
   useEffect(() => {
     fetchAllBorrower(currentPage);
-  }, [currentPage]);
+  }, [currentPage,searchData,filterData]);
 
   const fetchAllBorrower = async (page:number) => {
     try {
-      axiosInstance.get(`/admin/user?page=${page}&limit=${limit}`).then((response: AxiosResponse) => {
+      setLoading(true);
+
+      const params: Record<string, string> = {
+        page: String(page),
+        limit: String(limit),
+      };
+
+      if (filterData) {
+        params.date = filterData;
+      }
+
+      if (searchData) {
+        params.search = searchData;
+      }
+
+      const queryString = new URLSearchParams(params).toString();
+
+      axiosInstance.get(`/admin/user?${queryString}`).then((response: AxiosResponse) => {
         console.log("Response:", response.data);
         const { totalPages, currentPage, users } = response.data.data;
 
@@ -81,6 +107,8 @@ const Borrower = () => {
       } else {
         console.error("Unexpected error:", error);
       }
+    }finally{
+      setLoading(false);
     }
   };
 
@@ -129,6 +157,11 @@ const Borrower = () => {
         toast.error("Failed to delete user.");
       });
   };
+
+  if(loading){
+    return <LoadingSpinner/>;
+
+  }
 
   return (
     <>

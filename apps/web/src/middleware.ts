@@ -32,8 +32,8 @@ export async function middleware(request: NextRequest) {
       return NextResponse.next();
     }
   
-    console.log("Redirecting to /sign-in: Role mismatch");
-    return NextResponse.redirect(new URL("/sign-in", request.url));
+    console.log("Redirecting to /access-denied: Role mismatch");
+    return NextResponse.redirect(new URL("/access-denied", request.url));
   }
   
 

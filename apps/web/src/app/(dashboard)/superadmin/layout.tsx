@@ -3,40 +3,37 @@ import { Settings } from "lucide-react";
 import DashboardNavbar from "./components/DashboardNavbar";
 import SideBar from "./components/SideBar";
 import { useSelector } from "react-redux";
-import { toast } from "sonner";
 import { RootState } from "@/redux/store";
-import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
 
 export default function DashboardLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const router = useRouter();
+  // const router = useRouter();
   const user = useSelector((state: RootState) => state.user.user);
-  const isAuthenticated = useSelector(
-    (state: RootState) => state.user.isAuthenticated
-  );
+  // const isAuthenticated = useSelector(
+  //   (state: RootState) => state.user.isAuthenticated
+  // );
 
-  const [loading, setLoading] = useState(true);
+  // const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    if (!isAuthenticated || user?.role !== "SUPERADMIN") {
-      router.push("/sign-in");
-      toast.error("You do not have permission to access this page");
-    } else {
-      setLoading(false);
-    }
-  }, [isAuthenticated, user?.role, router]);
+  // useEffect(() => {
+  //   if (!isAuthenticated || user?.role !== "SUPERADMIN") {
+  //     router.push("/sign-in");
+  //     toast.error("You do not have permission to access this page");
+  //   } else {
+  //     setLoading(false);
+  //   }
+  // }, [isAuthenticated, user?.role, router]);
 
-  if (loading) {
-    return (
-      <div className="flex justify-center items-center h-screen">
-        <div className="spinner">Loading...</div>
-      </div>
-    );
-  }
+  // if (loading) {
+  //   return (
+  //     <div className="flex justify-center items-center h-screen">
+  //       <div className="spinner">Loading...</div>
+  //     </div>
+  //   );
+  // }
 
   return (
     <div className="flex h-screen bg-gray-100">
