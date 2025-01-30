@@ -102,18 +102,29 @@ export class AdminService {
     }
   }
 
-  async allUser(page: number = 1, limit: number = 10, userId: number) {
+  async allUser(
+    page: number = 1,
+    limit: number = 10,
+    userId: number,
+    search: string,
+  ) {
     try {
       const skip = (page - 1) * limit;
       const [users, totalCount] = await Promise.all([
         this.prisma.user.findMany({
           skip,
-          where: { id: { not: userId } },
+          where: {
+            id: { not: userId },
+            fullName: { contains: search, mode: 'insensitive' },
+          },
           take: limit,
           orderBy: { createdAt: 'desc' },
         }),
         this.prisma.user.count({
-          where: { id: { not: userId } },
+          where: {
+            id: { not: userId },
+            fullName: { contains: search, mode: 'insensitive' },
+          },
         }), // Total count for pagination metadata
       ]);
 
@@ -149,6 +160,7 @@ export class AdminService {
     limit: number = 10,
     planName?: string,
     status?: status,
+    search?: string,
   ) {
     try {
       const skip = (page - 1) * limit;
@@ -158,6 +170,10 @@ export class AdminService {
           where: {
             planName: planName ? planName : undefined,
             status: status ? status : undefined,
+            fullName: {
+              contains: search ? search : undefined,
+              mode: 'insensitive',
+            },
           },
           take: limit,
 
@@ -167,6 +183,10 @@ export class AdminService {
           where: {
             planName: planName ? planName : undefined,
             status: status ? status : undefined,
+            fullName: {
+              contains: search ? search : undefined,
+              mode: 'insensitive',
+            },
           },
         }), // Total count for pagination metadata
       ]);
