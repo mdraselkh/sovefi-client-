@@ -108,7 +108,9 @@ export class LenderService {
           where: {
             userId,
             createdAt: { gte: startDate, lte: endDate },
-            term: { contains: search, mode: 'insensitive' },
+            personalInfo: {
+              fullName: { contains: search, mode: 'insensitive' },
+            },
           },
           include: {
             personalInfo: true,
@@ -119,7 +121,9 @@ export class LenderService {
           where: {
             userId,
             createdAt: { gte: startDate, lte: endDate },
-            term: { contains: search, mode: 'insensitive' },
+            personalInfo: {
+              fullName: { contains: search, mode: 'insensitive' },
+            },
           },
         }),
       ]);
