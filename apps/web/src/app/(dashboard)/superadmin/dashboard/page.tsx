@@ -6,6 +6,7 @@ import VisitorsAnalyticsChart from "./components/VisitorAnalyticsChart";
 import ProfitChart from "./components/ProfitChart";
 import axiosInstance from "@/lib/axiosInstance";
 import axios, { AxiosResponse } from "axios";
+import LoadingSpinner from "../../components/LoadingSpinner";
 
 const Dashboard = () => {
   const [totalCount, setTotalCount] = useState(0);
@@ -19,10 +20,13 @@ const Dashboard = () => {
   const [totalVisits, setTotalVisits] = useState(0);
   const [totalInvestor, setTotalInvestor] = useState(0);
   const [totalBorrower, setTotalBorrower] = useState(0);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const fetchStats = () => {
-      axiosInstance
+      try{
+        setLoading(true);
+        axiosInstance
         .get("/admin/device")
         .then((deviceResponse) => {
           if (deviceResponse.data.success) {
@@ -39,6 +43,12 @@ const Dashboard = () => {
           }
         })
         .catch((error) => console.error("Error fetching total visits:", error));
+      }catch(error){
+        console.error("Error fetching stats:", error);
+      }finally{
+        setLoading(false);
+      }
+      
     };
 
     fetchStats();
@@ -53,26 +63,35 @@ const Dashboard = () => {
   }, [currentPage]);
 
   const fetchInvestor = async (page: number) => {
+    setLoading(true);
     axiosInstance
       .get(`/admin/invester?page=${page}&limit=${limit}`)
       .then((response) => {
         const { totalCount } = response.data.data;
         setTotalInvestor(totalCount);
       })
-      .catch((error) => console.error("Error fetching total investor:", error));
+      .catch((error) => console.error("Error fetching total investor:", error))
+      .finally(()=>{
+        setLoading(false);
+      });
   };
   const fetchBorrower = async (page: number) => {
+    setLoading(true);
     axiosInstance
       .get(`/admin/loan?page=${page}&limit=${limit}`)
       .then((response) => {
         const { totalCount } = response.data.data;
         setTotalBorrower(totalCount);
       })
-      .catch((error) => console.error("Error fetching total borrower:", error));
+      .catch((error) => console.error("Error fetching total borrower:", error))
+      .finally(()=>{
+        setLoading(false);
+      });
   };
 
   const fetchAllUsers = async (page: number) => {
     try {
+      setLoading(true);
       axiosInstance
         .get(`/admin/user?page=${page}&limit=${limit}`)
         .then((response: AxiosResponse) => {
@@ -98,6 +117,8 @@ const Dashboard = () => {
       } else {
         console.error("Unexpected error:", error);
       }
+    }finally{
+      setLoading(false);
     }
   };
 
@@ -137,6 +158,10 @@ const Dashboard = () => {
   ];
 
   console.log(totalVisits, deviceData, totalBorrower);
+
+  if(loading){
+    return <LoadingSpinner/>
+  }
 
   return (
     <div className="px-2">

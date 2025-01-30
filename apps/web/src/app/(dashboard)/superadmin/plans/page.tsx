@@ -10,6 +10,17 @@ import axiosInstance from "@/lib/axiosInstance";
 import axios, { AxiosResponse } from "axios";
 import { toast } from "sonner";
 import { InvestmentJoinedData } from "@/types/planType";
+import LoadingSpinner from "../../components/LoadingSpinner";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import { Button } from "@/components/ui/button";
+import { Calendar1Icon } from "lucide-react";
+import { Calendar } from "@/components/ui/calendar";
+import { format } from "date-fns";
+import { cn } from "@/lib/utils";
 
 const Page = () => {
   const [activeTab, setActiveTab] = useState<string>("basic");
@@ -19,15 +30,52 @@ const Page = () => {
   const [totalPages, setTotalPages] = useState(1);
   // const [totalCount, setTotalCount] = useState(1);
   const limit = 10;
+  const [loading, setLoading] = useState(true);
+
+  const [searchData, setSearchData] = useState<string>("");
+  const [filterData, setFilterData] = useState<string | null>(null);
+
+  const [date, setDate] = React.useState<Date>();
+
+  const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setSearchData(e.target.value);
+  };
+
+  const handleDateFilter = (selectedDate: Date | undefined) => {
+    if (selectedDate) {
+      setDate(selectedDate);
+      setFilterData(format(selectedDate, "yyyy-MM-dd"));
+    } else {
+      setDate(undefined);
+      setFilterData(null);
+    }
+  };
 
   useEffect(() => {
     fetchApprovedInvesment(currentPage);
-  }, [currentPage]);
+  }, [currentPage,searchData,filterData]);
 
   const fetchApprovedInvesment = async (page: number) => {
     try {
+      setLoading(true);
+
+      const params: Record<string, string> = {
+        page: String(page),
+        limit: String(limit),
+      };
+
+      if (filterData) {
+        params.date = filterData;
+      }
+
+      if (searchData) {
+        params.search = searchData;
+      }
+
+      const queryString = new URLSearchParams(params).toString();
+
       axiosInstance
-        .get(`/admin/invester?page=${page}&limit=${limit}`)
+        .get(`/admin/invester?${queryString}`)
         .then((response: AxiosResponse) => {
           console.log("Response:", response.data);
           const { totalPages, currentPage, invester } = response.data.data;
@@ -62,10 +110,16 @@ const Page = () => {
       } else {
         console.error("Unexpected error:", error);
       }
+    } finally {
+      setLoading(false);
     }
   };
 
   console.log(approvedData);
+
+  if (loading) {
+    return <LoadingSpinner />;
+  }
 
   return (
     <div className="bg-white py-10 px-10 rounded-xl">
@@ -127,12 +181,34 @@ const Page = () => {
               type="text"
               placeholder="Search"
               className="bg-transparent focus:outline-none text-black"
+              value={searchData}
+              onChange={handleSearch}
             />
           </div>
 
-          <div className="flex items-center gap-3 px-3 py-2 border rounded-md">
-            <Image src="/filter.svg" alt="filter icon" width={20} height={20} />
-            <button className=" text-[#64748B]">Filters</button>
+          <div className="flex flex-col items-start gap-3 ">
+            <Popover>
+              <PopoverTrigger asChild>
+                <Button
+                  variant={"outline"}
+                  className={cn(
+                    "w-[240px] justify-start text-left font-normal",
+                    !date && "text-muted-foreground"
+                  )}
+                >
+                  <Calendar1Icon />
+                  {date ? format(date, "PPP") : <span>Filter By Date</span>}
+                </Button>
+              </PopoverTrigger>
+              <PopoverContent className="w-auto p-0" align="start">
+                <Calendar
+                  mode="single"
+                  selected={date}
+                  onSelect={handleDateFilter}
+                  initialFocus
+                />
+              </PopoverContent>
+            </Popover>
           </div>
 
           {/* <div className="flex items-center gap-3 px-3 py-2 border rounded-md">

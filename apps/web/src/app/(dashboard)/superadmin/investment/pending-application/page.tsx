@@ -22,6 +22,7 @@ import {
 } from "@/components/ui/pagination";
 import { Modal } from "@/components/ui/Modal";
 import ViewInvestmentModal from "../components/ViewInvestmentModel";
+import LoadingSpinner from "@/app/(dashboard)/components/LoadingSpinner";
 
 interface PendingData {
   id: number;
@@ -48,6 +49,8 @@ const Page = () => {
   const [totalPages, setTotalPages] = useState(1);
   // const [totalCount, setTotalCount] = useState(1);
   const limit = 10;
+    const [loading, setLoading] = useState(true);
+  
 
   useEffect(() => {
     fetchPendingInvesment(currentPage);
@@ -55,6 +58,7 @@ const Page = () => {
 
   const fetchPendingInvesment = async (page: number) => {
     try {
+      setLoading(true);
       axiosInstance
         .get(`/admin/invester?page=${page}&limit=${limit}`)
         .then((response: AxiosResponse) => {
@@ -89,6 +93,8 @@ const Page = () => {
       } else {
         console.error("Unexpected error:", error);
       }
+    } finally{
+      setLoading(false);
     }
   };
 
@@ -139,6 +145,10 @@ const Page = () => {
         toast.error("Failed to delete user.");
       });
   };
+
+  if(loading){
+    return <LoadingSpinner/>;
+  }
 
   return (
     <>

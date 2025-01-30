@@ -6,6 +6,7 @@ import {
 } from '@nestjs/common';
 import { CreateInvestorDto } from './dto/createInvester.dto';
 import { UpdateInvesterDto } from './dto/updateInvester.dto';
+import { status } from '@prisma/client';
 
 @Injectable()
 export class InvesterService {
@@ -49,18 +50,47 @@ export class InvesterService {
     }
   }
 
-  async findAll(page: number = 1, limit: number = 10, userId: number) {
+  async findAll(
+    page: number = 1,
+    limit: number = 10,
+    userId: number,
+    status?: status,
+    search?: string,
+    date?: string,
+  ) {
     try {
-      console.log(page, limit);
+      let startDate: Date | undefined;
+      let endDate: Date | undefined;
+      if (date) {
+        startDate = new Date(date);
+        endDate = new Date(date);
+        endDate.setDate(endDate.getDate() + 1);
+      }
       const skip = (page - 1) * limit;
       const investers = await this.Prisma.invester.findMany({
         skip,
-        where: { userId },
+        where: {
+          userId,
+          status: status || undefined,
+          fullName: { contains: search, mode: 'insensitive' },
+          createdAt: {
+            gte: startDate,
+            lte: endDate,
+          },
+        },
         take: limit,
         orderBy: { createdAt: 'desc' },
       });
       const totalCount = await this.Prisma.invester.count({
-        where: { userId },
+        where: {
+          userId,
+          status: status || undefined,
+          fullName: { contains: search, mode: 'insensitive' },
+          createdAt: {
+            gte: startDate,
+            lte: endDate,
+          },
+        },
       });
 
       return {
@@ -71,7 +101,7 @@ export class InvesterService {
       };
     } catch (error) {
       throw new BadRequestException(
-        error?.meta?.cause || error?.message || 'Failed to update invester',
+        error?.meta?.cause || error?.message || 'Failed to get all invester',
       );
     }
   }

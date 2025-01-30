@@ -76,7 +76,13 @@ export class LenderService {
     }
   }
 
-  async findAll(userId: number, page: number = 1, limit: number = 100) {
+  async findAll(
+    userId: number,
+    page: number = 1,
+    limit: number = 100,
+    search?: string,
+    date?: string,
+  ) {
     try {
       // Validate and sanitize pagination inputs
       page = isNaN(page) || page < 1 ? 1 : page; // Ensure page is at least 1
@@ -84,18 +90,41 @@ export class LenderService {
 
       const skip = (page - 1) * limit;
 
+      let startDate: Date | undefined;
+      let endDate: Date | undefined;
+
+      if (date) {
+        startDate = new Date(date);
+        endDate = new Date(date);
+        endDate.setDate(endDate.getDate() + 1);
+      }
+
       const [loans, totalItems] = await Promise.all([
         this.prisma.loan.findMany({
           skip,
           take: limit,
           orderBy: { createdAt: 'desc' },
-          where: { userId },
+          where: {
+            userId,
+            createdAt: { gte: startDate, lte: endDate },
+            personalInfo: {
+              fullName: { contains: search, mode: 'insensitive' },
+            },
+          },
           include: {
             personalInfo: true,
             securityInfo: true,
           },
         }),
-        this.prisma.loan.count({ where: { userId } }),
+        this.prisma.loan.count({
+          where: {
+            userId,
+            createdAt: { gte: startDate, lte: endDate },
+            personalInfo: {
+              fullName: { contains: search, mode: 'insensitive' },
+            },
+          },
+        }),
       ]);
 
       return {

@@ -15,10 +15,21 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/components/ui/pagination";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import { Button } from "@/components/ui/button";
+import { Calendar1Icon } from "lucide-react";
+import { Calendar } from "@/components/ui/calendar";
+import { format } from "date-fns";
+import { cn } from "@/lib/utils";
 
 import { Modal } from "@/components/ui/Modal";
 import ViewModal from "./components/ViewModal";
 import EditLoanModal from "../components/EditLoanModal";
+import LoadingSpinner from "@/app/(dashboard)/components/LoadingSpinner";
 
 interface Loan {
   id: number;
@@ -76,6 +87,11 @@ const Page = () => {
     (state: RootState) => state.user.isAuthenticated
   );
 
+  const [searchData, setSearchData] = useState<string>("");
+  const [filterData, setFilterData] = useState<string | null>(null);
+
+  const [date, setDate] = React.useState<Date>();
+
   console.log(isAuthenticated, user);
   const [approvedLoanData, setApprovedLoanData] = useState<{
     loans: Loan[];
@@ -96,15 +112,47 @@ const Page = () => {
     null
   );
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+  const [loading, setLoading] = useState(true);
+
+  const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setSearchData(e.target.value);
+  };
+
+  const handleDateFilter = (selectedDate: Date | undefined) => {
+    if (selectedDate) {
+      setDate(selectedDate);
+      setFilterData(format(selectedDate, "yyyy-MM-dd"));
+    } else {
+      setDate(undefined);
+      setFilterData(null);
+    }
+  };
 
   useEffect(() => {
-    fetchPendingLoan(currentPage);
-  }, [currentPage]);
+    fetchApprovedLoan(currentPage);
+  }, [currentPage,searchData,filterData]);
 
-  const fetchPendingLoan = async (page: number) => {
+  const fetchApprovedLoan = async (page: number) => {
     try {
+      setLoading(true);
+
+      const params: Record<string, string> = {
+        page: String(page),
+        limit: String(limit),
+      };
+
+      if (filterData) {
+        params.date = filterData;
+      }
+
+      if (searchData) {
+        params.search = searchData;
+      }
+
+      const queryString = new URLSearchParams(params).toString();
+
       axiosInstance
-        .get(`/loans?page=${page}&limit=${limit}`)
+        .get(`/loans?${queryString}`)
         .then((response: AxiosResponse) => {
           console.log("Response:", response.data);
           const data = response.data.data;
@@ -138,6 +186,8 @@ const Page = () => {
       } else {
         console.error("Unexpected error:", error);
       }
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -192,6 +242,9 @@ const Page = () => {
       toast.error("Failed to delete loan.");
     }
   };
+  if (loading) {
+    return <LoadingSpinner />;
+  }
 
   return (
     <>
@@ -201,19 +254,47 @@ const Page = () => {
         </h1>
         <div className="flex items-end w-full justify-end">
           <div className="flex items-center justify-between gap-3">
-            <div className="flex items-start gap-3 px-2 py-2 border rounded-md">
-              <Image src="/search.png" alt="icon" width={20} height={20} />
+            <div className="flex items-center gap-3 px-3 py-3 border rounded-md">
+              <Image
+                src="/search.png"
+                alt="search icon"
+                width={20}
+                height={20}
+              />
               <input
                 id="search"
                 name="search"
                 type="text"
                 placeholder="Search"
-                className="bg-transparent focus:outline-none"
+                className="bg-transparent focus:outline-none text-black"
+                value={searchData}
+                onChange={handleSearch}
               />
             </div>
-            <div className="flex gap-3 px-2 py-2 border rounded-md">
-              <Image src="/filter.svg" alt="icon" width={20} height={20} />
-              <button className="text-[#64748B]">Filters</button>
+
+            <div className="flex flex-col items-start gap-3 ">
+              <Popover>
+                <PopoverTrigger asChild>
+                  <Button
+                    variant={"outline"}
+                    className={cn(
+                      "w-[240px] justify-start text-left font-normal",
+                      !date && "text-muted-foreground"
+                    )}
+                  >
+                    <Calendar1Icon />
+                    {date ? format(date, "PPP") : <span>Filter By Date</span>}
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent className="w-auto p-0" align="start">
+                  <Calendar
+                    mode="single"
+                    selected={date}
+                    onSelect={handleDateFilter}
+                    initialFocus
+                  />
+                </PopoverContent>
+              </Popover>
             </div>
           </div>
         </div>
@@ -305,6 +386,7 @@ const Page = () => {
               </tbody>
             </table>
           </div>
+
           <Pagination>
             <PaginationContent className="mt-8">
               <PaginationItem>

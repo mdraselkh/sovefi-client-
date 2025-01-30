@@ -22,6 +22,7 @@ import {
 } from "@/components/ui/pagination";
 import { Modal } from "@/components/ui/Modal";
 import ViewUserModal from "./ViewUserModel";
+import LoadingSpinner from "@/app/(dashboard)/components/LoadingSpinner";
 
 interface Users {
   id: number;
@@ -35,10 +36,17 @@ interface Users {
   verifiedAt?: string;
 }
 
-const Lender = () => {
+const Lender = ({
+  searchData,
+  filterData,
+}: {
+  searchData: string;
+  filterData: string | null;
+}) => {
   const [lender, setLenderData] = useState<Users[]>([]);
   const [selectedUser, setSelectedUser] = useState<Users | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
@@ -47,12 +55,28 @@ const Lender = () => {
 
   useEffect(() => {
     fetchAllLender(currentPage);
-  }, [currentPage]);
+  }, [currentPage,searchData,filterData]);
 
   const fetchAllLender = async (page: number) => {
     try {
+      setLoading(true);
+      const params: Record<string, string> = {
+        page: String(page),
+        limit: String(limit),
+      };
+
+      if (filterData) {
+        params.date = filterData;
+      }
+
+      if (searchData) {
+        params.search = searchData;
+      }
+
+      const queryString = new URLSearchParams(params).toString();
+
       axiosInstance
-        .get(`/admin/user?page=${page}&limit=${limit}`)
+        .get(`/admin/user?${queryString}`)
         .then((response: AxiosResponse) => {
           console.log("Response:", response.data);
           const { totalPages, currentPage, users } = response.data.data;
@@ -83,6 +107,8 @@ const Lender = () => {
       } else {
         console.error("Unexpected error:", error);
       }
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -131,6 +157,10 @@ const Lender = () => {
       });
   };
 
+  if (loading) {
+    return <LoadingSpinner />;
+  }
+
   return (
     <>
       <div>
@@ -178,7 +208,7 @@ const Lender = () => {
                       </span>
                     </td>
                     <td className="px-8 py-6 text-[#64748B]">
-                    {item.lastActive
+                      {item.lastActive
                         ? new Date(item.lastActive).toLocaleString("en-US", {
                             month: "short",
                             day: "numeric",
@@ -191,11 +221,14 @@ const Lender = () => {
                     </td>
                     <td className="px-8 py-6 text-[#64748B]">
                       {item?.verifiedAt
-                        ? new Date(item.verifiedAt).toLocaleDateString("en-US", {
-                            month: "short",
-                            day: "numeric",
-                            year: "numeric",
-                          })
+                        ? new Date(item.verifiedAt).toLocaleDateString(
+                            "en-US",
+                            {
+                              month: "short",
+                              day: "numeric",
+                              year: "numeric",
+                            }
+                          )
                         : "N/A"}
                     </td>
                     <td className="px-4 py-6 flex gap-3 ">

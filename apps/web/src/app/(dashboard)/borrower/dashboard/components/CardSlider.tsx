@@ -36,7 +36,7 @@ const CardSlider = () => {
           <ChevronLeft />
         </button>
         <div className="w-96 h-56 rounded-2xl overflow-hidden">
-          <Image width={384} height={224} src={cards[currentIndex].image} alt="Card" className="w-full h-full object-cover" />
+          <Image src={cards[currentIndex].image} alt="Card" width={384} height={224} className="w-full h-full object-cover" />
         </div>
         <button  onClick={nextCard} className="absolute right-16 p-5">
           <ChevronRight />
