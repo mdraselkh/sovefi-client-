@@ -63,9 +63,9 @@ const AllUsers = ({
     try {
       setLoading(true);
 
-      const params: any = {
-        page,
-        limit,
+      const params: Record<string, string> = {
+        page: String(page),
+        limit: String(limit),
       };
 
       if (filterData) {

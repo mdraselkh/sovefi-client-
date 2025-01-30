@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import AllUsers from "./components/AllUsers";
 import Lender from "./components/Lender";
 import Borrower from "./components/Borrower";

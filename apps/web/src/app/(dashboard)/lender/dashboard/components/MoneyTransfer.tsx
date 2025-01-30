@@ -13,6 +13,8 @@ const MoneyTransfer = () => {
   const [receiverMethod, setReceiverMethod] = useState("cash-pickup");
   const [paymentMethod, setPaymentMethod] = useState("pay-online");
 
+  console.log(country);
+
   return (
     <div className="w-[420px] h-[545px] p-6 bg-white shadow-lg rounded-xl border">
       <h2 className="text-center text-lg font-bold">Send money online</h2>
