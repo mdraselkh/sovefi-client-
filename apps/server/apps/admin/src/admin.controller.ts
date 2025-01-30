@@ -32,6 +32,12 @@ export class AdminController {
     );
   }
 
+  @Get('/loancount')
+  loanCount(@Query() query) {
+    const { date } = query;
+    return this.adminService.loanCount(date);
+  }
+
   @Put('/loanstatus/:loanId')
   statusUpdate(
     @Req() req,
@@ -58,8 +64,8 @@ export class AdminController {
   @Get('/user')
   allUser(@Query() query, @Req() req) {
     const userId = req.user.id;
-    const { page, limit, search } = query;
-    return this.adminService.allUser(+page, +limit, +userId, search);
+    const { page, limit, search, date } = query;
+    return this.adminService.allUser(+page, +limit, +userId, search, date);
   }
 
   @Delete('/user/:userId')
@@ -70,7 +76,7 @@ export class AdminController {
   @Get('/invester')
   findAllInvester(@Query() query) {
     // eslint-disable-next-line prefer-const
-    let { page, limit, planName, status, search } = query;
+    let { page, limit, planName, status, search, date } = query;
     page = page ? page : 1;
     limit = limit ? limit : 10;
     return this.adminService.allInvester(
@@ -79,6 +85,7 @@ export class AdminController {
       planName,
       status,
       search,
+      date,
     );
   }
 

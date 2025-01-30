@@ -29,6 +29,32 @@ export class AdminService {
     }
   }
 
+  async loanCount(date?: string) {
+    try {
+      let startDate: Date | undefined;
+      let endDate: Date | undefined;
+
+      if (date) {
+        startDate = new Date(date);
+        endDate = new Date(date);
+        endDate.setDate(endDate.getDate() + 1);
+      }
+      const count = await this.prisma.loan.count({
+        where: {
+          createdAt: {
+            gte: startDate,
+            lte: endDate,
+          },
+        },
+      });
+      return count;
+    } catch (error) {
+      throw new BadRequestException(
+        error?.meta?.cause || error?.message || 'Failed to count loans',
+      );
+    }
+  }
+
   async findAllLoanForAdmin(
     page: number = 1,
     limit: number = 10,
@@ -106,9 +132,19 @@ export class AdminService {
     page: number = 1,
     limit: number = 10,
     userId: number,
-    search: string,
+    search?: string,
+    date?: string,
   ) {
     try {
+      let startDate: Date | undefined;
+      let endDate: Date | undefined;
+
+      if (date) {
+        startDate = new Date(date);
+        endDate = new Date(date);
+        endDate.setDate(endDate.getDate() + 1);
+      }
+
       const skip = (page - 1) * limit;
       const [users, totalCount] = await Promise.all([
         this.prisma.user.findMany({
@@ -116,6 +152,10 @@ export class AdminService {
           where: {
             id: { not: userId },
             fullName: { contains: search, mode: 'insensitive' },
+            createdAt: {
+              gte: startDate,
+              lte: endDate,
+            },
           },
           take: limit,
           orderBy: { createdAt: 'desc' },
@@ -124,6 +164,10 @@ export class AdminService {
           where: {
             id: { not: userId },
             fullName: { contains: search, mode: 'insensitive' },
+            createdAt: {
+              gte: startDate,
+              lte: endDate,
+            },
           },
         }), // Total count for pagination metadata
       ]);
@@ -161,34 +205,56 @@ export class AdminService {
     planName?: string,
     status?: status,
     search?: string,
+    date?: string,
   ) {
     try {
       const skip = (page - 1) * limit;
+
+      let startDate: Date | undefined;
+      let endDate: Date | undefined;
+
+      if (date) {
+        startDate = new Date(date);
+        endDate = new Date(date);
+        endDate.setDate(endDate.getDate() + 1); // Set end of the day for the given date
+      }
+
       const [invester, totalCount] = await Promise.all([
         this.prisma.invester.findMany({
           skip,
           where: {
-            planName: planName ? planName : undefined,
-            status: status ? status : undefined,
-            fullName: {
-              contains: search ? search : undefined,
-              mode: 'insensitive',
+            planName: planName || undefined,
+            status: status || undefined,
+            fullName: search
+              ? {
+                  contains: search,
+                  mode: 'insensitive',
+                }
+              : undefined,
+            createdAt: {
+              gte: startDate, // Start of the day
+              lte: endDate, // End of the day
             },
           },
           take: limit,
-
           orderBy: { createdAt: 'desc' },
         }),
         this.prisma.invester.count({
           where: {
-            planName: planName ? planName : undefined,
-            status: status ? status : undefined,
-            fullName: {
-              contains: search ? search : undefined,
-              mode: 'insensitive',
+            planName: planName || undefined,
+            status: status || undefined,
+            fullName: search
+              ? {
+                  contains: search,
+                  mode: 'insensitive',
+                }
+              : undefined,
+            createdAt: {
+              gte: startDate,
+              lte: endDate,
             },
           },
-        }), // Total count for pagination metadata
+        }),
       ]);
 
       return {
