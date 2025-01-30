@@ -20,6 +20,7 @@ import { Modal } from "@/components/ui/Modal";
 import ViewModal from "../approved-loan/components/ViewModal";
 import EditLoanModal from "../components/EditLoanModal";
 import { LoanDetails } from "@/types/planType";
+import LoadingSpinner from "@/app/(dashboard)/components/LoadingSpinner";
 
 interface Loan {
   id: number;
@@ -32,8 +33,6 @@ interface Loan {
   status: string;
 }
 
-
-
 const Page = () => {
   const user = useSelector((state: RootState) => state.user.user);
   const isAuthenticated = useSelector(
@@ -44,6 +43,7 @@ const Page = () => {
   const [allLoanData, setAllLoanData] = useState<LoanDetails[]>([]);
 
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   console.log(isAuthenticated, user);
 
@@ -55,15 +55,14 @@ const Page = () => {
     totalPages: 1,
   });
 
-  const [selectedEditLoan, setSelectedEditLoan] = useState<LoanDetails | null>(null);
+  const [selectedEditLoan, setSelectedEditLoan] = useState<LoanDetails | null>(
+    null
+  );
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
-
-
 
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const limit = 10;
-  
 
   useEffect(() => {
     fetchPendingLoan(currentPage);
@@ -71,6 +70,7 @@ const Page = () => {
 
   const fetchPendingLoan = async (page: number) => {
     try {
+      setLoading(true);
       axiosInstance
         .get(`/loans?page=${page}&limit=${limit}`)
         .then((response: AxiosResponse) => {
@@ -107,6 +107,8 @@ const Page = () => {
       } else {
         console.error("Unexpected error:", error);
       }
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -129,16 +131,14 @@ const Page = () => {
     const loan = allLoanData.find((loan) => loan.id === id);
     if (loan) {
       setSelectedEditLoan(loan);
-      setIsEditModalOpen(true); 
+      setIsEditModalOpen(true);
     }
   };
 
   const handleCloseEditModal = () => {
     setIsEditModalOpen(false);
-    setSelectedEditLoan(null); 
+    setSelectedEditLoan(null);
   };
-
-
 
   const handleDelete = async (id: number) => {
     try {
@@ -165,6 +165,10 @@ const Page = () => {
       toast.error("Failed to delete loan.");
     }
   };
+
+  if (loading) {
+    return <LoadingSpinner />;
+  }
 
   return (
     <>
@@ -204,6 +208,7 @@ const Page = () => {
                   <th className="px-8 py-6 text-left">Action</th>
                 </tr>
               </thead>
+
               <tbody>
                 {Array.isArray(pendingLoanData.loans) &&
                 pendingLoanData.loans.length > 0 ? (
@@ -278,6 +283,7 @@ const Page = () => {
               </tbody>
             </table>
           </div>
+
           <Pagination>
             <PaginationContent className="mt-8">
               <PaginationItem>
@@ -334,7 +340,12 @@ const Page = () => {
         onClose={handleCloseEditModal}
         title="Update Loan Application"
       >
-        {selectedEditLoan && <EditLoanModal loan={selectedEditLoan} onClose={handleCloseEditModal} />}
+        {selectedEditLoan && (
+          <EditLoanModal
+            loan={selectedEditLoan}
+            onClose={handleCloseEditModal}
+          />
+        )}
       </Modal>
       <Modal
         isOpen={isModalOpen}

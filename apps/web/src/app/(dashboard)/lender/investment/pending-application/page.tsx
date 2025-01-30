@@ -1,13 +1,7 @@
 "use client";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+
 import axiosInstance from "@/lib/axiosInstance";
 import axios, { AxiosResponse } from "axios";
 import { toast } from "sonner";
@@ -22,6 +16,8 @@ import {
 } from "@/components/ui/pagination";
 import { Modal } from "@/components/ui/Modal";
 import ViewInvestmentModal from "../components/ViewInvestmentModel";
+import EditInvestModal from "../components/EditInvestModal";
+import LoadingSpinner from "@/app/(dashboard)/components/LoadingSpinner";
 
 interface PendingData {
   id: number;
@@ -41,11 +37,19 @@ interface PendingData {
 
 const Page = () => {
   const [pendingData, setPendingData] = useState<PendingData[]>([]);
-    const [selectedData, setSelectedData] = useState<PendingData | null>(null);
-    const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedData, setSelectedData] = useState<PendingData | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const [allInvestData, setAllInvestData] = useState<PendingData[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  const [selectedEditInvest, setSelectedEditInvest] =
+    useState<PendingData | null>(null);
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
 
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
+  console.log(totalPages);
   // const [totalCount, setTotalCount] = useState(1);
   const limit = 10;
 
@@ -55,14 +59,17 @@ const Page = () => {
 
   const fetchPendingInvesment = async (page: number) => {
     try {
+      setLoading(true);
       axiosInstance
         .get(`/invester?page=${page}&limit=${limit}`)
         .then((response: AxiosResponse) => {
           console.log("Response:", response.data);
           const { totalPages, currentPage, investers } = response.data.data;
           const investorPendingData = investers.filter(
-            (p: PendingData) => p.status === "Pending"
+            (p: { status: string }) => p.status === "Pending"
           );
+
+          setAllInvestData(investorPendingData);
 
           if (investorPendingData) {
             // setTotalCount(totalCount);
@@ -89,27 +96,22 @@ const Page = () => {
       } else {
         console.error("Unexpected error:", error);
       }
+    } finally {
+      setLoading(false);
     }
   };
 
-  const handleStatusChange = async (id: number, newStatus: string) => {
-    try {
-      axiosInstance
-        .put(`/invester/${id}`, { status: newStatus })
-        .then(() => {
-          // setPendingData((prevData) =>
-          //   prevData.map((user) =>
-          //     user.id === id ? { ...user, status: newStatus } : user
-          //   )
-          // );
-          setPendingData((prevData) =>
-            prevData.filter((user) => user.id !== id)
-          );
-          toast.success(`Status updated to ${newStatus}`);
-        });
-    } catch (error) {
-      console.error("Failed to update status.", error);
+  const handleEdit = (id: number) => {
+    const invest = allInvestData.find((item) => item.id === id);
+    if (invest) {
+      setSelectedEditInvest(invest);
+      setIsEditModalOpen(true);
     }
+  };
+
+  const handleCloseEditModal = () => {
+    setIsEditModalOpen(false);
+    setSelectedEditInvest(null);
   };
 
   const handleView = (id: number) => {
@@ -140,163 +142,174 @@ const Page = () => {
       });
   };
 
+  if (loading) {
+    return <LoadingSpinner />;
+  }
+
   return (
     <>
-    <div className=" bg-white py-10 px-10 rounded-xl ">
-      <h1 className="text-black text-xl font-semibold text-left">
-        Pending Application
-      </h1>
+      <div className=" bg-white py-10 px-10 rounded-xl ">
+        <h1 className="text-black text-xl font-semibold text-left">
+          Pending Application
+        </h1>
 
-      <div className="overflow-x-auto mt-10 border rounded-xl border-[#64748B]">
-        <table className="min-w-full table-auto ">
-          <thead>
-            <tr className="bg-white  shadow-md border-b border-gray-50 w-full text-[#64748B] text-lg ">
-              <th className="px-8 py-6 text-left">Name</th>
-              <th className="px-8 py-6 text-left">Address</th>
-              <th className="px-8 py-6 text-left">Contact</th>
+        <div className="overflow-x-auto mt-10 border rounded-xl border-[#64748B]">
+          <table className="min-w-full table-auto ">
+            <thead>
+              <tr className="bg-white  shadow-md border-b border-gray-50 w-full text-[#64748B] text-lg ">
+                <th className="px-8 py-6 text-left">Name</th>
+                <th className="px-8 py-6 text-left">Address</th>
+                <th className="px-8 py-6 text-left">Contact</th>
 
-              <th className="px-8 py-6 text-left">Status</th>
-              <th className="px-8 py-6 text-left">Action</th>
-            </tr>
-          </thead>
-          <tbody>
-            {pendingData.length > 0 ? (
-              pendingData.map((item) => (
-                <tr key={item.id} className="border-b">
-                  <td className="px-8 py-6">
-                    <div className="flex flex-col items-start gap-2">
-                      <p className="font-semibold text-[#020817]">
-                        {item.fullName}
-                      </p>
-                      <p className="text-[#64748B]">{item.email}</p>
-                    </div>
-                  </td>
-                  <td className="px-8 py-6">
-                    {item.city},{item.streetAddress}
-                  </td>
-                  <td className="px-8 py-6 text-[#020817] font-semibold">
-                    <p>{item.phone}</p>
-                  </td>
+                <th className="px-8 py-6 text-left">Status</th>
+                <th className="px-8 py-6 text-left">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {pendingData.length > 0 ? (
+                pendingData.map((item) => (
+                  <tr key={item.id} className="border-b">
+                    <td className="px-8 py-6">
+                      <div className="flex flex-col items-start gap-2">
+                        <p className="font-semibold text-[#020817]">
+                          {item.fullName}
+                        </p>
+                        <p className="text-[#64748B]">{item.email}</p>
+                      </div>
+                    </td>
+                    <td className="px-8 py-6">
+                      {item.city},{item.streetAddress}
+                    </td>
+                    <td className="px-8 py-6 text-[#020817] font-semibold">
+                      <p>{item.phone}</p>
+                    </td>
 
-                  <td className="px-8 py-6">
-                    <span
-                      className={`px-4 py-1 font-semibold rounded-r-full rounded-l-full ${
-                        item.status === "Approved"
-                          ? "bg-[#DBEFE2] text-[#26AF4A]"
-                          : item.status === "Pending"
-                            ? "bg-[#FEF3C7] text-[#D97706]"
-                            : item.status === "Rejected"
-                              ? "bg-[#FEE2E2] text-[#DC2626]"
-                              : "bg-gray-200 text-gray-700"
-                      }`}
-                    >
-                      {item.status}
-                    </span>
-                  </td>
-                  <td className="px-8 py-6 flex gap-3">
-                    {/* <button onClick={() => handleEdit(item.id)}>
-                      <Image src="/edit.svg" alt="edit" width={20} height={20} />
-                    </button> */}
-                    <Select
-                      value={item.status}
-                      onValueChange={(value: string) =>
-                        handleStatusChange(item.id, value)
-                      }
-                    >
-                      <SelectTrigger className="w-28 text-sm font-semibold bg-transparent border-none shadow-none focus:outline-none focus:border-none focus:ring-0">
-                        <SelectValue>{item.status}</SelectValue>
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="Approved">Approved</SelectItem>
-                        <SelectItem value="Pending">Pending</SelectItem>
-                        <SelectItem value="Rejected">Rejected</SelectItem>
-                      </SelectContent>
-                    </Select>
-                    <button onClick={() => handleView(item.id)}>
-                      <Image
-                        src="/view.svg"
-                        alt="edit"
-                        width={20}
-                        height={20}
-                      />
-                    </button>
-                    <button onClick={() => handleDelete(item.id)}>
-                      <Image
-                        src="/delete.svg"
-                        alt="edit"
-                        width={20}
-                        height={20}
-                      />
-                    </button>
+                    <td className="px-8 py-6">
+                      <span
+                        className={`px-4 py-1 font-semibold rounded-r-full rounded-l-full ${
+                          item.status === "Approved"
+                            ? "bg-[#DBEFE2] text-[#26AF4A]"
+                            : item.status === "Pending"
+                              ? "bg-[#FEF3C7] text-[#D97706]"
+                              : item.status === "Rejected"
+                                ? "bg-[#FEE2E2] text-[#DC2626]"
+                                : "bg-gray-200 text-gray-700"
+                        }`}
+                      >
+                        {item.status}
+                      </span>
+                    </td>
+                    <td className="px-8 py-10 flex gap-3">
+                      <button onClick={() => handleEdit(item.id)}>
+                        <Image
+                          src="/edit.svg"
+                          alt="edit"
+                          width={20}
+                          height={20}
+                        />
+                      </button>
+
+                      <button onClick={() => handleView(item.id)}>
+                        <Image
+                          src="/view.svg"
+                          alt="edit"
+                          width={20}
+                          height={20}
+                        />
+                      </button>
+                      <button onClick={() => handleDelete(item.id)}>
+                        <Image
+                          src="/delete.svg"
+                          alt="edit"
+                          width={20}
+                          height={20}
+                        />
+                      </button>
+                    </td>
+                  </tr>
+                ))
+              ) : (
+                <tr>
+                  <td colSpan={6} className="py-10 text-center text-gray-500">
+                    No pending invesment found.
                   </td>
                 </tr>
-              ))
-            ) : (
-              <tr>
-                <td colSpan={6} className="py-10 text-center text-gray-500">
-                  No pending invesment found.
-                </td>
-              </tr>
-            )}
-          </tbody>
-        </table>
-      </div>
-      {/* <Pagination>
-        <PaginationContent className="mt-8">
-          <PaginationItem>
+              )}
+            </tbody>
+          </table>
+        </div>
+        <Pagination>
+          <PaginationContent className="mt-8">
             <PaginationItem>
-              <PaginationPrevious
+              <PaginationItem>
+                <PaginationPrevious
+                  href="#"
+                  className={`${
+                    currentPage === 1 ? "pointer-events-none opacity-50" : ""
+                  }`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    if (currentPage > 1) {
+                      setCurrentPage((prev) => prev - 1);
+                    }
+                  }}
+                />
+              </PaginationItem>
+            </PaginationItem>
+
+            {[...Array(totalPages)].map((_, index) => (
+              <PaginationItem key={index}>
+                <PaginationLink
+                  href="#"
+                  isActive={currentPage === index + 1}
+                  onClick={() => setCurrentPage(index + 1)}
+                >
+                  {index + 1}
+                </PaginationLink>
+              </PaginationItem>
+            ))}
+
+            {totalPages > 5 && <PaginationEllipsis />}
+
+            <PaginationItem>
+              <PaginationNext
                 href="#"
                 className={`${
-                  currentPage === 1 ? "pointer-events-none opacity-50" : ""
+                  currentPage === totalPages
+                    ? "pointer-events-none opacity-50"
+                    : ""
                 }`}
                 onClick={(e) => {
                   e.preventDefault();
-                  if (currentPage > 1) {
-                    setCurrentPage((prev) => prev - 1);
+                  if (currentPage < totalPages) {
+                    setCurrentPage((prev) => prev + 1);
                   }
                 }}
               />
             </PaginationItem>
-          </PaginationItem>
-
-          {[...Array(totalPages)].map((_, index) => (
-            <PaginationItem key={index}>
-              <PaginationLink
-                href="#"
-                isActive={currentPage === index + 1}
-                onClick={() => setCurrentPage(index + 1)}
-              >
-                {index + 1}
-              </PaginationLink>
-            </PaginationItem>
-          ))}
-
-          {totalPages > 5 && <PaginationEllipsis />}
-
-          <PaginationItem>
-            <PaginationNext
-              href="#"
-              className={`${
-                currentPage === totalPages
-                  ? "pointer-events-none opacity-50"
-                  : ""
-              }`}
-              onClick={(e) => {
-                e.preventDefault();
-                if (currentPage < totalPages) {
-                  setCurrentPage((prev) => prev + 1);
-                }
-              }}
-            />
-          </PaginationItem>
-        </PaginationContent>
-      </Pagination> */}
-    </div>
-    <Modal isOpen={isModalOpen} onClose={handleCloseModal} title="Investment Info">
-    {selectedData && <ViewInvestmentModal selectedData={selectedData} />}
-  </Modal>
-</>
+          </PaginationContent>
+        </Pagination>
+      </div>
+      <Modal
+        isOpen={isEditModalOpen}
+        onClose={handleCloseEditModal}
+        title="Update Lending Community Form Application"
+      >
+        {selectedEditInvest && (
+          <EditInvestModal
+            invest={selectedEditInvest}
+            onClose={handleCloseEditModal}
+          />
+        )}
+      </Modal>
+      <Modal
+        isOpen={isModalOpen}
+        onClose={handleCloseModal}
+        title="Investment Info"
+      >
+        {selectedData && <ViewInvestmentModal selectedData={selectedData} />}
+      </Modal>
+    </>
   );
 };
 

@@ -10,6 +10,7 @@ import axiosInstance from "@/lib/axiosInstance";
 import axios, { AxiosResponse } from "axios";
 import { toast } from "sonner";
 import { InvestmentJoinedData } from "@/types/planType";
+import LoadingSpinner from "../../components/LoadingSpinner";
 
 const Page = () => {
   const [activeTab, setActiveTab] = useState<string>("basic");
@@ -19,6 +20,8 @@ const Page = () => {
   const [totalPages, setTotalPages] = useState(1);
   // const [totalCount, setTotalCount] = useState(1);
   const limit = 10;
+    const [loading, setLoading] = useState(true);
+  
 
   useEffect(() => {
     fetchApprovedInvesment(currentPage);
@@ -26,6 +29,7 @@ const Page = () => {
 
   const fetchApprovedInvesment = async (page: number) => {
     try {
+      setLoading(true);
       axiosInstance
         .get(`/admin/invester?page=${page}&limit=${limit}`)
         .then((response: AxiosResponse) => {
@@ -62,10 +66,16 @@ const Page = () => {
       } else {
         console.error("Unexpected error:", error);
       }
+    }finally{
+      setLoading(false);
     }
   };
 
   console.log(approvedData);
+
+  if(loading){
+    return <LoadingSpinner/>;
+  }
 
   return (
     <div className="bg-white py-10 px-10 rounded-xl">

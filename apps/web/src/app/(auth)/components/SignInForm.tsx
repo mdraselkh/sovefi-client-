@@ -102,7 +102,8 @@ const SignInForm = () => {
               secure: true,
               sameSite: "strict",
             });
-            console.log("Accesstoken set in localstorage");
+            Cookies.set("user", JSON.stringify(user), { secure: true, sameSite: "strict" });
+            console.log("Accesstoken set in localstorage and cookies");
           } else {
             console.log("No accesstoken");
           }

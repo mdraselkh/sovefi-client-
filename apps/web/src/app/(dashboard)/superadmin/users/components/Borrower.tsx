@@ -22,6 +22,7 @@ import {
 } from "@/components/ui/pagination";
 import { Modal } from "@/components/ui/Modal";
 import ViewUserModal from "./ViewUserModel";
+import LoadingSpinner from "@/app/(dashboard)/components/LoadingSpinner";
 
 interface Users {
   id: number;
@@ -42,6 +43,8 @@ const Borrower = () => {
 
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
+    const [loading, setLoading] = useState(true);
+  
   // const [totalCount, setTotalCount] = useState(1);
   const limit = 10;
 
@@ -51,6 +54,7 @@ const Borrower = () => {
 
   const fetchAllBorrower = async (page:number) => {
     try {
+      setLoading(true);
       axiosInstance.get(`/admin/user?page=${page}&limit=${limit}`).then((response: AxiosResponse) => {
         console.log("Response:", response.data);
         const { totalPages, currentPage, users } = response.data.data;
@@ -81,6 +85,8 @@ const Borrower = () => {
       } else {
         console.error("Unexpected error:", error);
       }
+    }finally{
+      setLoading(false);
     }
   };
 
@@ -129,6 +135,11 @@ const Borrower = () => {
         toast.error("Failed to delete user.");
       });
   };
+
+  if(loading){
+    return <LoadingSpinner/>;
+
+  }
 
   return (
     <>

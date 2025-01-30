@@ -1,13 +1,7 @@
 "use client";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+
 import axiosInstance from "@/lib/axiosInstance";
 import axios, { AxiosResponse } from "axios";
 import { toast } from "sonner";
@@ -22,6 +16,8 @@ import {
 } from "@/components/ui/pagination";
 import { Modal } from "@/components/ui/Modal";
 import ViewInvestmentModal from "../components/ViewInvestmentModel";
+import LoadingSpinner from "@/app/(dashboard)/components/LoadingSpinner";
+import EditInvestModal from "../components/EditInvestModal";
 
 interface ApprovedData {
   id: number;
@@ -43,11 +39,19 @@ const Page = () => {
   const [approvedData, setApprovedData] = useState<ApprovedData[]>([]);
   const [selectedData, setSelectedData] = useState<ApprovedData | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
-
+  
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   // const [totalCount, setTotalCount] = useState(1);
   const limit = 10;
+  const [loading,setLoading]=useState(true);
+  
+  const [allInvestData, setAllInvestData] = useState<ApprovedData[]>([]);
+  
+    const [selectedEditInvest, setSelectedEditInvest] = useState<ApprovedData | null>(
+      null
+    );
+    const [isEditModalOpen, setIsEditModalOpen] = useState(false);
 
   useEffect(() => {
     fetchApprovedInvesment(currentPage);
@@ -55,14 +59,18 @@ const Page = () => {
 
   const fetchApprovedInvesment = async (page: number) => {
     try {
+
+      setLoading(true);
       axiosInstance
         .get(`/invester?page=${page}&limit=${limit}`)
         .then((response: AxiosResponse) => {
           console.log("Response:", response.data);
           const { totalPages, currentPage, investers } = response.data.data;
           const investorApprovedData = investers.filter(
-            (p: ApprovedData) => p.status === "Approved"
+            (p: {status:string}) => p.status === "Approved"
           );
+
+          setAllInvestData(investorApprovedData);
 
           if (investorApprovedData) {
             // setTotalCount(totalCount);
@@ -89,28 +97,12 @@ const Page = () => {
       } else {
         console.error("Unexpected error:", error);
       }
+    } finally{
+      setLoading(false);
     }
   };
 
-  const handleStatusChange = async (id: number, newStatus: string) => {
-    try {
-      axiosInstance
-        .put(`/invester/${id}`, { status: newStatus })
-        .then(() => {
-          // setApprovedData((prevData) =>
-          //   prevData.map((user) =>
-          //     user.id === id ? { ...user, status: newStatus } : user
-          //   )
-          // );
-          setApprovedData((prevData) =>
-            prevData.filter((user) => user.id !== id)
-          );
-          toast.success(`Status updated to ${newStatus}`);
-        });
-    } catch (error) {
-      console.error("Failed to update status.", error);
-    }
-  };
+
 
   const handleView = (id: number) => {
     const planData = approvedData.find((item) => item.id === id);
@@ -124,6 +116,21 @@ const Page = () => {
     setIsModalOpen(false);
     setSelectedData(null);
   };
+
+
+  const handleEdit = (id: number) => {
+    const invest = allInvestData.find((item) => item.id === id);
+    if (invest) {
+      setSelectedEditInvest(invest);
+      setIsEditModalOpen(true);
+    }
+  };
+
+  const handleCloseEditModal = () => {
+    setIsEditModalOpen(false);
+    setSelectedEditInvest(null);
+  };
+
 
   const handleDelete = (id: number) => {
     axiosInstance
@@ -141,6 +148,10 @@ const Page = () => {
         toast.error("Failed to delete user.");
       });
   };
+
+  if(loading){
+    return <LoadingSpinner/>;
+  }
 
   return (
     <>
@@ -164,7 +175,7 @@ const Page = () => {
             <tbody>
               {approvedData.length > 0 ? (
                 approvedData.map((item) => (
-                  <tr key={item.id} className="border-b">
+                  <tr key={item.id} className="border-b h-full">
                     <td className="px-8 py-6">
                       <div className="flex flex-col items-start gap-2">
                         <p className="font-semibold text-[#020817]">
@@ -195,25 +206,11 @@ const Page = () => {
                         {item.status}
                       </span>
                     </td>
-                    <td className="px-8 py-6 flex gap-3">
-                      {/* <button onClick={() => handleEdit(item.id)}>
+                    <td className="px-8 py-10 flex items-center justify-center gap-3 h-full">
+                      <button onClick={() => handleEdit(item.id)}>
                       <Image src="/edit.svg" alt="edit" width={20} height={20} />
-                    </button> */}
-                      <Select
-                        value={item.status}
-                        onValueChange={(value: string) =>
-                          handleStatusChange(item.id, value)
-                        }
-                      >
-                        <SelectTrigger className="w-28 text-sm font-semibold bg-transparent border-none shadow-none focus:outline-none focus:border-none focus:ring-0">
-                          <SelectValue>{item.status}</SelectValue>
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="Approved">Approved</SelectItem>
-                          <SelectItem value="Pending">Pending</SelectItem>
-                          <SelectItem value="Rejected">Rejected</SelectItem>
-                        </SelectContent>
-                      </Select>
+                    </button>
+                    
                       <button onClick={() => handleView(item.id)}>
                         <Image
                           src="/view.svg"
@@ -243,7 +240,7 @@ const Page = () => {
             </tbody>
           </table>
         </div>
-        {/* <Pagination>
+        <Pagination>
           <PaginationContent className="mt-8">
             <PaginationItem>
               <PaginationItem>
@@ -293,8 +290,22 @@ const Page = () => {
               />
             </PaginationItem>
           </PaginationContent>
-        </Pagination> */}
+        </Pagination> 
       </div>
+
+      <Modal
+        isOpen={isEditModalOpen}
+        onClose={handleCloseEditModal}
+        title="Update Lending Community Form Application"
+      >
+        {selectedEditInvest && (
+          <EditInvestModal
+            invest={selectedEditInvest}
+            onClose={handleCloseEditModal}
+          />
+        )}
+      </Modal>
+
       <Modal isOpen={isModalOpen} onClose={handleCloseModal} title="Investment Info">
         {selectedData && <ViewInvestmentModal selectedData={selectedData} />}
       </Modal>

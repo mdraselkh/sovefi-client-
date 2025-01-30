@@ -24,6 +24,7 @@ import {
 } from "@/components/ui/select";
 import { Modal } from "@/components/ui/Modal";
 import ViewModal from "../approved-loan/components/ViewModal";
+import LoadingSpinner from "@/app/(dashboard)/components/LoadingSpinner";
 
 interface Loan {
   id: number;
@@ -100,6 +101,8 @@ const Page = () => {
   const [totalPages, setTotalPages] = useState(1);
   const limit = 10;
   const status = "Pending";
+    const [loading, setLoading] = useState(true);
+  
 
   useEffect(() => {
     fetchPendingLoan(currentPage);
@@ -107,6 +110,7 @@ const Page = () => {
 
   const fetchPendingLoan = async (page: number) => {
     try {
+      setLoading(true);
       axiosInstance
         .get(`/admin/loan?page=${page}&limit=${limit}&status=${status}`)
         .then((response: AxiosResponse) => {
@@ -139,6 +143,8 @@ const Page = () => {
       } else {
         console.error("Unexpected error:", error);
       }
+    }finally{
+      setLoading(false);
     }
   };
 
@@ -201,6 +207,10 @@ const Page = () => {
       toast.error("Failed to delete loan.");
     }
   };
+
+  if(loading){
+    return <LoadingSpinner/>;
+  }
 
   return (
     <>

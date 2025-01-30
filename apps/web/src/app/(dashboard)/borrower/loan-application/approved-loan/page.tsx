@@ -19,6 +19,7 @@ import {
 import { Modal } from "@/components/ui/Modal";
 import ViewModal from "./components/ViewModal";
 import EditLoanModal from "../components/EditLoanModal";
+import LoadingSpinner from "@/app/(dashboard)/components/LoadingSpinner";
 
 interface Loan {
   id: number;
@@ -96,13 +97,15 @@ const Page = () => {
     null
   );
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetchPendingLoan(currentPage);
+    fetchApprovedLoan(currentPage);
   }, [currentPage]);
 
-  const fetchPendingLoan = async (page: number) => {
+  const fetchApprovedLoan = async (page: number) => {
     try {
+      setLoading(true);
       axiosInstance
         .get(`/loans?page=${page}&limit=${limit}`)
         .then((response: AxiosResponse) => {
@@ -138,6 +141,8 @@ const Page = () => {
       } else {
         console.error("Unexpected error:", error);
       }
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -192,6 +197,9 @@ const Page = () => {
       toast.error("Failed to delete loan.");
     }
   };
+  if (loading) {
+    return <LoadingSpinner />;
+  }
 
   return (
     <>
@@ -305,6 +313,7 @@ const Page = () => {
               </tbody>
             </table>
           </div>
+
           <Pagination>
             <PaginationContent className="mt-8">
               <PaginationItem>

@@ -22,6 +22,7 @@ import {
 } from "@/components/ui/pagination";
 import { Modal } from "@/components/ui/Modal";
 import ViewInvestmentModal from "../components/ViewInvestmentModel";
+import LoadingSpinner from "@/app/(dashboard)/components/LoadingSpinner";
 
 interface ApprovedData {
   id: number;
@@ -47,6 +48,7 @@ const Page = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   // const [totalCount, setTotalCount] = useState(1);
+  const [loading, setLoading] = useState(true);
   const limit = 10;
 
   useEffect(() => {
@@ -55,6 +57,7 @@ const Page = () => {
 
   const fetchApprovedInvesment = async (page: number) => {
     try {
+      setLoading(true);
       axiosInstance
         .get(`/admin/invester?page=${page}&limit=${limit}`)
         .then((response: AxiosResponse) => {
@@ -89,6 +92,8 @@ const Page = () => {
       } else {
         console.error("Unexpected error:", error);
       }
+    }finally{
+      setLoading(false);
     }
   };
 
@@ -142,6 +147,10 @@ const Page = () => {
       });
   };
 
+  if(loading){
+    return <LoadingSpinner/>
+  }
+
   return (
     <>
       <div className=" bg-white py-10 px-10 rounded-xl ">
@@ -150,6 +159,7 @@ const Page = () => {
         </h1>
 
         <div className="overflow-x-auto mt-10 border rounded-xl border-[#64748B]">
+         
           <table className="min-w-full table-auto ">
             <thead>
               <tr className="bg-white  shadow-md border-b border-gray-50 w-full text-[#64748B] text-lg ">
