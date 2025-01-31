@@ -1,3 +1,4 @@
+'use client'
 import {
   Select,
   SelectContent,
@@ -5,14 +6,21 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import React from "react";
+import React, { useState } from "react";
 import LineChart from "./components/LineChart";
 import TransactionHistory from "./components/TransactionHistory";
 import CardSlider from "./components/CardSlider";
 
-const page = () => {
+const Page = () => {
+
+  const [sortOption, setSortOption] = useState("yearly");
+
+  const handleSelectChange = (value: string) => {
+    setSortOption(value);
+  };
+
   return (
-    <div className="py-5">
+    <div className="py-5 ">
       <p>
         Next Repayment Date:{" "}
         <span className="text-text-graylight text-sm"> 01/02/2025</span>
@@ -41,28 +49,28 @@ const page = () => {
       </div>
 
       <p className="px-6 mt-16">Total Loan Repayment</p>
-      <div className="my-4 p-6 border-t border-b flex flex-col items-start gap-10">
+      <div className="my-4 bg-white p-6 border-t border-b flex flex-col items-start gap-10">
         <div className="flex items-center w-full justify-between">
           <h2 className="text-2xl text-blue-600">$ 24,000.00</h2>
           <div className="flex items-center gap-5">
             <p className="text-text-graylight">Sort By:</p>
-            <Select>
+            <Select onValueChange={handleSelectChange}>
               <SelectTrigger className="w-28 text-sm font-semibold bg-transparent text-text-graylight border-text-graylight rounded-full ">
                 <SelectValue placeholder="Yearly" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="method1">Yearly</SelectItem>
-                <SelectItem value="method">Monthly</SelectItem>
+                <SelectItem value="yearly">Yearly</SelectItem>
+                <SelectItem value="monthly">Monthly</SelectItem>
               </SelectContent>
             </Select>
           </div>
         </div>
         <div className="w-full">
-          <LineChart/>
+          <LineChart sortOption={sortOption}/>
         </div>
       </div>
 
-      <div className="mt-8 px-4 flex items-start justify-between gap-10">
+      <div className="mt-8 px-4 flex  items-start justify-between gap-10">
         <div className="w-1/2">
         <TransactionHistory/>
 
@@ -77,4 +85,4 @@ const page = () => {
   );
 };
 
-export default page;
+export default Page;

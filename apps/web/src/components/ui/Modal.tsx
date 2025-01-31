@@ -11,18 +11,23 @@ interface ModalProps {
 export const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children,size }) => {
   if (!isOpen) return null; 
 
+  const handleOverlayClick = () => {
+    console.log("Overlay clicked");
+    onClose(); 
+  };
+
   return (
     <>
     
       <div
         className="fixed inset-0 bg-black bg-opacity-50 z-50"
-        onClick={onClose}
+        onClick={handleOverlayClick}
       />
       
       
-      <div className="fixed inset-0 flex items-center justify-center z-50 ">
+      <div className="fixed inset-0 flex items-center justify-center z-50 " >
         <div
-          className={`bg-white    p-6 rounded-lg shadow-lg ${size==='lg' ? 'w-[80%] h-[86vh]' : 'w-2/3 max-w-4xl h-[80vh]' } `}
+          className={`bg-white z-50   p-6 rounded-lg shadow-lg ${size==='lg' ? 'w-[80%] h-[86vh]' : 'w-2/3 max-w-4xl h-[80vh]' } `}
           onClick={(e) => e.stopPropagation()} 
         >
           

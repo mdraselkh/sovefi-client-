@@ -53,7 +53,9 @@ const Page = () => {
 
   useEffect(() => {
     fetchApprovedInvesment(currentPage);
-  }, [currentPage,searchData,filterData]);
+  }, [currentPage, searchData, filterData]);
+
+  // const planName = activeTab.charAt(0).toUpperCase() + activeTab.slice(1);
 
   const fetchApprovedInvesment = async (page: number) => {
     try {
@@ -71,6 +73,9 @@ const Page = () => {
       if (searchData) {
         params.search = searchData;
       }
+      // if (planName) {
+      //   params.planName = planName;
+      // }
 
       const queryString = new URLSearchParams(params).toString();
 
@@ -210,11 +215,6 @@ const Page = () => {
               </PopoverContent>
             </Popover>
           </div>
-
-          {/* <div className="flex items-center gap-3 px-3 py-2 border rounded-md">
-            <Image src="/add-icon.svg" alt="send icon" width={20} height={20} />
-            <button className="text-[#64748B]">Add User</button>
-          </div> */}
         </div>
       </div>
 

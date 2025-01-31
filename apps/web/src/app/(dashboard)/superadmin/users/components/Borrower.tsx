@@ -44,21 +44,23 @@ const Borrower = ({
   filterData: string | null;
 }) => {
   const [borrower, setBorrowerData] = useState<Users[]>([]);
-    const [selectedUser, setSelectedUser] = useState<Users | null>(null);
-    const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedUser, setSelectedUser] = useState<Users | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
-    const [loading, setLoading] = useState(true);
-  
+  const [loading, setLoading] = useState(true);
+
   // const [totalCount, setTotalCount] = useState(1);
   const limit = 10;
 
   useEffect(() => {
     fetchAllBorrower(currentPage);
-  }, [currentPage,searchData,filterData]);
+  }, [currentPage, searchData, filterData]);
 
-  const fetchAllBorrower = async (page:number) => {
+  const role = "BORROWER";
+
+  const fetchAllBorrower = async (page: number) => {
     try {
       setLoading(true);
 
@@ -74,25 +76,28 @@ const Borrower = ({
       if (searchData) {
         params.search = searchData;
       }
+      if (role) {
+        params.role = role;
+      }
 
       const queryString = new URLSearchParams(params).toString();
 
-      axiosInstance.get(`/admin/user?${queryString}`).then((response: AxiosResponse) => {
-        console.log("Response:", response.data);
-        const { totalPages, currentPage, users } = response.data.data;
+      axiosInstance
+        .get(`/admin/user?${queryString}`)
+        .then((response: AxiosResponse) => {
+          console.log("Response:", response.data);
+          const { currentPage, users, totalPages } = response.data.data;
 
-        const borrower = users.filter((u:Users)=>u.role==='BORROWER');
-        if (borrower) {
-          // setTotalCount(totalCount);
-          setTotalPages(totalPages);
-          setCurrentPage(currentPage);
-          setBorrowerData(borrower);
-          toast.success("All Borrower fetched successfully!");
-        } else {
-          setBorrowerData([]);
-          toast.error("No Borrower Found.");
-        }
-      });
+          if (users) {
+            setTotalPages(totalPages || 1);
+            setCurrentPage(currentPage);
+            setBorrowerData(users);
+            toast.success("All Borrower fetched successfully!");
+          } else {
+            setBorrowerData([]);
+            toast.error("No Borrower Found.");
+          }
+        });
     } catch (error: unknown) {
       if (axios.isAxiosError(error)) {
         console.error(
@@ -107,7 +112,7 @@ const Borrower = ({
       } else {
         console.error("Unexpected error:", error);
       }
-    }finally{
+    } finally {
       setLoading(false);
     }
   };
@@ -135,7 +140,6 @@ const Borrower = ({
       setIsModalOpen(true);
     }
     console.log(selectedUser);
-
   };
 
   const handleCloseModal = () => {
@@ -149,8 +153,10 @@ const Borrower = ({
       .then((response) => {
         console.log("Delete successful:", response.data);
         toast.success("Borrower deleted successfully!");
-        
-        setBorrowerData((prevData) => prevData.filter((user) => user.id !== id));
+
+        setBorrowerData((prevData) =>
+          prevData.filter((user) => user.id !== id)
+        );
       })
       .catch((error) => {
         console.error("Delete failed:", error);
@@ -158,59 +164,58 @@ const Borrower = ({
       });
   };
 
-  if(loading){
-    return <LoadingSpinner/>;
-
+  if (loading) {
+    return <LoadingSpinner />;
   }
 
   return (
     <>
-    <div>
-      <div className="overflow-x-auto mt-10 border rounded-xl border-[#64748B]">
-        <table className="min-w-full table-auto">
-          <thead>
-            <tr className="bg-gray-100 shadow-md border-b border-gray-200 text-[#64748B] text-lg">
-              <th className="px-8 py-6 text-left">Username</th>
-              <th className="px-8 py-6 text-left">Role</th>
-              <th className="px-8 py-6 text-left">Last Active</th>
-              <th className="px-8 py-6 text-left">Date Joined</th>
-              <th className="px-8 py-6 text-left">Action</th>
-            </tr>
-          </thead>
-          <tbody>
-            {borrower.length > 0 ? (
-              borrower.map((item) => (
-                <tr key={item.id} className="border-b">
-                  <td className="px-8 py-6 flex items-center gap-3">
-                    <Image
-                      src="/user-icon.png"
-                      alt="profile"
-                      width={40}
-                      height={40}
-                      className="w-14 h-14"
-                    />
-                    <div className="flex flex-col items-start gap-1">
-                      <p className="font-semibold text-[#020817]">
-                        {item.fullName}
-                      </p>
-                      <p className="text-[#64748B]">{item.email}</p>
-                    </div>
-                  </td>
-                  <td className="px-8 py-6">
-                    <span
-                      className={`px-4 py-1 font-semibold rounded-r-full rounded-l-full ${
-                        item.role === "Lender"
-                          ? "bg-[#DBEFE2] text-[#26AF4A]"
-                          : item.role === "Borrower"
-                            ? "bg-[#E5EBFD] text-[#162176]"
-                            : "bg-gray-200 text-gray-700"
-                      }`}
-                    >
-                      {item.role}
-                    </span>
-                  </td>
-                  <td className="px-8 py-6 text-[#64748B]">
-                  {item.lastActive
+      <div>
+        <div className="overflow-x-auto mt-10 border rounded-xl border-[#64748B]">
+          <table className="min-w-full table-auto">
+            <thead>
+              <tr className="bg-gray-100 shadow-md border-b border-gray-200 text-[#64748B] text-lg">
+                <th className="px-8 py-6 text-left">Username</th>
+                <th className="px-8 py-6 text-left">Role</th>
+                <th className="px-8 py-6 text-left">Last Active</th>
+                <th className="px-8 py-6 text-left">Date Joined</th>
+                <th className="px-8 py-6 text-left">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {borrower.length > 0 ? (
+                borrower.map((item) => (
+                  <tr key={item.id} className="border-b">
+                    <td className="px-8 py-6 flex items-center gap-3">
+                      <Image
+                        src="/user-icon.png"
+                        alt="profile"
+                        width={40}
+                        height={40}
+                        className="w-14 h-14"
+                      />
+                      <div className="flex flex-col items-start gap-1">
+                        <p className="font-semibold text-[#020817]">
+                          {item.fullName}
+                        </p>
+                        <p className="text-[#64748B]">{item.email}</p>
+                      </div>
+                    </td>
+                    <td className="px-8 py-6">
+                      <span
+                        className={`px-4 py-1 font-semibold rounded-r-full rounded-l-full ${
+                          item.role === "Lender"
+                            ? "bg-[#DBEFE2] text-[#26AF4A]"
+                            : item.role === "Borrower"
+                              ? "bg-[#E5EBFD] text-[#162176]"
+                              : "bg-gray-200 text-gray-700"
+                        }`}
+                      >
+                        {item.role}
+                      </span>
+                    </td>
+                    <td className="px-8 py-6 text-[#64748B]">
+                      {item.lastActive
                         ? new Date(item.lastActive).toLocaleString("en-US", {
                             month: "short",
                             day: "numeric",
@@ -220,115 +225,113 @@ const Borrower = ({
                             hour12: true,
                           })
                         : "N/A"}
-                  </td>
-                  <td className="px-8 py-6 text-[#64748B]">
-                    {item?.verifiedAt
-                      ? new Date(item.verifiedAt).toLocaleDateString("en-US", {
-                          month: "short",
-                          day: "numeric",
-                          year: "numeric",
-                        })
-                      : "N/A"}
-                  </td>
-                  <td className="px-4 py-6 flex gap-3 ">
-                    <Select
-                      value={item.role}
-                      onValueChange={(value: string) =>
-                        handleRoleChange(item.id, value)
-                      }
-                    >
-                      <SelectTrigger className="w-32 text-sm font-semibold bg-transparent border-none shadow-none focus:outline-none focus:border-none focus:ring-0">
-                        <SelectValue>{item.role}</SelectValue>
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="UNVERIFIED">Unverified</SelectItem>
-                        <SelectItem value="LENDER">Lender</SelectItem>
-                        <SelectItem value="BORROWER">Borrower</SelectItem>
-                      </SelectContent>
-                    </Select>
-                    <button onClick={() => handleView(item.id)}>
-                      <Image
-                        src="/view.svg"
-                        alt="edit"
-                        width={20}
-                        height={20}
-                      />
-                    </button>
-                    <button onClick={() => handleDelete(item.id)}>
-                      <Image
-                        src="/delete.svg"
-                        alt="edit"
-                        width={20}
-                        height={20}
-                      />
-                    </button>
+                    </td>
+                    <td className="px-8 py-6 text-[#64748B]">
+                      {item?.verifiedAt
+                        ? new Date(item.verifiedAt).toLocaleDateString(
+                            "en-US",
+                            {
+                              month: "short",
+                              day: "numeric",
+                              year: "numeric",
+                            }
+                          )
+                        : "N/A"}
+                    </td>
+                    <td className="px-4 py-6 flex gap-3 ">
+                      <Select
+                        value={item.role}
+                        onValueChange={(value: string) =>
+                          handleRoleChange(item.id, value)
+                        }
+                      >
+                        <SelectTrigger className="w-32 text-sm font-semibold bg-transparent border-none shadow-none focus:outline-none focus:border-none focus:ring-0">
+                          <SelectValue>{item.role}</SelectValue>
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="UNVERIFIED">Unverified</SelectItem>
+                          <SelectItem value="LENDER">Lender</SelectItem>
+                          <SelectItem value="BORROWER">Borrower</SelectItem>
+                        </SelectContent>
+                      </Select>
+                      <button onClick={() => handleView(item.id)}>
+                        <Image
+                          src="/view.svg"
+                          alt="edit"
+                          width={20}
+                          height={20}
+                        />
+                      </button>
+                      <button onClick={() => handleDelete(item.id)}>
+                        <Image
+                          src="/delete.svg"
+                          alt="edit"
+                          width={20}
+                          height={20}
+                        />
+                      </button>
+                    </td>
+                  </tr>
+                ))
+              ) : (
+                <tr>
+                  <td colSpan={6} className="py-10 text-center text-gray-500">
+                    No borrower found.
                   </td>
                 </tr>
-              ))
-            ) : (
-              <tr>
-                <td colSpan={6} className="py-10 text-center text-gray-500">
-                  No borrower found.
-                </td>
-              </tr>
-            )}
-          </tbody>
-        </table>
-      </div>
-      <Pagination>
-        <PaginationContent className="mt-8">
-          <PaginationItem>
-            <PaginationPrevious
-              href="#"
-              className={`${
-                currentPage === 1 ? "pointer-events-none opacity-50" : ""
-              }`}
-              onClick={(e) => {
-                e.preventDefault();
-                if (currentPage > 1) {
-                  setCurrentPage((prev) => prev - 1);
-                }
-              }}
-            />
-          </PaginationItem>
-
-          {[...Array(totalPages)].map((_, index) => (
-            <PaginationItem key={index}>
-              <PaginationLink
+              )}
+            </tbody>
+          </table>
+        </div>
+        <Pagination>
+          <PaginationContent className="mt-8">
+            {/* Previous Page Button */}
+            <PaginationItem>
+              <PaginationPrevious
                 href="#"
-                isActive={currentPage === index + 1}
-                onClick={() => setCurrentPage(index + 1)}
-              >
-                {index + 1}
-              </PaginationLink>
-            </PaginationItem>
-          ))}
-
-          {totalPages > 5 && <PaginationEllipsis />}
-
-          <PaginationItem>
-            <PaginationNext
-              href="#"
-              className={`${
-                currentPage === totalPages
-                  ? "pointer-events-none opacity-50"
-                  : ""
-              }`}
-              onClick={(e) => {
-                e.preventDefault();
-                if (currentPage < totalPages) {
-                  setCurrentPage((prev) => prev + 1);
+                onClick={() =>
+                  currentPage > 1 && setCurrentPage(currentPage - 1)
                 }
-              }}
-            />
-          </PaginationItem>
-        </PaginationContent>
-      </Pagination>
-    </div>
-     <Modal isOpen={isModalOpen} onClose={handleCloseModal} title="Borrower Info">
-     {selectedUser && <ViewUserModal selectedUser={selectedUser} />}
-   </Modal>
- </>
+                className={`cursor-pointer ${currentPage === 1 ? "opacity-45 cursor-not-allowed" : "cursor-pointer"} `}
+              >
+                Prev
+              </PaginationPrevious>
+            </PaginationItem>
+
+            {Array.from({ length: totalPages }, (_, index) => (
+              <PaginationItem key={index + 1}>
+                <PaginationLink
+                  href="#"
+                  onClick={() => setCurrentPage(index + 1)}
+                  className={`cursor-pointer ${currentPage === index + 1 ? "text-blue-500 p-2 border" : ""}`}
+                >
+                  {index + 1}
+                </PaginationLink>
+              </PaginationItem>
+            ))}
+
+            <PaginationItem>
+              <PaginationNext
+                href="#"
+                onClick={() =>
+                  currentPage < totalPages && setCurrentPage(currentPage + 1)
+                }
+                className={` ${currentPage === totalPages ? "opacity-45 cursor-not-allowed" : "cursor-pointer"} `}
+              >
+                Next
+              </PaginationNext>
+            </PaginationItem>
+          </PaginationContent>
+        </Pagination>
+      </div>
+      <Modal
+        isOpen={isModalOpen}
+        onClose={handleCloseModal}
+        title="Borrower Info"
+      >
+        {selectedUser && <ViewUserModal selectedUser={selectedUser} />}
+      </Modal>
+    </>
   );
 };
 

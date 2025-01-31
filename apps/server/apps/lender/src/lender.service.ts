@@ -82,6 +82,7 @@ export class LenderService {
     limit: number = 100,
     search?: string,
     date?: string,
+    status?: status,
   ) {
     try {
       // Validate and sanitize pagination inputs
@@ -106,6 +107,7 @@ export class LenderService {
           orderBy: { createdAt: 'desc' },
           where: {
             userId,
+            status: status || undefined,
             createdAt: { gte: startDate, lte: endDate },
             personalInfo: {
               fullName: { contains: search, mode: 'insensitive' },
@@ -123,19 +125,17 @@ export class LenderService {
             personalInfo: {
               fullName: { contains: search, mode: 'insensitive' },
             },
+            status: status || undefined,
           },
         }),
       ]);
 
       return {
-        success: true,
         loans,
-        meta: {
-          currentPage: page,
-          totalPages: Math.ceil(totalItems / limit),
-          totalItems,
-          limit,
-        },
+        totalCount: totalItems,
+        currentPage: page,
+        totalPages: Math.ceil(totalItems / limit),
+        limit,
       };
     } catch (error) {
       throw new BadRequestException(

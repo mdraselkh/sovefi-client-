@@ -43,10 +43,10 @@ const ViewUserModal: React.FC<ViewModalProps> = ({ selectedUser }) => {
                 })
               : "N/A"}
           </p>
-          <p>
+          {/* <p>
             <span className="font-medium">Phone:</span>{" "}
             {selectedUser.phone || "N/A"}
-          </p>
+          </p> */}
           <p>
             <span className="font-medium">Gender:</span>{" "}
             {selectedUser.gender || "N/A"}

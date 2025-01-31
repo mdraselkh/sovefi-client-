@@ -5,12 +5,30 @@ import { Chart as ChartJS, LineElement, CategoryScale, LinearScale, PointElement
 
 ChartJS.register(LineElement, CategoryScale, LinearScale, PointElement, Tooltip);
 
-const data = {
+const yearlyData = {
+  labels: ["2020", "2021", "2022", "2023"],
+  datasets: [
+    {
+      label: "Revenue",
+      data: [300, 400, 500, 600],
+      borderColor: "#22c55e",
+      backgroundColor: "transparent",
+      fill: true,
+      tension: 0.4,
+      pointBorderColor: "#22c55e",
+      pointBackgroundColor: "#fff",
+      pointBorderWidth: 2,
+      pointRadius: 5,
+    },
+  ],
+};
+
+const monthlyData = {
   labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
   datasets: [
     {
       label: "Revenue",
-      data: [30, 25, 50, 80, 45, 40, 50, 55, 45, 60, 75, 95],
+      data: [30, 25, 50, 80, 45, 40, 50, 55, 45, 60, 75, 95], // Monthly data
       borderColor: "#22c55e",
       backgroundColor: "rgba(34, 197, 94, 0.2)",
       fill: true,
@@ -25,7 +43,7 @@ const data = {
 
 const options = {
   responsive: true,
-  maintainAspectRatio: false,
+  maintainAspectRatio: false, // Allow the chart to fill the parent container
   scales: {
     x: {
       grid: { display: false },
@@ -50,10 +68,14 @@ const options = {
   },
 };
 
-const LineChart = () => {
+const LineChart = ({ sortOption }: { sortOption: string }) => {
+  const currentData = sortOption === "yearly" ? yearlyData : monthlyData;
   return (
-    <div style={{ height: "300px" }}>
-      <Line data={data} options={options} />
+    <div style={{ width: "100%", position: "relative", paddingBottom: "30%" }}>
+     
+      <div style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0 }}>
+        <Line data={currentData} options={options} />
+      </div>
     </div>
   );
 };

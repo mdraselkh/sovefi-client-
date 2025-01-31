@@ -49,7 +49,6 @@ const LendingCommunity = () => {
   const [isLoading, setIsLoading] = useState(false);
   const pathname = usePathname();
 
-
   const planName = searchParams.get("planName");
   const price = searchParams.get("price");
 
@@ -83,16 +82,16 @@ const LendingCommunity = () => {
   const isAuthenticated = useSelector(
     (state: RootState) => state.user.isAuthenticated
   );
-  const router=useRouter();
+  const router = useRouter();
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-     if (!isAuthenticated) {
-          toast.error("You must be logged in to submit the form.");
-          router.push(`/sign-in?redirect=${pathname}`);
-          return;
-        }
+    if (!isAuthenticated) {
+      toast.error("You must be logged in to submit the form.");
+      router.push(`/sign-in?redirect=${pathname}`);
+      return;
+    }
 
     const result = lendingFormSchema.safeParse(formData);
 
@@ -125,20 +124,25 @@ const LendingCommunity = () => {
     console.log(formattedData);
     setIsLoading(true);
 
-    axiosInstance
-      .post("/invester", formattedData)
-      .then((response: AxiosResponse) => {
-        console.log("Response:", response.data);
-        toast.success("Lending Coummunity Form submitted successfully!");
-        handleReset();
-      })
-      .catch((error: AxiosError) => {
-        console.error("Error:", error.response?.data || error.message);
-        toast.error(error.message || "Something went wrong");
-      })
-      .finally(() => {
-        setIsLoading(false);
-      });
+    if (planName && price) {
+      axiosInstance
+        .post("/invester", formattedData)
+        .then((response: AxiosResponse) => {
+          console.log("Response:", response.data);
+          toast.success("Lending Coummunity Form submitted successfully!");
+          handleReset();
+        })
+        .catch((error: AxiosError) => {
+          console.error("Error:", error.response?.data || error.message);
+          toast.error(error.message || "Something went wrong");
+        })
+        .finally(() => {
+          setIsLoading(false);
+        });
+    } else {
+      toast.error("Please select a plan and price");
+      router.push('/sovefi-invest');
+    }
   };
 
   const handleReset = () => {

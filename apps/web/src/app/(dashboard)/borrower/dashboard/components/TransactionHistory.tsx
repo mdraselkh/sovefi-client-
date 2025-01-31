@@ -67,7 +67,7 @@ const TransactionHistory = () => {
   };
 
   return (
-    <div className="w-full bg-white p-2">
+    <div className="w-full bg-white rounded-md p-2">
       <div className="flex items-center justify-between w-full">
         <p className="text-xl">Transaction History</p>
         <div className="flex items-center justify-between bg-[#EFF6FF] rounded-r-full rounded-l-full px-4 py-2">
