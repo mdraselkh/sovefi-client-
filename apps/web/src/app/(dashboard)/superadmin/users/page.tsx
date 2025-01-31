@@ -127,17 +127,17 @@ const Page = () => {
               </Popover>
             </div>
 
-            <div className="flex items-center gap-3 px-3 py-3 border rounded-md">
+            <button onClick={handleChange} className="flex items-center gap-3 px-3 py-3 border rounded-md">
               <Image
                 src="/add-icon.svg"
                 alt="send icon"
                 width={20}
                 height={20}
               />
-              <button className="text-[#64748B]" onClick={handleChange}>
+              <p className="text-[#64748B]" >
                 Add User
-              </button>
-            </div>
+              </p>
+            </button>
           </div>
         </div>
 

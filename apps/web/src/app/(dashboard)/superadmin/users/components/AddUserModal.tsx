@@ -336,7 +336,7 @@ const AddUserModal: React.FC<ModalProps> = ({ onClose }) => {
             className={`rounded-md bg-[#2563EB] text-center py-[8px] w-full text-xl text-white font-semibold ${isLoading ? "bg-[#4e78d3]" : "bg-[#2563EB]"}`}
             disabled={isLoading}
           >
-            {isLoading ? "Loading..." : "Sign Up"}
+            {isLoading ? "Submitting..." : "Submit"}
           </button>
         </div>
       </form>

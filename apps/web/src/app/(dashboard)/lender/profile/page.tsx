@@ -2,18 +2,33 @@
 import { RootState } from "@/redux/store";
 import { CalendarDays, Link2, MapPin } from "lucide-react";
 import Image from "next/image";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import Link from "next/link";
+import LoadingSpinner from "../../components/LoadingSpinner";
+
+type User = {
+  email: string;
+  role: string;
+  fullName?:string;
+};
 
 const Profile = () => {
   const user = useSelector((state: RootState) => state.user.user);
-  // const isAuthenticated = useSelector(
-  //   (state: RootState) => state.user.isAuthenticated
-  // );
-
-  if (!user) return <p>Loading...</p>;
-
+    const [loadUser, setLoadUser] = useState<User | null>(null);
+  
+    const [isClient, setIsClient] = useState(false);
+  
+    useEffect(() => {
+      setIsClient(true); 
+      if (user) {
+        setLoadUser(user);
+      }
+    }, [user]);
+  
+    if (!isClient) {
+      return <LoadingSpinner/>;
+    }
 
   return (
     <div className="p-10 bg-white min-h-screen">
@@ -59,7 +74,7 @@ const Profile = () => {
             <MapPin /> Dhaka
           </p>
           <p className="flex items-center gap-1 text-text-graylight">
-            <Link2 /> rasel.com
+            <Link2 /> {loadUser?.fullName?.toLowerCase() || "loading"}.com
           </p>
           <p className="flex items-center gap-1 text-text-graylight">
             <CalendarDays /> Joined January 2025
@@ -78,7 +93,7 @@ const Profile = () => {
               <p>Following</p> <p>1K</p>
             </span>
           </div>
-          <div className="flex flex-col items-end gap-2">
+          <div className="flex flex-col items-end justify-end w-full gap-2">
             <h3 className="text-black font-semibold text-xl">Contact</h3>
             <div className="flex items-center gap-2">
               <Link

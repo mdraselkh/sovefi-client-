@@ -112,7 +112,7 @@ const Dashboard = () => {
       if (axios.isAxiosError(error)) {
         console.error(
           "Error fetching user:",
-          error.response?.data || error.message
+          error.response?.data
         );
       } else {
         console.error("Unexpected error:", error);

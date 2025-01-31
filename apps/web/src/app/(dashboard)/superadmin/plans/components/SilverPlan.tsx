@@ -182,56 +182,45 @@ const SilverPlan: React.FC<SilverPlanProps> = ({
           </table>
         </div>
         <Pagination>
-          <PaginationContent className="mt-8">
-            <PaginationItem>
-              <PaginationItem>
-                <PaginationPrevious
-                  href="#"
-                  className={`${
-                    currentPage === 1 ? "pointer-events-none opacity-50" : ""
-                  }`}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    if (currentPage > 1) {
-                      setCurrentPage((prev) => prev - 1);
-                    }
-                  }}
-                />
-              </PaginationItem>
-            </PaginationItem>
-
-            {[...Array(totalPages)].map((_, index) => (
-              <PaginationItem key={index}>
-                <PaginationLink
-                  href="#"
-                  isActive={currentPage === index + 1}
-                  onClick={() => setCurrentPage(index + 1)}
-                >
-                  {index + 1}
-                </PaginationLink>
-              </PaginationItem>
-            ))}
-
-            {totalPages > 5 && <PaginationEllipsis />}
-
-            <PaginationItem>
-              <PaginationNext
-                href="#"
-                className={`${
-                  currentPage === totalPages
-                    ? "pointer-events-none opacity-50"
-                    : ""
-                }`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  if (currentPage < totalPages) {
-                    setCurrentPage((prev) => prev + 1);
-                  }
-                }}
-              />
-            </PaginationItem>
-          </PaginationContent>
-        </Pagination>
+                    <PaginationContent className="mt-8">
+                      {/* Previous Page Button */}
+                      <PaginationItem>
+                        <PaginationPrevious
+                          href="#"
+                          onClick={() =>
+                            currentPage > 1 && setCurrentPage(currentPage - 1)
+                          }
+                          className={`cursor-pointer ${currentPage === 1 ? "opacity-45 cursor-not-allowed" : "cursor-pointer"} `}
+                        >
+                          Prev
+                        </PaginationPrevious>
+                      </PaginationItem>
+        
+                      {Array.from({ length: totalPages }, (_, index) => (
+                        <PaginationItem key={index + 1}>
+                          <PaginationLink
+                            href="#"
+                            onClick={() => setCurrentPage(index + 1)}
+                            className={`cursor-pointer ${currentPage === index + 1 ? "text-blue-500 p-2 border" : ""}`}
+                          >
+                            {index + 1}
+                          </PaginationLink>
+                        </PaginationItem>
+                      ))}
+        
+                      <PaginationItem>
+                        <PaginationNext
+                          href="#"
+                          onClick={() =>
+                            currentPage < totalPages && setCurrentPage(currentPage + 1)
+                          }
+                          className={` ${currentPage === totalPages ? "opacity-45 cursor-not-allowed" : "cursor-pointer"} `}
+                        >
+                          Next
+                        </PaginationNext>
+                      </PaginationItem>
+                    </PaginationContent>
+                  </Pagination>
       </div>
       <Modal isOpen={isModalOpen} onClose={handleCloseModal} title="Plans Info">
         {selectedPlan && <ViewPlanModal selectedPlan={selectedPlan} />}
