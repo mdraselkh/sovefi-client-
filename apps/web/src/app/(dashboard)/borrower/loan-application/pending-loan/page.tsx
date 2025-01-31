@@ -96,6 +96,8 @@ const Page = () => {
     fetchPendingLoan(currentPage);
   }, [currentPage, searchData, filterData]);
 
+  const status='Pending';
+
   const fetchPendingLoan = async (page: number) => {
     try {
       setLoading(true);
@@ -111,6 +113,10 @@ const Page = () => {
 
       if (searchData) {
         params.search = searchData;
+      }
+
+      if (status) {
+        params.status = status;
       }
 
       const queryString = new URLSearchParams(params).toString();

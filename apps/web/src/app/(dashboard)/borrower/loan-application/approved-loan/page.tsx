@@ -132,6 +132,8 @@ const Page = () => {
     fetchApprovedLoan(currentPage);
   }, [currentPage, searchData, filterData]);
 
+  const status = "Approved";
+
   const fetchApprovedLoan = async (page: number) => {
     try {
       setLoading(true);
@@ -148,6 +150,9 @@ const Page = () => {
       if (searchData) {
         params.search = searchData;
       }
+      if (status) {
+        params.status = status;
+      }
 
       const queryString = new URLSearchParams(params).toString();
 
@@ -158,12 +163,13 @@ const Page = () => {
           const data = response.data.data;
           if (data?.loans && Array.isArray(data.loans)) {
             setTotalPages(data.totalPages || 1);
-            const approveddata = data.loans.filter(
+            const approvedata = data.loans.filter(
               (d: { status: string }) => d.status === "Approved"
             );
-            setAllLoanData(approveddata);
+
+            setAllLoanData(approvedata);
             setApprovedLoanData({
-              loans: approveddata,
+              loans: approvedata,
               totalPages: data.totalPages || 1,
             });
             toast.success("Approved loans fetched successfully!");

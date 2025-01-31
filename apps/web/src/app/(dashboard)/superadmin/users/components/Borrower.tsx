@@ -58,6 +58,8 @@ const Borrower = ({
     fetchAllBorrower(currentPage);
   }, [currentPage, searchData, filterData]);
 
+  const role = "BORROWER";
+
   const fetchAllBorrower = async (page: number) => {
     try {
       setLoading(true);
@@ -74,6 +76,9 @@ const Borrower = ({
       if (searchData) {
         params.search = searchData;
       }
+      if (role) {
+        params.role = role;
+      }
 
       const queryString = new URLSearchParams(params).toString();
 
@@ -81,18 +86,12 @@ const Borrower = ({
         .get(`/admin/user?${queryString}`)
         .then((response: AxiosResponse) => {
           console.log("Response:", response.data);
-          const { currentPage, users } = response.data.data;
+          const { currentPage, users, totalPages } = response.data.data;
 
-          const borrower = users.filter((u: Users) => u.role === "BORROWER");
-          console.log(borrower);
-          if (borrower) {
-            // setTotalCount(totalCount);
-            // const borrowerCount = borrower.length;
-            // console.log(borrowerCount);
-            // const totalPages = Math.ceil(borrowerCount / limit);
+          if (users) {
             setTotalPages(totalPages || 1);
             setCurrentPage(currentPage);
-            setBorrowerData(borrower);
+            setBorrowerData(users);
             toast.success("All Borrower fetched successfully!");
           } else {
             setBorrowerData([]);

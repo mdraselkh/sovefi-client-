@@ -57,6 +57,8 @@ const Lender = ({
     fetchAllLender(currentPage);
   }, [currentPage, searchData, filterData]);
 
+  const role = "LENDER";
+
   const fetchAllLender = async (page: number) => {
     try {
       setLoading(true);
@@ -73,22 +75,22 @@ const Lender = ({
         params.search = searchData;
       }
 
+      if (role) {
+        params.role = role;
+      }
+
       const queryString = new URLSearchParams(params).toString();
 
       axiosInstance
         .get(`/admin/user?${queryString}`)
         .then((response: AxiosResponse) => {
           console.log("Response:", response.data);
-          const { currentPage, users } = response.data.data;
+          const { currentPage, totalPages, users } = response.data.data;
 
-          const lender = users.filter((u: Users) => u.role === "LENDER");
-          if (lender.length>0) {
-            // setTotalCount(totalCount);
-            const lenderCount = lender.length;
-            const totalPages = Math.ceil(lenderCount / limit);
+          if (users) {
             setTotalPages(totalPages || 1);
             setCurrentPage(currentPage);
-            setLenderData(lender);
+            setLenderData(users);
             toast.success("All Lender fetched successfully!");
           } else {
             setLenderData([]);
