@@ -130,7 +130,7 @@ const Page = () => {
 
   useEffect(() => {
     fetchApprovedLoan(currentPage);
-  }, [currentPage,searchData,filterData]);
+  }, [currentPage, searchData, filterData]);
 
   const fetchApprovedLoan = async (page: number) => {
     try {
@@ -389,52 +389,41 @@ const Page = () => {
 
           <Pagination>
             <PaginationContent className="mt-8">
+              {/* Previous Page Button */}
               <PaginationItem>
-                <PaginationItem>
-                  <PaginationPrevious
-                    href="#"
-                    className={`${
-                      currentPage === 1 ? "pointer-events-none opacity-50" : ""
-                    }`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      if (currentPage > 1) {
-                        setCurrentPage((prev) => prev - 1);
-                      }
-                    }}
-                  />
-                </PaginationItem>
+                <PaginationPrevious
+                  href="#"
+                  onClick={() =>
+                    currentPage > 1 && setCurrentPage(currentPage - 1)
+                  }
+                  className={`cursor-pointer ${currentPage === 1 ? "opacity-45 cursor-not-allowed" : "cursor-pointer"} `}
+                >
+                  Prev
+                </PaginationPrevious>
               </PaginationItem>
 
-              {[...Array(totalPages)].map((_, index) => (
-                <PaginationItem key={index}>
+              {Array.from({ length: totalPages }, (_, index) => (
+                <PaginationItem key={index + 1}>
                   <PaginationLink
                     href="#"
-                    isActive={currentPage === index + 1}
                     onClick={() => setCurrentPage(index + 1)}
+                    className={`cursor-pointer ${currentPage === index + 1 ? "text-blue-500 p-2 border" : ""}`}
                   >
                     {index + 1}
                   </PaginationLink>
                 </PaginationItem>
               ))}
 
-              {totalPages > 5 && <PaginationEllipsis />}
-
               <PaginationItem>
                 <PaginationNext
                   href="#"
-                  className={`${
-                    currentPage === totalPages
-                      ? "pointer-events-none opacity-50"
-                      : ""
-                  }`}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    if (currentPage < totalPages) {
-                      setCurrentPage((prev) => prev + 1);
-                    }
-                  }}
-                />
+                  onClick={() =>
+                    currentPage < totalPages && setCurrentPage(currentPage + 1)
+                  }
+                  className={` ${currentPage === totalPages ? "opacity-45 cursor-not-allowed" : "cursor-pointer"} `}
+                >
+                  Next
+                </PaginationNext>
               </PaginationItem>
             </PaginationContent>
           </Pagination>

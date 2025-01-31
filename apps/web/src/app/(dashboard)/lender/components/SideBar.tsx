@@ -62,13 +62,18 @@ const SideBar: React.FC<{ user?: User | null }> = ({ user }) => {
           path: "/lender/investment/pending-application",
         },
         {
-          id: 22,
+          id: 42,
           title: "Approved Application",
           path: "/lender/investment/approved-application",
         },
-
         {
           id: 43,
+          title: "Balances",
+          path: "/lender/investment/balances",
+        },
+
+        {
+          id: 44,
           title: "Recurring Investments",
           path: "/lender/investment/recurring-investments",
         },

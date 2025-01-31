@@ -55,7 +55,7 @@ const Lender = ({
 
   useEffect(() => {
     fetchAllLender(currentPage);
-  }, [currentPage,searchData,filterData]);
+  }, [currentPage, searchData, filterData]);
 
   const fetchAllLender = async (page: number) => {
     try {
@@ -79,12 +79,14 @@ const Lender = ({
         .get(`/admin/user?${queryString}`)
         .then((response: AxiosResponse) => {
           console.log("Response:", response.data);
-          const { totalPages, currentPage, users } = response.data.data;
+          const { currentPage, users } = response.data.data;
 
           const lender = users.filter((u: Users) => u.role === "LENDER");
-          if (lender) {
+          if (lender.length>0) {
             // setTotalCount(totalCount);
-            setTotalPages(totalPages);
+            const lenderCount = lender.length;
+            const totalPages = Math.ceil(lenderCount / limit);
+            setTotalPages(totalPages || 1);
             setCurrentPage(currentPage);
             setLenderData(lender);
             toast.success("All Lender fetched successfully!");
@@ -278,50 +280,41 @@ const Lender = ({
         </div>
         <Pagination>
           <PaginationContent className="mt-8">
+            {/* Previous Page Button */}
             <PaginationItem>
               <PaginationPrevious
                 href="#"
-                className={`${
-                  currentPage === 1 ? "pointer-events-none opacity-50" : ""
-                }`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  if (currentPage > 1) {
-                    setCurrentPage((prev) => prev - 1);
-                  }
-                }}
-              />
+                onClick={() =>
+                  currentPage > 1 && setCurrentPage(currentPage - 1)
+                }
+                className={`cursor-pointer ${currentPage === 1 ? "opacity-45 cursor-not-allowed" : "cursor-pointer"} `}
+              >
+                Prev
+              </PaginationPrevious>
             </PaginationItem>
 
-            {[...Array(totalPages)].map((_, index) => (
-              <PaginationItem key={index}>
+            {Array.from({ length: totalPages }, (_, index) => (
+              <PaginationItem key={index + 1}>
                 <PaginationLink
                   href="#"
-                  isActive={currentPage === index + 1}
                   onClick={() => setCurrentPage(index + 1)}
+                  className={`cursor-pointer ${currentPage === index + 1 ? "text-blue-500 p-2 border" : ""}`}
                 >
                   {index + 1}
                 </PaginationLink>
               </PaginationItem>
             ))}
 
-            {totalPages > 5 && <PaginationEllipsis />}
-
             <PaginationItem>
               <PaginationNext
                 href="#"
-                className={`${
-                  currentPage === totalPages
-                    ? "pointer-events-none opacity-50"
-                    : ""
-                }`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  if (currentPage < totalPages) {
-                    setCurrentPage((prev) => prev + 1);
-                  }
-                }}
-              />
+                onClick={() =>
+                  currentPage < totalPages && setCurrentPage(currentPage + 1)
+                }
+                className={` ${currentPage === totalPages ? "opacity-45 cursor-not-allowed" : "cursor-pointer"} `}
+              >
+                Next
+              </PaginationNext>
             </PaginationItem>
           </PaginationContent>
         </Pagination>
