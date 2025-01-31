@@ -94,9 +94,8 @@ export class LenderService {
       let endDate: Date | undefined;
 
       if (date) {
-        const [start, end] = date.split('-');
-        startDate = new Date(start);
-        endDate = new Date(end);
+        startDate = new Date(date);
+        endDate = new Date(date);
         endDate.setDate(endDate.getDate() + 1);
       }
 

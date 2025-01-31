@@ -4,6 +4,7 @@ import {
   UnauthorizedException,
   BadRequestException,
   Logger,
+  NotFoundException,
 } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcrypt';
@@ -227,11 +228,11 @@ export class AuthService {
       const parser = new UAParser(userAgent);
       const deviceType = parser.getDevice().type || 'desktop';
       console.log(parser.getDevice());
-      const exists = await this.prisma.visit.findMany({
+      const exists = await this.prisma.visit.findFirst({
         where: { ip },
       });
       if (exists) {
-        return null;
+        throw new NotFoundException('Visit already exists');
       }
       return this.prisma.visit.create({
         data: { ip, userAgent, deviceType },

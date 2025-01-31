@@ -62,12 +62,10 @@ export class InvesterService {
       let startDate: Date | undefined;
       let endDate: Date | undefined;
       if (date) {
-        const [start, end] = date.split(' - ');
-        startDate = new Date(start);
-        endDate = new Date(end);
+        startDate = new Date(date);
+        endDate = new Date(date);
         endDate.setDate(endDate.getDate() + 1);
       }
-      console.log(page, limit);
       const skip = (page - 1) * limit;
       const investers = await this.Prisma.invester.findMany({
         skip,
@@ -84,7 +82,15 @@ export class InvesterService {
         orderBy: { createdAt: 'desc' },
       });
       const totalCount = await this.Prisma.invester.count({
-        where: { userId },
+        where: {
+          userId,
+          status: status || undefined,
+          fullName: { contains: search, mode: 'insensitive' },
+          createdAt: {
+            gte: startDate,
+            lte: endDate,
+          },
+        },
       });
 
       return {
@@ -95,7 +101,7 @@ export class InvesterService {
       };
     } catch (error) {
       throw new BadRequestException(
-        error?.meta?.cause || error?.message || 'Failed to update invester',
+        error?.meta?.cause || error?.message || 'Failed to get all invester',
       );
     }
   }
