@@ -23,12 +23,13 @@ export class AdminController {
 
   @Get('/loan')
   findAllAdmin(@Query() query) {
-    const { page, limit, status } = query;
-    console.log(query);
+    const { page, limit, status, search, date } = query;
     return this.adminService.findAllLoanForAdmin(
       Number(page),
       Number(limit),
       status,
+      search,
+      date,
     );
   }
 
