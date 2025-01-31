@@ -53,7 +53,9 @@ const Page = () => {
 
   useEffect(() => {
     fetchApprovedInvesment(currentPage);
-  }, [currentPage,searchData,filterData]);
+  }, [currentPage, searchData, filterData]);
+
+  // const planName = activeTab.charAt(0).toUpperCase() + activeTab.slice(1);
 
   const fetchApprovedInvesment = async (page: number) => {
     try {
@@ -71,6 +73,9 @@ const Page = () => {
       if (searchData) {
         params.search = searchData;
       }
+      // if (planName) {
+      //   params.planName = planName;
+      // }
 
       const queryString = new URLSearchParams(params).toString();
 
@@ -210,8 +215,6 @@ const Page = () => {
               </PopoverContent>
             </Popover>
           </div>
-
-         
         </div>
       </div>
 

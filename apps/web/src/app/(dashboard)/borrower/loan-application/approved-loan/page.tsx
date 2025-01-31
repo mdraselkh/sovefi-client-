@@ -163,13 +163,10 @@ const Page = () => {
           const data = response.data.data;
           if (data?.loans && Array.isArray(data.loans)) {
             setTotalPages(data.totalPages || 1);
-            const approvedata = data.loans.filter(
-              (d: { status: string }) => d.status === "Approved"
-            );
 
-            setAllLoanData(approvedata);
+            setAllLoanData(data.loans);
             setApprovedLoanData({
-              loans: approvedata,
+              loans: data.loans,
               totalPages: data.totalPages || 1,
             });
             toast.success("Approved loans fetched successfully!");

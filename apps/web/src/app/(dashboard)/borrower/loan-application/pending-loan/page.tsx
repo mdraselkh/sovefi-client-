@@ -96,7 +96,7 @@ const Page = () => {
     fetchPendingLoan(currentPage);
   }, [currentPage, searchData, filterData]);
 
-  const status='Pending';
+  const status = "Pending";
 
   const fetchPendingLoan = async (page: number) => {
     try {
@@ -128,14 +128,11 @@ const Page = () => {
           const data = response.data.data;
           if (data?.loans && Array.isArray(data.loans)) {
             setTotalPages(data.totalPages || 1);
-            const pendingdata = data.loans.filter(
-              (d: { status: string }) => d.status === "Pending"
-            );
 
-            setAllLoanData(pendingdata);
+            setAllLoanData(data.loans);
             setCurrentPage(data.currentPage || 1);
             setPendingLoanData({
-              loans: pendingdata,
+              loans: data.loans,
               totalPages: data.totalPages || 1,
             });
             toast.success("Pending loans fetched successfully!");
