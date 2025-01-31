@@ -39,7 +39,7 @@ export class LenderController {
   @Get()
   findAll(@Req() req, @Query() query) {
     console.log(query);
-    const { page, limit, search, date } = query;
+    const { page, limit, search, date, status } = query;
     const userId = req.user.id;
     return this.lenderService.findAll(
       +userId,
@@ -47,6 +47,7 @@ export class LenderController {
       Number(limit),
       search,
       date,
+      status,
     );
   }
 

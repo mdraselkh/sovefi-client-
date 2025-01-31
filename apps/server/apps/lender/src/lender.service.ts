@@ -80,9 +80,9 @@ export class LenderService {
     userId: number,
     page: number = 1,
     limit: number = 100,
-    status?: status,
     search?: string,
     date?: string,
+    status?: status,
   ) {
     try {
       // Validate and sanitize pagination inputs
