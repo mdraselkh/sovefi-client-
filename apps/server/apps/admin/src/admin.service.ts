@@ -59,8 +59,19 @@ export class AdminService {
     page: number = 1,
     limit: number = 10,
     status?: status,
+    search?: string,
+    date?: string,
   ) {
     try {
+      let startDate: Date | undefined;
+      let endDate: Date | undefined;
+
+      if (date) {
+        startDate = new Date(date);
+        endDate = new Date(date);
+        endDate.setDate(endDate.getDate() + 1);
+      }
+
       const skip = (page - 1) * limit;
 
       const [loans, totalCount] = await Promise.all([
@@ -69,6 +80,13 @@ export class AdminService {
           take: limit,
           where: {
             status: status ? status : undefined,
+            personalInfo: {
+              fullName: { contains: search, mode: 'insensitive' },
+            },
+            createdAt: {
+              gte: startDate,
+              lte: endDate,
+            },
           },
           include: {
             personalInfo: true,
@@ -77,7 +95,16 @@ export class AdminService {
           orderBy: { createdAt: 'desc' },
         }),
         this.prisma.loan.count({
-          where: { status: status ? status : undefined },
+          where: {
+            status: status ? status : undefined,
+            personalInfo: {
+              fullName: { contains: search, mode: 'insensitive' },
+            },
+            createdAt: {
+              gte: startDate,
+              lte: endDate,
+            },
+          },
         }), // Total count for pagination metadata
       ]);
 
