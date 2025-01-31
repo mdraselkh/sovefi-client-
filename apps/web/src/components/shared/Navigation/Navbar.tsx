@@ -46,7 +46,7 @@ const Navbar = () => {
       case "BORROWER":
         return `/borrower/${defaultLink}`;
       default:
-        return defaultLink;
+        return '/access-denied';
     }
   };
 

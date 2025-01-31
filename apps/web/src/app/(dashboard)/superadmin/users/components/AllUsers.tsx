@@ -234,7 +234,7 @@ const AllUsers = ({
                           )
                         : "N/A"}
                     </td>
-                    <td className="px-4 py-6 flex gap-3 ">
+                    <td className="px-4 py-6 flex gap-3">
                       <Select
                         value={item.role}
                         onValueChange={(value: string) =>

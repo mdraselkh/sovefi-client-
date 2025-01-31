@@ -2,7 +2,7 @@
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import { ChevronDown, ChevronRight } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useDispatch } from "react-redux";
 import { logout } from "@/redux/store/userSlice";
 
@@ -17,21 +17,20 @@ type User = {
   email: string;
   role: string;
   fullName?: string;
-
 };
 
 const SideBar: React.FC<{ user?: User | null }> = ({ user }) => {
   const router = useRouter();
+  const pathname = usePathname();
   const [activeMenu, setActiveMenu] = useState<number | null>(null);
   const [activeChildId, setActiveChildId] = useState<number | null>(null);
-  // const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
-    const [loadedUser, setLoadedUser] = useState<User | null>(null); 
-  
-    useEffect(() => {
-      if (user) {
-        setLoadedUser(user); 
-      }
-    }, [user]);
+  const [loadedUser, setLoadedUser] = useState<User | null>(null);
+
+  useEffect(() => {
+    if (user) {
+      setLoadedUser(user);
+    }
+  }, [user]);
 
   const menuItems: MenuItem[] = [
     {
@@ -108,13 +107,7 @@ const SideBar: React.FC<{ user?: User | null }> = ({ user }) => {
     },
   ];
 
-  // const handleMenuClick = (id: number, path?: string) => {
-  //   setActiveMenu(activeMenu === id ? null : id);
-  //   setActiveChildId(null);
-  //   if (path) {
-  //     router.push(path);
-  //   }
-  // };
+
   const dispatch = useDispatch();
   const handleMenuClick = (id: number, path?: string) => {
     if (id === 7) {
@@ -146,7 +139,12 @@ const SideBar: React.FC<{ user?: User | null }> = ({ user }) => {
         />
 
         {loadedUser ? (
-          <p className="text-lg text-gray-100">{loadedUser?.email}</p>
+          <div className="flex flex-col items-center justify-center gap-2">
+            <p className="text-lg text-gray-100">{loadedUser?.email}</p>
+            <p className=" text-white font-semibold px-2 rounded-l-full rounded-r-full bg-slate-400">
+              {loadedUser?.role}
+            </p>
+          </div>
         ) : (
           <p>Loading...</p>
         )}
@@ -160,7 +158,7 @@ const SideBar: React.FC<{ user?: User | null }> = ({ user }) => {
               <div
                 onClick={() => handleMenuClick(item.id, item.path)}
                 className={`flex items-center justify-between w-full  py-3 cursor-pointer rounded-lg ${
-                  activeMenu === item.id ? " text-white" : "text-black"
+                  pathname === item.path || activeMenu === item.id ? " text-white" : "text-black"
                 }`}
               >
                 <div className="flex items-center gap-3">
@@ -189,7 +187,7 @@ const SideBar: React.FC<{ user?: User | null }> = ({ user }) => {
                       key={child.id}
                       onClick={() => handleChildClick(child.id, child.path)}
                       className={`px-4 flex items-center gap-2 py-2 rounded-lg cursor-pointer ${
-                        activeChildId === child.id
+                        pathname=== child.path || activeChildId === child.id
                           ? "text-white "
                           : "text-black"
                       }`}

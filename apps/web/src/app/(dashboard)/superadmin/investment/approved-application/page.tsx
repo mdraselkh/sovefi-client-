@@ -23,6 +23,16 @@ import {
 import { Modal } from "@/components/ui/Modal";
 import ViewInvestmentModal from "../components/ViewInvestmentModel";
 import LoadingSpinner from "@/app/(dashboard)/components/LoadingSpinner";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import { Button } from "@/components/ui/button";
+import { Calendar1Icon } from "lucide-react";
+import { Calendar } from "@/components/ui/calendar";
+import { format } from "date-fns";
+import { cn } from "@/lib/utils";
 
 interface ApprovedData {
   id: number;
@@ -51,15 +61,50 @@ const Page = () => {
   const [loading, setLoading] = useState(true);
   const limit = 10;
 
+    const [searchData, setSearchData] = useState<string>("");
+    const [filterData, setFilterData] = useState<string | null>(null);
+  
+    const [date, setDate] = React.useState<Date>();
+  
+    const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
+      setSearchData(e.target.value);
+    };
+  
+    const handleDateFilter = (selectedDate: Date | undefined) => {
+      if (selectedDate) {
+        setDate(selectedDate);
+        setFilterData(format(selectedDate, "yyyy-MM-dd"));
+      } else {
+        setDate(undefined);
+        setFilterData(null);
+      }
+    };
+
   useEffect(() => {
     fetchApprovedInvesment(currentPage);
-  }, [currentPage]);
+  }, [currentPage,searchData,filterData]);
 
   const fetchApprovedInvesment = async (page: number) => {
     try {
       setLoading(true);
+
+      const params: Record<string, string> = {
+        page: String(page),
+        limit: String(limit),
+      };
+
+      if (filterData) {
+        params.date = filterData;
+      }
+
+      if (searchData) {
+        params.search = searchData;
+      }
+
+      const queryString = new URLSearchParams(params).toString();
+
       axiosInstance
-        .get(`/admin/invester?page=${page}&limit=${limit}`)
+        .get(`/admin/invester?${queryString}`)
         .then((response: AxiosResponse) => {
           console.log("Response:", response.data);
           const { totalPages, currentPage, invester } = response.data.data;
@@ -157,6 +202,48 @@ const Page = () => {
         <h1 className="text-black text-xl font-semibold text-left">
           Approved Application
         </h1>
+        <div className="flex items-center justify-end gap-3">
+          {/* Search */}
+          <div className="flex items-center gap-3 px-3 py-3 border rounded-md">
+            <Image src="/search.png" alt="search icon" width={20} height={20} />
+            <input
+              id="search"
+              name="search"
+              type="text"
+              placeholder="Search"
+              className="bg-transparent focus:outline-none text-black"
+              value={searchData}
+              onChange={handleSearch}
+            />
+          </div>
+
+          <div className="flex flex-col items-start gap-3 ">
+            <Popover>
+              <PopoverTrigger asChild>
+                <Button
+                  variant={"outline"}
+                  className={cn(
+                    "w-[240px] justify-start text-left font-normal",
+                    !date && "text-muted-foreground"
+                  )}
+                >
+                  <Calendar1Icon />
+                  {date ? format(date, "PPP") : <span>Filter By Date</span>}
+                </Button>
+              </PopoverTrigger>
+              <PopoverContent className="w-auto p-0" align="start">
+                <Calendar
+                  mode="single"
+                  selected={date}
+                  onSelect={handleDateFilter}
+                  initialFocus
+                />
+              </PopoverContent>
+            </Popover>
+          </div>
+
+         
+        </div>
 
         <div className="overflow-x-auto mt-10 border rounded-xl border-[#64748B]">
          

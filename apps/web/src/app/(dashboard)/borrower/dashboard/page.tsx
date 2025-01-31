@@ -1,3 +1,4 @@
+'use client'
 import {
   Select,
   SelectContent,
@@ -5,12 +6,19 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import React from "react";
+import React, { useState } from "react";
 import LineChart from "./components/LineChart";
 import TransactionHistory from "./components/TransactionHistory";
 import CardSlider from "./components/CardSlider";
 
-const page = () => {
+const Page = () => {
+
+  const [sortOption, setSortOption] = useState("yearly");
+
+  const handleSelectChange = (value: string) => {
+    setSortOption(value);
+  };
+
   return (
     <div className="py-5">
       <p>
@@ -46,7 +54,7 @@ const page = () => {
           <h2 className="text-2xl text-blue-600">$ 24,000.00</h2>
           <div className="flex items-center gap-5">
             <p className="text-text-graylight">Sort By:</p>
-            <Select>
+            <Select onValueChange={handleSelectChange}>
               <SelectTrigger className="w-28 text-sm font-semibold bg-transparent text-text-graylight border-text-graylight rounded-full ">
                 <SelectValue placeholder="Yearly" />
               </SelectTrigger>
@@ -58,7 +66,7 @@ const page = () => {
           </div>
         </div>
         <div className="w-full">
-          <LineChart/>
+          <LineChart sortOption={sortOption}/>
         </div>
       </div>
 
@@ -77,4 +85,4 @@ const page = () => {
   );
 };
 
-export default page;
+export default Page;
