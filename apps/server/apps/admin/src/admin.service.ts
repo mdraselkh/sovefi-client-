@@ -161,6 +161,7 @@ export class AdminService {
     userId: number,
     search?: string,
     date?: string,
+    role?: Role,
   ) {
     try {
       let startDate: Date | undefined;
@@ -183,6 +184,7 @@ export class AdminService {
               gte: startDate,
               lte: endDate,
             },
+            role: role || undefined,
           },
           take: limit,
           orderBy: { createdAt: 'desc' },
@@ -195,6 +197,7 @@ export class AdminService {
               gte: startDate,
               lte: endDate,
             },
+            role: role || undefined,
           },
         }), // Total count for pagination metadata
       ]);
