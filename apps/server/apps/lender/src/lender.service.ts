@@ -128,14 +128,11 @@ export class LenderService {
       ]);
 
       return {
-        success: true,
         loans,
-        meta: {
-          currentPage: page,
-          totalPages: Math.ceil(totalItems / limit),
-          totalItems,
-          limit,
-        },
+        totalCount: totalItems,
+        currentPage: page,
+        totalPages: Math.ceil(totalItems / limit),
+        limit,
       };
     } catch (error) {
       throw new BadRequestException(
