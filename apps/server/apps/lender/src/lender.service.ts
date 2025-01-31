@@ -80,6 +80,7 @@ export class LenderService {
     userId: number,
     page: number = 1,
     limit: number = 100,
+    status?: status,
     search?: string,
     date?: string,
   ) {
@@ -106,6 +107,7 @@ export class LenderService {
           orderBy: { createdAt: 'desc' },
           where: {
             userId,
+            status: status || undefined,
             createdAt: { gte: startDate, lte: endDate },
             personalInfo: {
               fullName: { contains: search, mode: 'insensitive' },
@@ -123,6 +125,7 @@ export class LenderService {
             personalInfo: {
               fullName: { contains: search, mode: 'insensitive' },
             },
+            status: status || undefined,
           },
         }),
       ]);
