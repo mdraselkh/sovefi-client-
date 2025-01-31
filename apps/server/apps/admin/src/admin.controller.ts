@@ -65,8 +65,15 @@ export class AdminController {
   @Get('/user')
   allUser(@Query() query, @Req() req) {
     const userId = req.user.id;
-    const { page, limit, search, date } = query;
-    return this.adminService.allUser(+page, +limit, +userId, search, date);
+    const { page, limit, search, date, role } = query;
+    return this.adminService.allUser(
+      +page,
+      +limit,
+      +userId,
+      search,
+      date,
+      role,
+    );
   }
 
   @Delete('/user/:userId')
