@@ -49,11 +49,10 @@ const Page = () => {
     (state: RootState) => state.user.isAuthenticated
   );
 
-  
-    const [searchData, setSearchData] = useState<string>("");
-    const [filterData, setFilterData] = useState<string | null>(null);
-  
-    const [date, setDate] = React.useState<Date>();
+  const [searchData, setSearchData] = useState<string>("");
+  const [filterData, setFilterData] = useState<string | null>(null);
+
+  const [date, setDate] = React.useState<Date>();
   const [selectedLoan, setSelectedLoan] = useState<LoanDetails | null>(null);
   const [allLoanData, setAllLoanData] = useState<LoanDetails[]>([]);
 
@@ -77,25 +76,25 @@ const Page = () => {
 
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
-  const limit = 10;
+  const limit = 1;
 
-    const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
-      setSearchData(e.target.value);
-    };
-  
-    const handleDateFilter = (selectedDate: Date | undefined) => {
-      if (selectedDate) {
-        setDate(selectedDate);
-        setFilterData(format(selectedDate, "yyyy-MM-dd"));
-      } else {
-        setDate(undefined);
-        setFilterData(null);
-      }
-    };
+  const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setSearchData(e.target.value);
+  };
+
+  const handleDateFilter = (selectedDate: Date | undefined) => {
+    if (selectedDate) {
+      setDate(selectedDate);
+      setFilterData(format(selectedDate, "yyyy-MM-dd"));
+    } else {
+      setDate(undefined);
+      setFilterData(null);
+    }
+  };
 
   useEffect(() => {
     fetchPendingLoan(currentPage);
-  }, [currentPage,searchData,filterData]);
+  }, [currentPage, searchData, filterData]);
 
   const fetchPendingLoan = async (page: number) => {
     try {
@@ -128,6 +127,7 @@ const Page = () => {
             );
 
             setAllLoanData(pendingdata);
+            setCurrentPage(data.currentPage || 1);
             setPendingLoanData({
               loans: pendingdata,
               totalPages: data.totalPages || 1,
@@ -223,7 +223,7 @@ const Page = () => {
         </h1>
         <div className="flex items-end w-full justify-end">
           <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3 px-3 py-3 border rounded-md">
+            <div className="flex items-center gap-3 px-3 py-3 border rounded-md">
               <Image
                 src="/search.png"
                 alt="search icon"
@@ -359,50 +359,41 @@ const Page = () => {
 
           <Pagination>
             <PaginationContent className="mt-8">
+              {/* Previous Page Button */}
               <PaginationItem>
                 <PaginationPrevious
                   href="#"
-                  className={`${
-                    currentPage === 1 ? "pointer-events-none opacity-50" : ""
-                  }`}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    if (currentPage > 1) {
-                      setCurrentPage((prev) => prev - 1);
-                    }
-                  }}
-                />
+                  onClick={() =>
+                    currentPage > 1 && setCurrentPage(currentPage - 1)
+                  }
+                  className={`cursor-pointer ${currentPage === 1 ? "opacity-45 cursor-not-allowed" : "cursor-pointer"} `}
+                >
+                  Prev
+                </PaginationPrevious>
               </PaginationItem>
 
-              {[...Array(totalPages)].map((_, index) => (
-                <PaginationItem key={index}>
+              {Array.from({ length: totalPages }, (_, index) => (
+                <PaginationItem key={index + 1}>
                   <PaginationLink
                     href="#"
-                    isActive={currentPage === index + 1}
                     onClick={() => setCurrentPage(index + 1)}
+                    className={`cursor-pointer ${currentPage === index + 1 ? "text-blue-500 p-2 border" : ""}`}
                   >
                     {index + 1}
                   </PaginationLink>
                 </PaginationItem>
               ))}
 
-              {totalPages > 5 && <PaginationEllipsis />}
-
               <PaginationItem>
                 <PaginationNext
                   href="#"
-                  className={`${
-                    currentPage === totalPages
-                      ? "pointer-events-none opacity-50"
-                      : ""
-                  }`}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    if (currentPage < totalPages) {
-                      setCurrentPage((prev) => prev + 1);
-                    }
-                  }}
-                />
+                  onClick={() =>
+                    currentPage < totalPages && setCurrentPage(currentPage + 1)
+                  }
+                  className={` ${currentPage === totalPages ? "opacity-45 cursor-not-allowed" : "cursor-pointer"} `}
+                >
+                  Next
+                </PaginationNext>
               </PaginationItem>
             </PaginationContent>
           </Pagination>

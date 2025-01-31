@@ -91,11 +91,11 @@ const Page = () => {
   const isAuthenticated = useSelector(
     (state: RootState) => state.user.isAuthenticated
   );
-  
-    const [selectedLoan, setSelectedLoan] = useState<LoanDetails | null>(null);
-    const [allLoanData, setAllLoanData] = useState<LoanDetails[]>([]);
-  
-    const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const [selectedLoan, setSelectedLoan] = useState<LoanDetails | null>(null);
+  const [allLoanData, setAllLoanData] = useState<LoanDetails[]>([]);
+
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   console.log(isAuthenticated, user);
 
@@ -111,31 +111,30 @@ const Page = () => {
   const [totalPages, setTotalPages] = useState(1);
   const limit = 10;
   const status = "Pending";
-    const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(true);
 
-         const [searchData, setSearchData] = useState<string>("");
-            const [filterData, setFilterData] = useState<string | null>(null);
-          
-            const [date, setDate] = React.useState<Date>();
-          
-            const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
-              setSearchData(e.target.value);
-            };
-          
-            const handleDateFilter = (selectedDate: Date | undefined) => {
-              if (selectedDate) {
-                setDate(selectedDate);
-                setFilterData(format(selectedDate, "yyyy-MM-dd"));
-              } else {
-                setDate(undefined);
-                setFilterData(null);
-              }
-            };
-  
+  const [searchData, setSearchData] = useState<string>("");
+  const [filterData, setFilterData] = useState<string | null>(null);
+
+  const [date, setDate] = React.useState<Date>();
+
+  const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setSearchData(e.target.value);
+  };
+
+  const handleDateFilter = (selectedDate: Date | undefined) => {
+    if (selectedDate) {
+      setDate(selectedDate);
+      setFilterData(format(selectedDate, "yyyy-MM-dd"));
+    } else {
+      setDate(undefined);
+      setFilterData(null);
+    }
+  };
 
   useEffect(() => {
     fetchPendingLoan(currentPage);
-  }, [currentPage,searchData,filterData]);
+  }, [currentPage, searchData, filterData]);
 
   const fetchPendingLoan = async (page: number) => {
     try {
@@ -166,6 +165,7 @@ const Page = () => {
           const data = response.data.data;
           if (data?.loans && Array.isArray(data.loans)) {
             setTotalPages(data.totalPages || 1);
+            setCurrentPage(data.currentPage || 1);
             setAllLoanData(data.loans);
             setPendingLoanData({
               loans: data.loans,
@@ -191,7 +191,7 @@ const Page = () => {
       } else {
         console.error("Unexpected error:", error);
       }
-    }finally{
+    } finally {
       setLoading(false);
     }
   };
@@ -234,11 +234,13 @@ const Page = () => {
 
   const handleDelete = async (id: number) => {
     try {
-       axiosInstance
+      axiosInstance
         .delete(`/admin/loan/${id}`)
         .then(() => {
           setPendingLoanData((prevData) => {
-            const updatedLoans = prevData.loans.filter((loan) => loan.id !== id);
+            const updatedLoans = prevData.loans.filter(
+              (loan) => loan.id !== id
+            );
             toast.success("Pending Loan deleted successfully!");
             return {
               ...prevData,
@@ -256,17 +258,17 @@ const Page = () => {
     }
   };
 
-  if(loading){
-    return <LoadingSpinner/>;
+  if (loading) {
+    return <LoadingSpinner />;
   }
 
   return (
     <>
-    <div className="bg-white py-10 px-10 rounded-xl">
-      <h1 className="text-black text-xl font-semibold text-left">
-        Pending Loan Application
-      </h1>
-      <div className="flex items-center justify-end gap-3">
+      <div className="bg-white py-10 px-10 rounded-xl">
+        <h1 className="text-black text-xl font-semibold text-left">
+          Pending Loan Application
+        </h1>
+        <div className="flex items-center justify-end gap-3">
           {/* Search */}
           <div className="flex items-center gap-3 px-3 py-3 border rounded-md">
             <Image src="/search.png" alt="search icon" width={20} height={20} />
@@ -305,58 +307,58 @@ const Page = () => {
               </PopoverContent>
             </Popover>
           </div>
-
-         
         </div>
-     
 
-      <div>
-        <div className="overflow-x-auto mt-10 border rounded-xl border-[#64748B]">
-          <table className="min-w-full table-auto">
-            <thead>
-              <tr className="bg-gray-100 shadow-md border-b border-gray-200 w-full text-[#64748B] text-lg">
-                <th className="px-8 py-6 text-left">Type</th>
-                <th className="px-8 py-6 text-left">Sent Date</th>
-                <th className="px-8 py-6 text-left">Name</th>
-                <th className="px-8 py-6 text-left">Amount</th>
-                <th className="px-8 py-6 text-left">Status</th>
-                <th className="px-8 py-6 text-left">Action</th>
-              </tr>
-            </thead>
-            <tbody>
-              {Array.isArray(pendingLoanData.loans) &&
-              pendingLoanData.loans.length > 0 ? (
-                pendingLoanData.loans.map((item) => (
-                  <tr key={item?.id} className="border-b">
-                    <td className="px-8 py-6">{item?.applicationType}</td>
-                    <td className="px-8 py-6">
-                      {item?.createdAt
-                        ? new Date(item.createdAt).toLocaleDateString("en-US", {
-                            month: "short",
-                            day: "numeric",
-                            year: "numeric",
-                          })
-                        : "N/A"}
-                    </td>
-                    <td className="px-8 py-6">
-                      {item?.personalInfo?.fullName}
-                    </td>
-                    <td className="px-8 py-6">${item?.amount}</td>
-                    <td className="px-8 py-6">
-                      <span
-                        className={`px-4 py-1 font-semibold rounded-r-full rounded-l-full ${
-                          item.status === "Approved"
-                            ? "bg-[#DBEFE2] text-[#26AF4A]"
-                            : item.status === "Pending"
-                              ? "bg-[#E5EBFD] text-[#162176]"
-                              : "bg-gray-200 text-gray-700"
-                        }`}
-                      >
-                        {item.status}
-                      </span>
-                    </td>
-                    <td className="px-8 py-6 flex gap-2">
-                      {/* <button onClick={() => handleEdit(item.id)}>
+        <div>
+          <div className="overflow-x-auto mt-10 border rounded-xl border-[#64748B]">
+            <table className="min-w-full table-auto">
+              <thead>
+                <tr className="bg-gray-100 shadow-md border-b border-gray-200 w-full text-[#64748B] text-lg">
+                  <th className="px-8 py-6 text-left">Type</th>
+                  <th className="px-8 py-6 text-left">Sent Date</th>
+                  <th className="px-8 py-6 text-left">Name</th>
+                  <th className="px-8 py-6 text-left">Amount</th>
+                  <th className="px-8 py-6 text-left">Status</th>
+                  <th className="px-8 py-6 text-left">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {Array.isArray(pendingLoanData.loans) &&
+                pendingLoanData.loans.length > 0 ? (
+                  pendingLoanData.loans.map((item) => (
+                    <tr key={item?.id} className="border-b">
+                      <td className="px-8 py-6">{item?.applicationType}</td>
+                      <td className="px-8 py-6">
+                        {item?.createdAt
+                          ? new Date(item.createdAt).toLocaleDateString(
+                              "en-US",
+                              {
+                                month: "short",
+                                day: "numeric",
+                                year: "numeric",
+                              }
+                            )
+                          : "N/A"}
+                      </td>
+                      <td className="px-8 py-6">
+                        {item?.personalInfo?.fullName}
+                      </td>
+                      <td className="px-8 py-6">${item?.amount}</td>
+                      <td className="px-8 py-6">
+                        <span
+                          className={`px-4 py-1 font-semibold rounded-r-full rounded-l-full ${
+                            item.status === "Approved"
+                              ? "bg-[#DBEFE2] text-[#26AF4A]"
+                              : item.status === "Pending"
+                                ? "bg-[#E5EBFD] text-[#162176]"
+                                : "bg-gray-200 text-gray-700"
+                          }`}
+                        >
+                          {item.status}
+                        </span>
+                      </td>
+                      <td className="px-8 py-6 flex gap-2">
+                        {/* <button onClick={() => handleEdit(item.id)}>
                         <Image
                           src="/edit.svg"
                           alt="edit"
@@ -365,109 +367,100 @@ const Page = () => {
                         />
                       </button> */}
 
-                      <Select
-                        value={item.status}
-                        onValueChange={(value: string) =>
-                          handleStatusChange(item.id, value)
-                        }
-                      >
-                        <SelectTrigger className="w-28 text-sm font-semibold bg-transparent border-none shadow-none focus:outline-none focus:border-none focus:ring-0">
-                          <SelectValue>{item.status}</SelectValue>
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="Approved">Approved</SelectItem>
-                          <SelectItem value="Pending">Pending</SelectItem>
-                          <SelectItem value="Rejected">Rejected</SelectItem>
-                        </SelectContent>
-                      </Select>
-                      <button onClick={() => handleView(item.id)}>
-                        <Image
-                          src="/view.svg"
-                          alt="edit"
-                          width={20}
-                          height={20}
-                        />
-                      </button>
-                      <button onClick={() => handleDelete(item.id)}>
-                        <Image
-                          src="/delete.svg"
-                          alt="edit"
-                          width={20}
-                          height={20}
-                        />
-                      </button>
+                        <Select
+                          value={item.status}
+                          onValueChange={(value: string) =>
+                            handleStatusChange(item.id, value)
+                          }
+                        >
+                          <SelectTrigger className="w-28 text-sm font-semibold bg-transparent border-none shadow-none focus:outline-none focus:border-none focus:ring-0">
+                            <SelectValue>{item.status}</SelectValue>
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="Approved">Approved</SelectItem>
+                            <SelectItem value="Pending">Pending</SelectItem>
+                            <SelectItem value="Rejected">Rejected</SelectItem>
+                          </SelectContent>
+                        </Select>
+                        <button onClick={() => handleView(item.id)}>
+                          <Image
+                            src="/view.svg"
+                            alt="edit"
+                            width={20}
+                            height={20}
+                          />
+                        </button>
+                        <button onClick={() => handleDelete(item.id)}>
+                          <Image
+                            src="/delete.svg"
+                            alt="edit"
+                            width={20}
+                            height={20}
+                          />
+                        </button>
+                      </td>
+                    </tr>
+                  ))
+                ) : (
+                  <tr>
+                    <td colSpan={6} className="py-10 text-center text-gray-500">
+                      No approved loans found.
                     </td>
                   </tr>
-                ))
-              ) : (
-                <tr>
-                  <td colSpan={6} className="py-10 text-center text-gray-500">
-                    No approved loans found.
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
-        </div>
-        <Pagination>
-          <PaginationContent className="mt-8">
-            <PaginationItem>
-              <PaginationPrevious
-                href="#"
-                className={`${
-                  currentPage === 1 ? "pointer-events-none opacity-50" : ""
-                }`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  if (currentPage > 1) {
-                    setCurrentPage((prev) => prev - 1);
-                  }
-                }}
-              />
-            </PaginationItem>
-
-            {[...Array(totalPages)].map((_, index) => (
-              <PaginationItem key={index}>
-                <PaginationLink
+                )}
+              </tbody>
+            </table>
+          </div>
+          <Pagination>
+            <PaginationContent className="mt-8">
+              {/* Previous Page Button */}
+              <PaginationItem>
+                <PaginationPrevious
                   href="#"
-                  isActive={currentPage === index + 1}
-                  onClick={() => setCurrentPage(index + 1)}
-                >
-                  {index + 1}
-                </PaginationLink>
-              </PaginationItem>
-            ))}
-
-            {totalPages > 5 && <PaginationEllipsis />}
-
-            <PaginationItem>
-              <PaginationNext
-                href="#"
-                className={`${
-                  currentPage === totalPages
-                    ? "pointer-events-none opacity-50"
-                    : ""
-                }`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  if (currentPage < totalPages) {
-                    setCurrentPage((prev) => prev + 1);
+                  onClick={() =>
+                    currentPage > 1 && setCurrentPage(currentPage - 1)
                   }
-                }}
-              />
-            </PaginationItem>
-          </PaginationContent>
-        </Pagination>
+                  className={`cursor-pointer ${currentPage===1 ? 'opacity-45 cursor-not-allowed' : 'cursor-pointer'} `}
+                >
+                  Prev
+                </PaginationPrevious>
+              </PaginationItem>
+
+              {Array.from({ length: totalPages }, (_, index) => (
+                <PaginationItem key={index + 1}>
+                  <PaginationLink
+                    href="#"
+                    onClick={() => setCurrentPage(index + 1)}
+                    className={`cursor-pointer ${currentPage === index + 1 ? "text-blue-500 p-2 border" : ""}`}
+                  >
+                    {index + 1}
+                  </PaginationLink>
+                </PaginationItem>
+              ))}
+
+              <PaginationItem>
+                <PaginationNext
+                  href="#"
+                  onClick={() =>
+                    currentPage < totalPages && setCurrentPage(currentPage + 1)
+                  }
+                  className={` ${currentPage===totalPages ? 'opacity-45 cursor-not-allowed' : 'cursor-pointer'} `}
+                >
+                  Next
+                </PaginationNext>
+              </PaginationItem>
+            </PaginationContent>
+          </Pagination>
+        </div>
       </div>
-    </div>
-    <Modal
-    isOpen={isModalOpen}
-    onClose={handleCloseModal}
-    title="Pending Applications Info"
-  >
-    {selectedLoan && <ViewModal selectedLoan={selectedLoan} />}
-  </Modal>
-  </>
+      <Modal
+        isOpen={isModalOpen}
+        onClose={handleCloseModal}
+        title="Pending Applications Info"
+      >
+        {selectedLoan && <ViewModal selectedLoan={selectedLoan} />}
+      </Modal>
+    </>
   );
 };
 

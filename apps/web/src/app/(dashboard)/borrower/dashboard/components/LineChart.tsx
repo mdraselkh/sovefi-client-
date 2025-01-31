@@ -10,9 +10,9 @@ const yearlyData = {
   datasets: [
     {
       label: "Revenue",
-      data: [300, 400, 500, 600], // Yearly data
+      data: [300, 400, 500, 600],
       borderColor: "#22c55e",
-      backgroundColor: "rgba(34, 197, 94, 0.2)",
+      backgroundColor: "transparent",
       fill: true,
       tension: 0.4,
       pointBorderColor: "#22c55e",
@@ -43,7 +43,7 @@ const monthlyData = {
 
 const options = {
   responsive: true,
-  maintainAspectRatio: false,
+  maintainAspectRatio: false, // Allow the chart to fill the parent container
   scales: {
     x: {
       grid: { display: false },
@@ -71,8 +71,11 @@ const options = {
 const LineChart = ({ sortOption }: { sortOption: string }) => {
   const currentData = sortOption === "yearly" ? yearlyData : monthlyData;
   return (
-    <div style={{ height: "300px" }}>
-      <Line data={currentData} options={options} />
+    <div style={{ width: "100%", position: "relative", paddingBottom: "30%" }}>
+     
+      <div style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0 }}>
+        <Line data={currentData} options={options} />
+      </div>
     </div>
   );
 };

@@ -6,8 +6,8 @@ import Image from 'next/image';
 
 
 const cards = [
-  { image: '/card1.png' },
-  { image: '/card2.png' },
+  { image: '/cardImg.png' },
+  { image: '/cardImg.png' },
 ];
 
 const CardSlider = () => {

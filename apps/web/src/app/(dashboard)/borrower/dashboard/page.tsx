@@ -20,7 +20,7 @@ const Page = () => {
   };
 
   return (
-    <div className="py-5">
+    <div className="py-5 ">
       <p>
         Next Repayment Date:{" "}
         <span className="text-text-graylight text-sm"> 01/02/2025</span>
@@ -49,7 +49,7 @@ const Page = () => {
       </div>
 
       <p className="px-6 mt-16">Total Loan Repayment</p>
-      <div className="my-4 p-6 border-t border-b flex flex-col items-start gap-10">
+      <div className="my-4 bg-white p-6 border-t border-b flex flex-col items-start gap-10">
         <div className="flex items-center w-full justify-between">
           <h2 className="text-2xl text-blue-600">$ 24,000.00</h2>
           <div className="flex items-center gap-5">
@@ -59,8 +59,8 @@ const Page = () => {
                 <SelectValue placeholder="Yearly" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="method1">Yearly</SelectItem>
-                <SelectItem value="method">Monthly</SelectItem>
+                <SelectItem value="yearly">Yearly</SelectItem>
+                <SelectItem value="monthly">Monthly</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -70,7 +70,7 @@ const Page = () => {
         </div>
       </div>
 
-      <div className="mt-8 px-4 flex items-start justify-between gap-10">
+      <div className="mt-8 px-4 flex  items-start justify-between gap-10">
         <div className="w-1/2">
         <TransactionHistory/>
 
