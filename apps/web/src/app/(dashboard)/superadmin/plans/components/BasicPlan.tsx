@@ -5,7 +5,6 @@ import React, { useState } from "react";
 import {
   Pagination,
   PaginationContent,
-  PaginationEllipsis,
   PaginationItem,
   PaginationLink,
   PaginationNext,
@@ -31,8 +30,6 @@ const BasicPlan: React.FC<BasicPlanProps> = ({
   setCurrentPage,
   totalPages,
 }) => {
-  const data = approvedData.filter((d) => d.planName === "Basic Plan");
-  const [filterData, setFilterData] = useState<InvestmentJoinedData[]>(data);
   const [selectedPlan, setSelectedPlan] = useState<InvestmentJoinedData | null>(
     null
   );
@@ -43,7 +40,7 @@ const BasicPlan: React.FC<BasicPlanProps> = ({
   // };
 
   const handleView = (id: number) => {
-    const planData = filterData.find((item) => item.id === id);
+    const planData = approvedData.find((item) => item.id === id);
     if (planData) {
       setSelectedPlan(planData);
       setIsModalOpen(true);
@@ -57,14 +54,12 @@ const BasicPlan: React.FC<BasicPlanProps> = ({
 
   const handleDelete = (id: number) => {
     axiosInstance
-      .delete(`/admin/user/${id}`)
+      .delete(`/admin/invester/${id}`)
       .then((response) => {
         console.log("Delete successful:", response.data);
         toast.success("Plan Data deleted successfully!");
 
-        setFilterData((prevData) =>
-          prevData.filter((user) => user.userId !== id)
-        );
+       
         setApprovedData((prevData) =>
           prevData.filter((user) => user.userId !== id)
         );
@@ -75,7 +70,7 @@ const BasicPlan: React.FC<BasicPlanProps> = ({
       });
   };
 
-  console.log(filterData);
+  console.log(approvedData);
 
   return (
     <>
@@ -92,8 +87,8 @@ const BasicPlan: React.FC<BasicPlanProps> = ({
               </tr>
             </thead>
             <tbody>
-              {filterData.length > 0 ? (
-                filterData.map((item) => (
+              {approvedData.length > 0 ? (
+                approvedData.map((item) => (
                   <tr key={item.id} className="border-b">
                     <td className="px-8 py-6 flex items-center gap-3">
                       <Image
@@ -157,7 +152,7 @@ const BasicPlan: React.FC<BasicPlanProps> = ({
                           height={20}
                         />
                       </button>
-                      <button onClick={() => handleDelete(item.userId)}>
+                      <button onClick={() => handleDelete(item.id)}>
                         <Image
                           src="/delete.svg"
                           alt="edit"
