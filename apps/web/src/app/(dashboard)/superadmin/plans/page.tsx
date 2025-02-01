@@ -21,6 +21,14 @@ import { Calendar1Icon } from "lucide-react";
 import { Calendar } from "@/components/ui/calendar";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
+import {
+  Pagination,
+  PaginationContent,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from "@/components/ui/pagination";
 
 const Page = () => {
   const [activeTab, setActiveTab] = useState<string>("basic-plan");
@@ -53,14 +61,12 @@ const Page = () => {
 
   useEffect(() => {
     fetchApprovedInvesment(currentPage);
-  }, [currentPage, searchData, filterData,activeTab]);
+  }, [currentPage, searchData, filterData, activeTab]);
 
   const planName = activeTab
-  .split("-")
-  .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-  .join(" ");
-
-  
+    .split("-")
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
 
   const fetchApprovedInvesment = async (page: number) => {
     try {
@@ -83,7 +89,6 @@ const Page = () => {
       }
 
       const queryString = new URLSearchParams(params).toString();
-      
 
       axiosInstance
         .get(`/admin/invester?${queryString}`)
@@ -234,6 +239,72 @@ const Page = () => {
             setApprovedData={setApprovedData}
           />
         )}
+        {activeTab === "basic-plan" && approvedData.length === 0 && (
+          <div>
+            <div className="overflow-x-auto mt-10 border rounded-xl border-[#64748B]">
+              <table className="min-w-full table-auto">
+                <thead>
+                  <tr className="bg-gray-100 shadow-md border-b border-gray-200 text-[#64748B] text-lg">
+                    <th className="px-8 py-6 text-left">Username</th>
+                    <th className="px-8 py-6 text-left">Phone</th>
+                    <th className="px-8 py-6 text-left">Plan Name</th>
+                    <th className="px-8 py-6 text-left">Date Joined</th>
+                    <th className="px-8 py-6 text-left">Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td colSpan={6} className="py-10 text-center text-gray-500">
+                      No basic plan data found.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <Pagination>
+              <PaginationContent className="mt-8">
+                {/* Previous Page Button */}
+                <PaginationItem>
+                  <PaginationPrevious
+                    href="#"
+                    onClick={() =>
+                      currentPage > 1 && setCurrentPage(currentPage - 1)
+                    }
+                    className={`cursor-pointer ${currentPage === 1 ? "opacity-45 cursor-not-allowed" : "cursor-pointer"} `}
+                  >
+                    Prev
+                  </PaginationPrevious>
+                </PaginationItem>
+
+                {Array.from({ length: totalPages }, (_, index) => (
+                  <PaginationItem key={index + 1}>
+                    <PaginationLink
+                      href="#"
+                      onClick={() => setCurrentPage(index + 1)}
+                      className={`cursor-pointer ${currentPage === index + 1 ? "text-blue-500 p-2 border" : ""}`}
+                    >
+                      {index + 1}
+                    </PaginationLink>
+                  </PaginationItem>
+                ))}
+
+                <PaginationItem>
+                  <PaginationNext
+                    href="#"
+                    onClick={() =>
+                      currentPage < totalPages &&
+                      setCurrentPage(currentPage + 1)
+                    }
+                    className={` ${currentPage === totalPages ? "opacity-45 cursor-not-allowed" : "cursor-pointer"} `}
+                  >
+                    Next
+                  </PaginationNext>
+                </PaginationItem>
+              </PaginationContent>
+            </Pagination>
+          </div>
+        )}
+
         {activeTab === "silver-plan" && (
           <SilverPlan
             approvedData={approvedData}
