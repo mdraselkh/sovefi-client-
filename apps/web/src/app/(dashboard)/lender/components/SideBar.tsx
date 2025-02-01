@@ -95,6 +95,11 @@ const SideBar: React.FC<{ user?: User | null }> = ({ user }) => {
           title: "Withdrawals",
           path: "/lender/transfer/withdrawals",
         },
+        {
+          id: 53,
+          title: "Account Transfer",
+          path: "/lender/transfer/account-transfer",
+        },
       ],
     },
 
