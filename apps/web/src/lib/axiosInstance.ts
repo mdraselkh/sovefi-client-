@@ -3,7 +3,6 @@ const baseURL='http://localhost:5000';
 import Cookies from "js-cookie";
 
 
-
 const axiosInstance = axios.create({
   
   baseURL,
