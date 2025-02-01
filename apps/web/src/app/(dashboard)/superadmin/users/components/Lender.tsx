@@ -14,7 +14,6 @@ import axios, { AxiosResponse } from "axios";
 import {
   Pagination,
   PaginationContent,
-  PaginationEllipsis,
   PaginationItem,
   PaginationLink,
   PaginationNext,

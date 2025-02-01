@@ -5,7 +5,6 @@ import React, { useState } from "react";
 import {
   Pagination,
   PaginationContent,
-  PaginationEllipsis,
   PaginationItem,
   PaginationLink,
   PaginationNext,
@@ -31,20 +30,11 @@ const GoldPlan: React.FC<GoldPlanProps> = ({
   setCurrentPage,
   totalPages,
 }) => {
-  const data = approvedData.filter((d) => d.planName === "Gold Plan");
-    const [filterData, setFilterData] = useState<InvestmentJoinedData[]>(data);
-  
-    const [selectedPlan, setSelectedPlan] = useState<InvestmentJoinedData | null>(
-      null
-    );
-    const [isModalOpen, setIsModalOpen] = useState(false);
-
-  // const handleEdit = (id: number) => {
-  //   console.log(`Edit action triggered for ${id}`);
-  // };
+  const [selectedPlan, setSelectedPlan] = useState<InvestmentJoinedData | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   const handleView = (id: number) => {
-    const planData = filterData.find((item) => item.id === id);
+    const planData = approvedData.find((item) => item.id === id);
     if (planData) {
       setSelectedPlan(planData);
       setIsModalOpen(true);
@@ -56,21 +46,23 @@ const GoldPlan: React.FC<GoldPlanProps> = ({
     setSelectedPlan(null);
   };
 
+  console.log(approvedData);
+
   const handleDelete = (id: number) => {
+    // toast.loading("Deleting plan...");
+
     axiosInstance
-      .delete(`/admin/user/${id}`)
+      .delete(`/admin/invester/${id}`)
       .then((response) => {
-        console.log("Delete successful:", response.data);
         toast.success("Plan Data deleted successfully!");
-
-        const updatedData = filterData.filter((user) => user.id !== id);
-        setApprovedData((prevData) => prevData.filter((user) => user.id !== id));
-
-        setFilterData(updatedData);
+        console.log(response.data);
+        const updatedData = approvedData.filter((user) => user.id !== id);
+        setApprovedData(updatedData);
+        console.log(approvedData);
       })
       .catch((error) => {
         console.error("Delete failed:", error);
-        toast.error("Failed to delete user.");
+        toast.error("Failed to delete plan.");
       });
   };
 
@@ -89,8 +81,8 @@ const GoldPlan: React.FC<GoldPlanProps> = ({
               </tr>
             </thead>
             <tbody>
-              {filterData.length > 0 ? (
-                filterData.map((item) => (
+              {approvedData.length > 0 ? (
+                approvedData.map((item) => (
                   <tr key={item.id} className="border-b">
                     <td className="px-8 py-6 flex items-center gap-3">
                       <Image
@@ -101,69 +93,45 @@ const GoldPlan: React.FC<GoldPlanProps> = ({
                         className="w-14 h-14"
                       />
                       <div className="flex flex-col items-start gap-1">
-                        <p className="font-semibold text-[#020817]">
-                          {item.fullName}
-                        </p>
+                        <p className="font-semibold text-[#020817]">{item.fullName}</p>
                         <p className="text-[#64748B]">{item.email}</p>
                       </div>
                     </td>
                     <td className="px-8 py-6 text-[#64748B]">{item.phone}</td>
-
                     <td className="px-8 py-6">
                       <span
                         className={`px-4 py-1 font-semibold rounded-r-full rounded-l-full capitalize ${
                           item.planName === "Basic Plan"
                             ? "bg-[#DBEFE2] text-[#26AF4A]"
                             : item.planName === "Silver Plan"
-                              ? "bg-[#E5EBFD] text-[#162176]"
-                              : item.planName === "Gold Plan"
-                                ? "bg-[#faf4d5] text-[#f1d532]"
-                                : item.planName === "Diamond Plan"
-                                  ? "bg-[#e4f3f8] text-[#2b85b1]"
-                                  : item.planName === "Platinum Plan"
-                                    ? "bg-[#e1e1e1] text-[#b8b8b8]"
-                                    : "bg-gray-200 text-gray-700"
+                            ? "bg-[#E5EBFD] text-[#162176]"
+                            : item.planName === "Gold Plan"
+                            ? "bg-[#faf4d5] text-[#f1d532]"
+                            : item.planName === "Diamond Plan"
+                            ? "bg-[#e4f3f8] text-[#2b85b1]"
+                            : item.planName === "Platinum Plan"
+                            ? "bg-[#e1e1e1] text-[#b8b8b8]"
+                            : "bg-gray-200 text-gray-700"
                         }`}
                       >
                         {item.planName}
                       </span>
                     </td>
                     <td className="px-8 py-6 text-[#64748B]">
-                    {item?.createdAt
-                        ? new Date(item.createdAt).toLocaleDateString(
-                            "en-US",
-                            {
-                              month: "short",
-                              day: "numeric",
-                              year: "numeric",
-                            }
-                          )
+                      {item?.createdAt
+                        ? new Date(item.createdAt).toLocaleDateString("en-US", {
+                            month: "short",
+                            day: "numeric",
+                            year: "numeric",
+                          })
                         : "N/A"}
                     </td>
                     <td className="px-8 py-6 flex gap-3">
-                      {/* <button onClick={() => handleEdit(item.id)}>
-                      <Image
-                        src="/edit.svg"
-                        alt="edit"
-                        width={20}
-                        height={20}
-                      />
-                    </button> */}
                       <button onClick={() => handleView(item.id)}>
-                        <Image
-                          src="/view.svg"
-                          alt="edit"
-                          width={20}
-                          height={20}
-                        />
+                        <Image src="/view.svg" alt="view" width={20} height={20} />
                       </button>
                       <button onClick={() => handleDelete(item.id)}>
-                        <Image
-                          src="/delete.svg"
-                          alt="edit"
-                          width={20}
-                          height={20}
-                        />
+                        <Image src="/delete.svg" alt="delete" width={20} height={20} />
                       </button>
                     </td>
                   </tr>
@@ -178,47 +146,44 @@ const GoldPlan: React.FC<GoldPlanProps> = ({
             </tbody>
           </table>
         </div>
+
         <Pagination>
-                    <PaginationContent className="mt-8">
-                      {/* Previous Page Button */}
-                      <PaginationItem>
-                        <PaginationPrevious
-                          href="#"
-                          onClick={() =>
-                            currentPage > 1 && setCurrentPage(currentPage - 1)
-                          }
-                          className={`cursor-pointer ${currentPage === 1 ? "opacity-45 cursor-not-allowed" : "cursor-pointer"} `}
-                        >
-                          Prev
-                        </PaginationPrevious>
-                      </PaginationItem>
-        
-                      {Array.from({ length: totalPages }, (_, index) => (
-                        <PaginationItem key={index + 1}>
-                          <PaginationLink
-                            href="#"
-                            onClick={() => setCurrentPage(index + 1)}
-                            className={`cursor-pointer ${currentPage === index + 1 ? "text-blue-500 p-2 border" : ""}`}
-                          >
-                            {index + 1}
-                          </PaginationLink>
-                        </PaginationItem>
-                      ))}
-        
-                      <PaginationItem>
-                        <PaginationNext
-                          href="#"
-                          onClick={() =>
-                            currentPage < totalPages && setCurrentPage(currentPage + 1)
-                          }
-                          className={` ${currentPage === totalPages ? "opacity-45 cursor-not-allowed" : "cursor-pointer"} `}
-                        >
-                          Next
-                        </PaginationNext>
-                      </PaginationItem>
-                    </PaginationContent>
-                  </Pagination>
+          <PaginationContent className="mt-8">
+            <PaginationItem>
+              <PaginationPrevious
+                href="#"
+                onClick={() => currentPage > 1 && setCurrentPage(currentPage - 1)}
+                className={`cursor-pointer ${currentPage === 1 ? "opacity-45 cursor-not-allowed" : ""}`}
+              >
+                Prev
+              </PaginationPrevious>
+            </PaginationItem>
+
+            {Array.from({ length: totalPages }, (_, index) => (
+              <PaginationItem key={index + 1}>
+                <PaginationLink
+                  href="#"
+                  onClick={() => setCurrentPage(index + 1)}
+                  className={`cursor-pointer ${currentPage === index + 1 ? "text-blue-500 p-2 border" : ""}`}
+                >
+                  {index + 1}
+                </PaginationLink>
+              </PaginationItem>
+            ))}
+
+            <PaginationItem>
+              <PaginationNext
+                href="#"
+                onClick={() => currentPage < totalPages && setCurrentPage(currentPage + 1)}
+                className={`cursor-pointer ${currentPage === totalPages ? "opacity-45 cursor-not-allowed" : ""}`}
+              >
+                Next
+              </PaginationNext>
+            </PaginationItem>
+          </PaginationContent>
+        </Pagination>
       </div>
+
       <Modal isOpen={isModalOpen} onClose={handleCloseModal} title="Plans Info">
         {selectedPlan && <ViewPlanModal selectedPlan={selectedPlan} />}
       </Modal>

@@ -23,7 +23,7 @@ import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 
 const Page = () => {
-  const [activeTab, setActiveTab] = useState<string>("basic");
+  const [activeTab, setActiveTab] = useState<string>("basic-plan");
   const [approvedData, setApprovedData] = useState<InvestmentJoinedData[]>([]);
 
   const [currentPage, setCurrentPage] = useState(1);
@@ -53,9 +53,14 @@ const Page = () => {
 
   useEffect(() => {
     fetchApprovedInvesment(currentPage);
-  }, [currentPage, searchData, filterData]);
+  }, [currentPage, searchData, filterData,activeTab]);
 
-  // const planName = activeTab.charAt(0).toUpperCase() + activeTab.slice(1);
+  const planName = activeTab
+  .split("-")
+  .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+  .join(" ");
+
+  
 
   const fetchApprovedInvesment = async (page: number) => {
     try {
@@ -73,11 +78,12 @@ const Page = () => {
       if (searchData) {
         params.search = searchData;
       }
-      // if (planName) {
-      //   params.planName = planName;
-      // }
+      if (planName) {
+        params.planName = planName;
+      }
 
       const queryString = new URLSearchParams(params).toString();
+      
 
       axiosInstance
         .get(`/admin/invester?${queryString}`)
@@ -135,41 +141,41 @@ const Page = () => {
       <div className="flex items-center w-full justify-between mt-5">
         <div className="flex items-center gap-5">
           <button
-            onClick={() => setActiveTab("basic")}
+            onClick={() => setActiveTab("basic-plan")}
             className={`text-lg font-medium ${
-              activeTab === "basic" ? "text-[#2563EB]" : "text-black"
+              activeTab === "basic-plan" ? "text-[#2563EB]" : "text-black"
             }`}
           >
             Basic
           </button>
           <button
-            onClick={() => setActiveTab("silver")}
+            onClick={() => setActiveTab("silver-plan")}
             className={`text-lg font-medium ${
-              activeTab === "silver" ? "text-[#2563EB]" : "text-black"
+              activeTab === "silver-plan" ? "text-[#2563EB]" : "text-black"
             }`}
           >
             Silver
           </button>
           <button
-            onClick={() => setActiveTab("gold")}
+            onClick={() => setActiveTab("gold-plan")}
             className={`text-lg font-medium ${
-              activeTab === "gold" ? "text-[#2563EB]" : "text-black"
+              activeTab === "gold-plan" ? "text-[#2563EB]" : "text-black"
             }`}
           >
             Gold
           </button>
           <button
-            onClick={() => setActiveTab("diamond")}
+            onClick={() => setActiveTab("diamond-plan")}
             className={`text-lg font-medium ${
-              activeTab === "diamond" ? "text-[#2563EB]" : "text-black"
+              activeTab === "diamond-plan" ? "text-[#2563EB]" : "text-black"
             }`}
           >
             Diamond
           </button>
           <button
-            onClick={() => setActiveTab("platinum")}
+            onClick={() => setActiveTab("platinum-plan")}
             className={`text-lg font-medium ${
-              activeTab === "platinum" ? "text-[#2563EB]" : "text-black"
+              activeTab === "platinum-plan" ? "text-[#2563EB]" : "text-black"
             }`}
           >
             Platinum
@@ -219,7 +225,7 @@ const Page = () => {
       </div>
 
       <div>
-        {activeTab === "basic" && approvedData.length > 0 && (
+        {activeTab === "basic-plan" && approvedData.length > 0 && (
           <BasicPlan
             approvedData={approvedData}
             currentPage={currentPage}
@@ -228,7 +234,7 @@ const Page = () => {
             setApprovedData={setApprovedData}
           />
         )}
-        {activeTab === "silver" && (
+        {activeTab === "silver-plan" && (
           <SilverPlan
             approvedData={approvedData}
             currentPage={currentPage}
@@ -237,7 +243,7 @@ const Page = () => {
             setApprovedData={setApprovedData}
           />
         )}
-        {activeTab === "gold" && (
+        {activeTab === "gold-plan" && (
           <GoldPlan
             approvedData={approvedData}
             currentPage={currentPage}
@@ -246,7 +252,7 @@ const Page = () => {
             setApprovedData={setApprovedData}
           />
         )}
-        {activeTab === "diamond" && (
+        {activeTab === "diamond-plan" && (
           <DiamondPlan
             approvedData={approvedData}
             currentPage={currentPage}
@@ -255,7 +261,7 @@ const Page = () => {
             setApprovedData={setApprovedData}
           />
         )}
-        {activeTab === "platinum" && (
+        {activeTab === "platinum-plan" && (
           <PlatinumPlan
             approvedData={approvedData}
             currentPage={currentPage}
