@@ -32,8 +32,6 @@ const DiamondPlan: React.FC<DiamondPlanProps> = ({
 }) => {
   console.log(approvedData);
 
-  const data = approvedData.filter((d) => d.planName === "Diamond Plan");
-  const [filterData, setFilterData] = useState<InvestmentJoinedData[]>(data);
   const [selectedPlan, setSelectedPlan] = useState<InvestmentJoinedData | null>(
     null
   );
@@ -44,7 +42,7 @@ const DiamondPlan: React.FC<DiamondPlanProps> = ({
   // };
 
   const handleView = (id: number) => {
-    const planData = filterData.find((item) => item.id === id);
+    const planData = approvedData.find((item) => item.id === id);
     if (planData) {
       setSelectedPlan(planData);
       setIsModalOpen(true);
@@ -58,15 +56,14 @@ const DiamondPlan: React.FC<DiamondPlanProps> = ({
 
   const handleDelete = (id: number) => {
     axiosInstance
-      .delete(`/admin/user/${id}`)
+      .delete(`/admin/invester/${id}`)
       .then((response) => {
         console.log("Delete successful:", response.data);
         toast.success("Plan Data deleted successfully!");
 
-        const updatedData = filterData.filter((user) => user.id !== id);
-        setApprovedData((prevData) => prevData.filter((user) => user.id !== id));
+        const updatedData = approvedData.filter((user) => user.id !== id);
 
-        setFilterData(updatedData);
+        setApprovedData(updatedData);
       })
       .catch((error) => {
         console.error("Delete failed:", error);
@@ -89,8 +86,8 @@ const DiamondPlan: React.FC<DiamondPlanProps> = ({
               </tr>
             </thead>
             <tbody>
-              {filterData.length > 0 ? (
-                filterData.map((item) => (
+              {approvedData.length > 0 ? (
+                approvedData.map((item) => (
                   <tr key={item.id} className="border-b">
                     <td className="px-8 py-6 flex items-center gap-3">
                       <Image
@@ -129,15 +126,12 @@ const DiamondPlan: React.FC<DiamondPlanProps> = ({
                       </span>
                     </td>
                     <td className="px-8 py-6 text-[#64748B]">
-                    {item?.createdAt
-                        ? new Date(item.createdAt).toLocaleDateString(
-                            "en-US",
-                            {
-                              month: "short",
-                              day: "numeric",
-                              year: "numeric",
-                            }
-                          )
+                      {item?.createdAt
+                        ? new Date(item.createdAt).toLocaleDateString("en-US", {
+                            month: "short",
+                            day: "numeric",
+                            year: "numeric",
+                          })
                         : "N/A"}
                     </td>
                     <td className="px-8 py-6 flex gap-3">
@@ -179,45 +173,45 @@ const DiamondPlan: React.FC<DiamondPlanProps> = ({
           </table>
         </div>
         <Pagination>
-                    <PaginationContent className="mt-8">
-                      {/* Previous Page Button */}
-                      <PaginationItem>
-                        <PaginationPrevious
-                          href="#"
-                          onClick={() =>
-                            currentPage > 1 && setCurrentPage(currentPage - 1)
-                          }
-                          className={`cursor-pointer ${currentPage === 1 ? "opacity-45 cursor-not-allowed" : "cursor-pointer"} `}
-                        >
-                          Prev
-                        </PaginationPrevious>
-                      </PaginationItem>
-        
-                      {Array.from({ length: totalPages }, (_, index) => (
-                        <PaginationItem key={index + 1}>
-                          <PaginationLink
-                            href="#"
-                            onClick={() => setCurrentPage(index + 1)}
-                            className={`cursor-pointer ${currentPage === index + 1 ? "text-blue-500 p-2 border" : ""}`}
-                          >
-                            {index + 1}
-                          </PaginationLink>
-                        </PaginationItem>
-                      ))}
-        
-                      <PaginationItem>
-                        <PaginationNext
-                          href="#"
-                          onClick={() =>
-                            currentPage < totalPages && setCurrentPage(currentPage + 1)
-                          }
-                          className={` ${currentPage === totalPages ? "opacity-45 cursor-not-allowed" : "cursor-pointer"} `}
-                        >
-                          Next
-                        </PaginationNext>
-                      </PaginationItem>
-                    </PaginationContent>
-                  </Pagination>
+          <PaginationContent className="mt-8">
+            {/* Previous Page Button */}
+            <PaginationItem>
+              <PaginationPrevious
+                href="#"
+                onClick={() =>
+                  currentPage > 1 && setCurrentPage(currentPage - 1)
+                }
+                className={`cursor-pointer ${currentPage === 1 ? "opacity-45 cursor-not-allowed" : "cursor-pointer"} `}
+              >
+                Prev
+              </PaginationPrevious>
+            </PaginationItem>
+
+            {Array.from({ length: totalPages }, (_, index) => (
+              <PaginationItem key={index + 1}>
+                <PaginationLink
+                  href="#"
+                  onClick={() => setCurrentPage(index + 1)}
+                  className={`cursor-pointer ${currentPage === index + 1 ? "text-blue-500 p-2 border" : ""}`}
+                >
+                  {index + 1}
+                </PaginationLink>
+              </PaginationItem>
+            ))}
+
+            <PaginationItem>
+              <PaginationNext
+                href="#"
+                onClick={() =>
+                  currentPage < totalPages && setCurrentPage(currentPage + 1)
+                }
+                className={` ${currentPage === totalPages ? "opacity-45 cursor-not-allowed" : "cursor-pointer"} `}
+              >
+                Next
+              </PaginationNext>
+            </PaginationItem>
+          </PaginationContent>
+        </Pagination>
       </div>
       <Modal isOpen={isModalOpen} onClose={handleCloseModal} title="Plans Info">
         {selectedPlan && <ViewPlanModal selectedPlan={selectedPlan} />}

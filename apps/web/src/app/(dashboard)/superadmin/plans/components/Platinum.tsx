@@ -30,8 +30,6 @@ const PlatinumPlan: React.FC<PlatinumPlanProps> = ({
   setCurrentPage,
   totalPages,
 }) => {
-  const data = approvedData.filter((d) => d.planName === "Platinum Plan");
-    const [filterData, setFilterData] = useState<InvestmentJoinedData[]>(data);
   
     const [selectedPlan, setSelectedPlan] = useState<InvestmentJoinedData | null>(
       null
@@ -43,7 +41,7 @@ const PlatinumPlan: React.FC<PlatinumPlanProps> = ({
   // };
 
   const handleView = (id: number) => {
-    const planData = filterData.find((item) => item.id === id);
+    const planData = approvedData.find((item) => item.id === id);
     if (planData) {
       setSelectedPlan(planData);
       setIsModalOpen(true);
@@ -57,15 +55,14 @@ const PlatinumPlan: React.FC<PlatinumPlanProps> = ({
 
   const handleDelete = (id: number) => {
     axiosInstance
-      .delete(`/admin/user/${id}`)
+      .delete(`/admin/invester/${id}`)
       .then((response) => {
         console.log("Delete successful:", response.data);
         toast.success("Plan Data deleted successfully!");
 
-        const updatedData = filterData.filter((user) => user.id !== id);
-        setApprovedData((prevData) => prevData.filter((user) => user.id !== id));
+        const updatedData = approvedData.filter((user) => user.id !== id);
 
-        setFilterData(updatedData);
+        setApprovedData(updatedData);
       })
       .catch((error) => {
         console.error("Delete failed:", error);
@@ -88,8 +85,8 @@ const PlatinumPlan: React.FC<PlatinumPlanProps> = ({
               </tr>
             </thead>
             <tbody>
-              {filterData.length > 0 ? (
-                filterData.map((item) => (
+              {approvedData.length > 0 ? (
+                approvedData.map((item) => (
                   <tr key={item.id} className="border-b">
                     <td className="px-8 py-6 flex items-center gap-3">
                       <Image

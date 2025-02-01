@@ -1,7 +1,10 @@
+import axiosInstance from "@/lib/axiosInstance";
 import React from "react";
+import { toast } from "sonner";
 
 // Define a type for the plan
 interface Plan {
+  id: number;
   name: string;
   price: number;
   description?: string;
@@ -17,31 +20,39 @@ interface ChangePlanModalProps {
 // List of available plans
 const plans: Plan[] = [
   {
-    name: "Basic",
+    id: 1,
+    name: "Basic Plan",
     description:
       "Select the perfect plan for your needs and start growing with us today.",
     price: 20,
   },
   {
-    name: "Silver",
+    id: 2,
+    name: "Silver Plan",
     description:
       "Select the perfect plan for your needs and start growing with us today.",
     price: 40,
   },
   {
-    name: "Gold",
+    id: 3,
+
+    name: "Gold Plan",
     description:
       "Select the perfect plan for your needs and start growing with us today.",
     price: 60,
   },
   {
-    name: "Diamond",
+    id: 4,
+
+    name: "Diamond Plan",
     description:
       "Select the perfect plan for your needs and start growing with us today.",
     price: 80,
   },
   {
-    name: "Platinum",
+    id: 5,
+
+    name: "Platinum Plan",
     description:
       "Select the perfect plan for your needs and start growing with us today.",
     price: 100,
@@ -53,13 +64,37 @@ const ChangePlanModal: React.FC<ChangePlanModalProps> = ({
   setSelectedPlan,
   onClose,
 }) => {
+  console.log(selectedPlan);
+
+  const handlePlanChange = (plan: Plan) => {
+    console.log(plan);
+    axiosInstance
+      .put(`/invester/${selectedPlan.id}`, {
+        planName: plan.name,
+        price: plan.price,
+      })
+      .then((response) => {
+        if (response.status === 200) {
+          console.log("Plan updated successfully:", response.data);
+          toast.success("Plan updated successfully");
+          setSelectedPlan(plan);
+          onClose();
+        }
+      })
+      .catch((error) => {
+        console.error("Error updating plan:", error);
+      });
+  };
+
   return (
     <div className="p-4">
       <h2 className=" text-center w-full  text-[#FF1C74] text-2xl font-semibold">
         Time Left: 27 Days
       </h2>
 
-      <div className={`mt-6 flex items-center justify-center flex-wrap px-5  gap-10 `}>
+      <div
+        className={`mt-6 flex items-center justify-center flex-wrap px-5  gap-10 `}
+      >
         {plans.map((plan, index) => (
           <div
             key={index}
@@ -72,7 +107,9 @@ const ChangePlanModal: React.FC<ChangePlanModalProps> = ({
             )}
             <div className="flex flex-col items-center justify-center gap-2">
               <h3 className="text-2xl font-semibold">{plan.name}</h3>
-              <p className="text-gray-800 text-center px-5">${plan.description}</p>
+              <p className="text-gray-800 text-center px-5">
+                ${plan.description}
+              </p>
             </div>
 
             <div>
@@ -81,10 +118,7 @@ const ChangePlanModal: React.FC<ChangePlanModalProps> = ({
 
             <button
               className="mt-3  py-2 rounded-lg border px-4  hover:border hover:text-white hover:bg-blue-700"
-              onClick={() => {
-                setSelectedPlan(plan);
-                onClose();
-              }}
+              onClick={() => handlePlanChange(plan)}
             >
               Get Started
             </button>
