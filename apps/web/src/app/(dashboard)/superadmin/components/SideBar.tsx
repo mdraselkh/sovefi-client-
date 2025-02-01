@@ -47,69 +47,76 @@ const SideBar: React.FC<{ user?: User | null }> = ({ user }) => {
     },
     {
       id: 3,
-      title: "Profile",
-      icon: "/profile-icon.png",
-      path: "/superadmin/profile",
+      title: "Users",
+      icon: "/users-icon.png",
+      path: "/superadmin/users",
     },
     {
       id: 4,
+      title: "Inbox",
+      icon: "/inbox-icon.png",
+      path: "/superadmin/inbox",
+    },
+    
+    {
+      id: 5,
       title: "Loan Application",
       icon: "/loan-icon.png",
       children: [
         {
-          id: 41,
+          id: 51,
           title: "Pending Loan Application",
           path: "/superadmin/loan-application/pending-loan",
         },
         {
-          id: 42,
+          id: 52,
           title: "Approved Loan Application",
           path: "/superadmin/loan-application/approved-loan",
         },
       ],
     },
     {
-      id: 5,
-      title: "Investment",
+      id: 6,
+      title: "Investment Application",
       icon: "/invest-icon.png",
       children: [
         {
-          id: 51,
+          id: 61,
           title: "Pending Application",
           path: "/superadmin/investment/pending-application",
         },
         {
-          id: 52,
+          id: 62,
           title: "Approved Application",
           path: "/superadmin/investment/approved-application",
         },
         {
-          id: 53,
+          id: 63,
           title: "Balances",
           path: "/superadmin/investment/balances",
         },
+        {
+          id: 64,
+          title: "Plans",
+          path: "/superadmin/investment/plans",
+        },
       ],
     },
-    {
-      id: 6,
-      title: "Plans",
-      icon: "/plans.png",
-      path: "/superadmin/plans",
-    },
+    // {
+    //   id: 6,
+    //   title: "Plans",
+    //   icon: "/plans.png",
+    //   path: "/superadmin/plans",
+    // },
     {
       id: 7,
-      title: "Users",
-      icon: "/users-icon.png",
-      path: "/superadmin/users",
+      title: "Profile",
+      icon: "/profile-icon.png",
+      path: "/superadmin/profile",
     },
+   
     {
       id: 8,
-      title: "Inbox",
-      icon: "/inbox-icon.png",
-      path: "/superadmin/inbox",
-    },
-    {
-      id: 9,
       title: "Logout",
       icon: "/logout-icon.png",
       path: "/sign-in",
@@ -118,7 +125,7 @@ const SideBar: React.FC<{ user?: User | null }> = ({ user }) => {
 
   const dispatch = useDispatch();
   const handleMenuClick = (id: number, path?: string) => {
-    if (id === 9) {
+    if (id === 8) {
       dispatch(logout());
       router.push("/sign-in");
     } else {

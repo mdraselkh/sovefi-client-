@@ -47,6 +47,12 @@ const Page = () => {
     }
   };
 
+  const [isUserUpdated, setIsUserUpdate] = useState(false);
+
+  const handleAddUser = () => {
+    setIsUserUpdate(true);
+  };
+
   return (
     <>
       <div className="bg-white py-10 px-10 rounded-xl">
@@ -127,23 +133,28 @@ const Page = () => {
               </Popover>
             </div>
 
-            <button onClick={handleChange} className="flex items-center gap-3 px-3 py-3 border rounded-md">
+            <button
+              onClick={handleChange}
+              className="flex items-center gap-3 px-3 py-3 border rounded-md"
+            >
               <Image
                 src="/add-icon.svg"
                 alt="send icon"
                 width={20}
                 height={20}
               />
-              <p className="text-[#64748B]" >
-                Add User
-              </p>
+              <p className="text-[#64748B]">Add User</p>
             </button>
           </div>
         </div>
 
         <div>
           {activeTab === "allusers" && (
-            <AllUsers searchData={searchData} filterData={filterData} />
+            <AllUsers
+              searchData={searchData}
+              filterData={filterData}
+              isUserUpdated={isUserUpdated}
+            />
           )}
           {activeTab === "lender" && (
             <Lender searchData={searchData} filterData={filterData} />
@@ -154,7 +165,7 @@ const Page = () => {
         </div>
       </div>
       <Modal isOpen={open} onClose={handleCloseModal} title="Add User">
-        <AddUserModal onClose={handleCloseModal} />
+        <AddUserModal onClose={handleCloseModal} userUpdate={handleAddUser} />
       </Modal>
     </>
   );

@@ -249,7 +249,7 @@ const Page = () => {
                 <th className="px-8 py-6 text-left">Name</th>
                 <th className="px-8 py-6 text-left">Address</th>
                 <th className="px-8 py-6 text-left">Contact</th>
-
+                <th className="px-8 py-6 text-left">Plan Type</th>
                 <th className="px-8 py-6 text-left">Status</th>
                 <th className="px-8 py-6 text-left">Action</th>
               </tr>
@@ -271,6 +271,10 @@ const Page = () => {
                     </td>
                     <td className="px-8 py-6 text-[#020817] font-semibold">
                       <p>{item.phone}</p>
+                    </td>
+
+                    <td className="px-8 py-6 text-[#020817] font-semibold">
+                      <p>{item.planName}</p>
                     </td>
 
                     <td className="px-8 py-6">

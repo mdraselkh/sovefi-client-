@@ -11,9 +11,14 @@ import ReviewSection from "@/components/pageComponents/ReviewSection";
 import axiosInstance from "@/lib/axiosInstance";
 import { useEffect } from "react";
 
+
+
+
 export default function Home() {
+
   useEffect(() => {
     fetchLog();
+    // fetchUserProfile();
   }, []);
 
   const fetchLog = async () => {
@@ -26,6 +31,9 @@ export default function Home() {
         console.error("Error fetching total user count:", error)
       );
   };
+
+  // const dispatch = useDispatch();
+ 
 
   return (
     <div>
