@@ -10,7 +10,6 @@ import axiosInstance from "@/lib/axiosInstance";
 import axios, { AxiosResponse } from "axios";
 import { toast } from "sonner";
 import { InvestmentJoinedData } from "@/types/planType";
-import LoadingSpinner from "../../components/LoadingSpinner";
 import {
   Popover,
   PopoverContent,
@@ -29,6 +28,7 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/components/ui/pagination";
+import LoadingSpinner from "@/app/(dashboard)/components/LoadingSpinner";
 
 const Page = () => {
   const [activeTab, setActiveTab] = useState<string>("basic-plan");

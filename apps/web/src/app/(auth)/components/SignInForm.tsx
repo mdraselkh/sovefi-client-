@@ -2,15 +2,14 @@
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import axiosInstance from "@/lib/axiosInstance";
-import { login } from "@/redux/store/userSlice";
 import { EyeIcon, EyeOffIcon } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import React, { useState } from "react";
-import { useDispatch } from "react-redux";
 import { toast } from "sonner";
 import { z } from "zod";
-import Cookies from "js-cookie";
+import { useDispatch } from "react-redux";
+import { login } from "@/redux/store/userSlice";
 
 const signInFormSchema = z.object({
   email: z.string().nonempty("Email is required").email("Invalid email format"),
@@ -27,7 +26,7 @@ const SignInForm = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const redirectPath = searchParams.get("redirect") || "/";
-  const dispatch = useDispatch();
+
   const [showPassword, setShowPassword] = useState(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -56,6 +55,8 @@ const SignInForm = () => {
     });
   };
 
+  const dispatch = useDispatch();
+
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
@@ -82,32 +83,15 @@ const SignInForm = () => {
       .then((response) => {
         console.log(response);
         if (response.status === 201) {
-          const accessToken = response.data.data.accessToken;
+          const token = response.data.data.accessToken;
           const user = response.data.data.user;
-          console.log(accessToken, user);
-          if (accessToken) {
-            localStorage.setItem("accessToken", accessToken);
-            Cookies.set("accessToken", accessToken, {
-              secure: true,
-              sameSite: "strict",
-            });
-            Cookies.set("userRole", user?.role, {
-              secure: true,
-              sameSite: "strict",
-            });
-            Cookies.set("user", JSON.stringify(user), {
-              secure: true,
-              sameSite: "strict",
-            });
-            console.log("Accesstoken set in localstorage and cookies");
-          } else {
-            console.log("No accesstoken");
+          console.log(token, user);
+          if (user && token) {
+            dispatch(login({ token, user }));
           }
-          // localStorage.setItem("accessToken", response.data.accessToken);
 
           toast.success("You have successfully logged in!");
           console.log("Login successful:", response.data);
-          dispatch(login(user));
 
           handleReset();
           if (user.role === "SUPERADMIN") {

@@ -1,12 +1,14 @@
 "use client";
 import { Button } from "@/components/ui/button";
 import { RootState } from "@/redux/store";
-import { logout } from "@/redux/store/userSlice";
+import {  logout } from "@/redux/store/userSlice";
 import { Menu, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
+
 
 interface MenuItem {
   id: number;
@@ -26,16 +28,22 @@ const Navbar = () => {
   const [activeItem, setActiveItem] = useState<number | null>(null);
   const [menuOpen, setMenuOpen] = useState<boolean>(false);
   const dispatch = useDispatch();
+
+
+
   const user = useSelector((state: RootState) => state.user.user);
   const isAuthenticated = useSelector(
     (state: RootState) => state.user.isAuthenticated
   );
-
-
-
+  const router = useRouter();
 
   const role = user?.role;
   console.log(role);
+
+  const handleLogout = () => {
+    dispatch(logout());
+    router.push("/");
+  };
 
   const getRoleBasedLink = (defaultLink: string): string => {
     switch (role) {
@@ -46,7 +54,7 @@ const Navbar = () => {
       case "BORROWER":
         return `/borrower/${defaultLink}`;
       default:
-        return '/access-denied';
+        return "/access-denied";
     }
   };
 
@@ -103,7 +111,7 @@ const Navbar = () => {
             {
               id: 32,
               name: "Logout",
-              onClick: () => dispatch(logout()),
+              onClick: handleLogout,
             },
           ]
         : [

@@ -1,5 +1,7 @@
 import axios from 'axios';
 const baseURL='http://localhost:5000';
+import Cookies from "js-cookie";
+
 
 
 const axiosInstance = axios.create({
@@ -12,7 +14,7 @@ const axiosInstance = axios.create({
 
 axiosInstance.interceptors.request.use(
   (config) => {
-    const token = typeof window !== "undefined" ? localStorage.getItem("accessToken") : null;
+    const token = Cookies.get('accessToken');
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }

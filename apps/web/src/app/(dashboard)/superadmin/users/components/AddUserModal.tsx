@@ -18,6 +18,7 @@ import { EyeIcon, EyeOffIcon } from "lucide-react";
 
 interface ModalProps {
   onClose: () => void;
+  userUpdate: ()=>void;
 }
 
 const signUpBaseSchema = z.object({
@@ -38,7 +39,7 @@ const signUpFormSchema = signUpBaseSchema.refine(
   }
 );
 
-const AddUserModal: React.FC<ModalProps> = ({ onClose }) => {
+const AddUserModal: React.FC<ModalProps> = ({ onClose,userUpdate }) => {
   const [formData, setFormData] = useState({
     fname: "",
     mname: "",
@@ -139,6 +140,7 @@ const AddUserModal: React.FC<ModalProps> = ({ onClose }) => {
       .then((response: AxiosResponse) => {
         console.log("Response:", response.data);
         toast.success("Sign Up Form submitted successfully!");
+        userUpdate();
         onClose();
         handleReset();
       })

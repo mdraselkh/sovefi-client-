@@ -1,4 +1,4 @@
-'use client'
+"use client";
 // import type { Metadata } from "next";
 import { Toaster } from "sonner";
 import "./globals.css";
@@ -8,10 +8,14 @@ import Head from "next/head";
 import { Providers } from "./provider/providers";
 import { usePathname } from "next/navigation";
 import dynamic from "next/dynamic";
+import ProtectedRoute from "@/components/pageComponents/ProtectedRoute";
 
-const Navbar = dynamic(() => import('@/components/shared/Navigation/Navbar'), { ssr: false });
-const Footer = dynamic(() => import('@/components/shared/Navigation/Footer'), { ssr: false });
-
+const Navbar = dynamic(() => import("@/components/shared/Navigation/Navbar"), {
+  ssr: false,
+});
+const Footer = dynamic(() => import("@/components/shared/Navigation/Footer"), {
+  ssr: false,
+});
 
 // export const metadata: Metadata = {
 //   title: "Sovefi",
@@ -27,6 +31,7 @@ export default function MainLayout({
   const isSuperAdminDashboard = pathname?.startsWith("/superadmin");
   const isLenderDashboard = pathname?.startsWith("/lender");
   const isBorrowerDashboard = pathname?.startsWith("/borrower");
+
   return (
     <html lang="en">
       <Head>
@@ -34,12 +39,17 @@ export default function MainLayout({
       </Head>
       <body>
         <Providers>
-        <Toaster richColors/>
-          {!isSuperAdminDashboard && !isLenderDashboard && !isBorrowerDashboard && <Navbar />}
-         
-          {children}
-          {!isSuperAdminDashboard && !isLenderDashboard && !isBorrowerDashboard && <Footer />}
-          
+          <Toaster richColors />
+          <ProtectedRoute>
+            {!isSuperAdminDashboard &&
+              !isLenderDashboard &&
+              !isBorrowerDashboard && <Navbar />}
+
+            {children}
+            {!isSuperAdminDashboard &&
+              !isLenderDashboard &&
+              !isBorrowerDashboard && <Footer />}
+          </ProtectedRoute>
         </Providers>
       </body>
     </html>

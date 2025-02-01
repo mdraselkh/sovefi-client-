@@ -38,9 +38,11 @@ interface Users {
 const AllUsers = ({
   searchData,
   filterData,
+  isUserUpdated,
 }: {
   searchData: string;
   filterData: string | null;
+  isUserUpdated:boolean;
 }) => {
   const [user, setUserData] = useState<Users[]>([]);
   const [selectedUser, setSelectedUser] = useState<Users | null>(null);
@@ -56,7 +58,7 @@ const AllUsers = ({
 
   useEffect(() => {
     fetchAllUsers(currentPage);
-  }, [currentPage, searchData, filterData]);
+  }, [currentPage, searchData, filterData, isUserUpdated]);
 
   const fetchAllUsers = async (page: number) => {
     try {
