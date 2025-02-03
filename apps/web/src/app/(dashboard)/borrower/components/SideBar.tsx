@@ -21,7 +21,7 @@ type User = {
 
 const SideBar: React.FC<{ user?: User | null }> = ({ user }) => {
   const router = useRouter();
-  const pathname=usePathname();
+  const pathname = usePathname();
   const [activeMenu, setActiveMenu] = useState<number | null>(null);
   const [activeChildId, setActiveChildId] = useState<number | null>(null);
   const [loadedUser, setLoadedUser] = useState<User | null>(null);
@@ -47,9 +47,9 @@ const SideBar: React.FC<{ user?: User | null }> = ({ user }) => {
     },
     {
       id: 3,
-      title: "Profile",
-      icon: "/profile-icon.png",
-      path: "/borrower/profile",
+      title: "Inbox",
+      icon: "/inbox-icon.png",
+      path: "/borrower/inbox",
     },
 
     {
@@ -87,13 +87,13 @@ const SideBar: React.FC<{ user?: User | null }> = ({ user }) => {
         },
       ],
     },
-
     {
       id: 6,
-      title: "Inbox",
-      icon: "/inbox-icon.png",
-      path: "/borrower/inbox",
+      title: "Profile",
+      icon: "/profile-icon.png",
+      path: "/borrower/profile",
     },
+
     {
       id: 7,
       title: "Logout",
@@ -101,7 +101,6 @@ const SideBar: React.FC<{ user?: User | null }> = ({ user }) => {
       path: "/sign-in",
     },
   ];
-
 
   const dispatch = useDispatch();
   const handleMenuClick = (id: number, path?: string) => {
@@ -182,8 +181,7 @@ const SideBar: React.FC<{ user?: User | null }> = ({ user }) => {
                       key={child.id}
                       onClick={() => handleChildClick(child.id, child.path)}
                       className={`px-4 flex items-center gap-2 py-2 rounded-lg cursor-pointer ${
-                        pathname=== child.path || activeChildId === child.id
-
+                        pathname === child.path || activeChildId === child.id
                           ? "text-white "
                           : "text-black"
                       }`}

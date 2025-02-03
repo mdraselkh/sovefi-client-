@@ -42,9 +42,9 @@ const page = () => {
   ];
 
   return (
-    <div className="flex items-start justify-between gap-5">
-      <div className="w-[60%] flex flex-col items-start gap-5">
-        <div className="flex items-center justify-between gap-4">
+    <div className="flex flex-col-reverse lg:flex-row items-start justify-between gap-5">
+      <div className="lg:w-[60%] flex flex-col items-start gap-5">
+        <div className="flex  flex-col w-full 2xl:flex-row items-start 2xl:items-center justify-between gap-4">
           <CalculateAmount />
           <MoneyTransfer />
         </div>
@@ -103,7 +103,7 @@ const page = () => {
           </div>
         </div>
       </div>
-      <div className="w-[40%] flex flex-col gap-4 items-start">
+      <div className="lg:w-[40%] flex flex-col gap-4 items-start">
         <div className="p-4 w-full">
           <h3 className="text-2xl font-semibold ">Yealry Total Investment</h3>
 
