@@ -368,17 +368,30 @@ export class AdminService {
     return this.prisma.visit.count();
   }
 
-  async getVisitStats() {
-    const mobileCount = await this.prisma.visit.count({
-      where: { deviceType: 'mobile' },
-    });
-    const tabletCount = await this.prisma.visit.count({
-      where: { deviceType: 'tablet' },
-    });
-    const desktopCount = await this.prisma.visit.count({
-      where: { deviceType: 'desktop' },
-    });
+  async getVisitStats(days: number = 1) {
+    const now = new Date();
 
-    return { mobile: mobileCount, tablet: tabletCount, desktop: desktopCount };
+    // Helper function to generate the date range
+    const date = new Date();
+    date.setDate(now.getDate() - days);
+
+    // Fetch counts for different time ranges
+    const [lastDayDesktop, lastDaysMobile, lastDaysTablet] = await Promise.all([
+      this.prisma.visit.count({
+        where: { visitedAt: { gte: date }, deviceType: 'desktop' },
+      }),
+      this.prisma.visit.count({
+        where: { visitedAt: { gte: date }, deviceType: 'mobile' },
+      }),
+      this.prisma.visit.count({
+        where: { visitedAt: { gte: date }, deviceType: 'tablet' },
+      }),
+    ]);
+
+    return {
+      lastDayDesktop,
+      lastDaysMobile,
+      lastDaysTablet,
+    };
   }
 }
