@@ -123,9 +123,9 @@ export class AdminController {
     return { totalVisits: count };
   }
 
-  @Get('device')
-  async getVisitStats() {
-    const stats = await this.adminService.getVisitStats();
+  @Get('device/:days')
+  async getVisitStats(@Param('days') days: number) {
+    const stats = await this.adminService.getVisitStats(+days);
     return stats;
   }
 }
