@@ -1,5 +1,5 @@
 import axiosInstance from "@/lib/axiosInstance";
-import React from "react";
+import React, { Dispatch, SetStateAction } from "react";
 import { toast } from "sonner";
 
 // Define a type for the plan
@@ -15,6 +15,7 @@ interface ChangePlanModalProps {
   selectedPlan: Plan;
   setSelectedPlan: (plan: Plan) => void;
   onClose: () => void;
+  setPlanStatus: Dispatch<SetStateAction<string>>;
 }
 
 // List of available plans
@@ -63,6 +64,7 @@ const ChangePlanModal: React.FC<ChangePlanModalProps> = ({
   selectedPlan,
   setSelectedPlan,
   onClose,
+  setPlanStatus,
 }) => {
   console.log(selectedPlan);
 
@@ -78,6 +80,8 @@ const ChangePlanModal: React.FC<ChangePlanModalProps> = ({
           console.log("Plan updated successfully:", response.data);
           toast.success("Plan updated successfully");
           setSelectedPlan(plan);
+          setPlanStatus("Pending");
+
           onClose();
         }
       })
@@ -88,9 +92,9 @@ const ChangePlanModal: React.FC<ChangePlanModalProps> = ({
 
   return (
     <div className="p-4">
-      <h2 className=" text-center w-full  text-[#FF1C74] text-2xl font-semibold">
+      {/* <h2 className=" text-center w-full  text-[#FF1C74] text-2xl font-semibold">
         Time Left: 27 Days
-      </h2>
+      </h2> */}
 
       <div
         className={`mt-6 flex items-center justify-center flex-wrap px-5  gap-10 `}
@@ -98,7 +102,7 @@ const ChangePlanModal: React.FC<ChangePlanModalProps> = ({
         {plans.map((plan, index) => (
           <div
             key={index}
-            className={` ${selectedPlan.name === plan.name ? "py-0 px-0   justify-start gap-12" : "px-6 py-12  justify-between"}  w-[350px] h-[410px] border shadow-sm flex flex-col items-center  rounded-md`}
+            className={` ${selectedPlan.name === plan.name ? "py-0 px-0   justify-start gap-12" : "px-6 py-12  justify-between"}  w-[350px] h-[410px] border-2 shadow-sm flex flex-col items-center  rounded-md`}
           >
             {selectedPlan.name === plan.name && (
               <div className="w-full text-white rounded-t-md py-1 flex items-center justify-center bg-bg-secondary">
@@ -108,7 +112,7 @@ const ChangePlanModal: React.FC<ChangePlanModalProps> = ({
             <div className="flex flex-col items-center justify-center gap-2">
               <h3 className="text-2xl font-semibold">{plan.name}</h3>
               <p className="text-gray-800 text-center px-5">
-                ${plan.description}
+                {plan.description}
               </p>
             </div>
 

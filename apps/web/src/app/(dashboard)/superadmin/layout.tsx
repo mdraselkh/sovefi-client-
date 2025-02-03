@@ -16,7 +16,7 @@ export default function DashboardLayout({
 
   return (
     <div className="flex h-screen bg-gray-100">
-      <aside className="w-[430px] bg-[#2563EB] shadow-md">
+      <aside className="hidden lg:w-[430px] lg:flex bg-[#2563EB] shadow-md">
         <SideBar user={user} />
       </aside>
 
@@ -27,7 +27,7 @@ export default function DashboardLayout({
 
         <main className="flex-1 overflow-y-auto p-6 bg-[#F3F4F6] relative">
           {children}
-          <div className=" absolute z-40 container mx-auto w-full px-10 lg:px-0 my-8 flex items-end justify-end top-3/4 right-5">
+          <div className=" absolute z-30 container mx-auto w-auto md:w-full px-10 lg:px-0 my-8 flex items-end justify-end top-3/4 right-5">
             <button className="rounded-full bg-[#4396C7] text-white p-4">
               <Settings size={35} />
             </button>

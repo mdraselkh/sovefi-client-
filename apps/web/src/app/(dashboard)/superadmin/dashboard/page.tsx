@@ -164,9 +164,9 @@ const Dashboard = () => {
   }
 
   return (
-    <div className="px-2">
+    <div className="px-2 min-h-screen">
       <h1 className="text-black text-xl font-semibold text-left">Dashboard</h1>
-      <div className="my-5 flex items-start gap-8 flex-wrap">
+      <div className="my-5 gap-5 sm:gap-8 flex items-center justify-center sm:justify-start sm:items-start flex-wrap">
         {totalCardData.map((item) => (
           <div key={item.id}>
             <DashboardTotalCard
@@ -180,7 +180,7 @@ const Dashboard = () => {
         ))}
       </div>
       <LoanChart loanPost={totalBorrower}/>
-      <div className="flex flex-col md:flex-row w-full items-center md:items-start gap-5 my-5">
+      <div className="flex flex-col md:flex-row w-[500px] md:w-full items-center md:items-start gap-5 my-5">
         <VisitorsAnalyticsChart deviceData={deviceData} />
         <ProfitChart />
       </div>

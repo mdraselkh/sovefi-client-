@@ -60,13 +60,13 @@ const page = () => {
 
   return (
     <div>
-      <div className="flex items-center justify-between w-full gap-6 ">
-        <div className="w-[56%] rounded-xl border p-4 bg-white">
+      <div className="flex flex-col md:flex-row items-center justify-between w-full gap-6 ">
+        <div className="w-full md:w-[56%] rounded-xl border p-4 bg-white">
           <div className="flex items-center justify-between w-full">
             <p className="text-xl font-semibold">My Cards</p>
             <button className="text-[#343C6A] font-semibold ">SEE ALL</button>
           </div>
-          <div className=" py-10 flex items-center justify-between">
+          <div className=" py-10 flex gap-5 flex-col md:flex-row items-center justify-between">
             
             <div className="relative w-[290px]">
               <p className="absolute top-12 left-7 text-white">$5,250.00</p>
@@ -102,7 +102,7 @@ const page = () => {
             </div>
           </div>
         </div>
-        <div className="w-[44%] ">
+        <div className="w-full md:w-[44%] ">
           <div className="w-full border rounded-xl p-6 bg-white">
             <div className="flex items-center justify-between w-full">
               <p className="text-xl font-semibold">Recent Deposit</p>
@@ -131,7 +131,7 @@ const page = () => {
           <button className="text-[#343C6A] font-semibold">SEE ALL</button>
         </div>
 
-        <div className="mt-4 w-full overflow-x-auto">
+        <div className="mt-4 overflow-x-auto">
           <table className="min-w-full table-auto">
             <thead className="bg-gray-100">
               <tr>

@@ -17,48 +17,46 @@ interface InvestmentJoinedData {
   phone: string;
   email: string;
   status: string;
-  updatedAt?:string;
-  createdAt?:string;
-  price?:number;
-  state?:string;
-  streetAddress?:string;
-  city?:string;
-  zipCode?:number;
+  updatedAt?: string;
+  createdAt?: string;
+  price?: number;
+  state?: string;
+  streetAddress?: string;
+  city?: string;
+  zipCode?: number;
 }
-
-
 
 const ChangePlan = () => {
   const [open, setOpen] = useState(false);
   const [selectedPlan, setSelectedPlan] = useState({
-    id:0,
+    id: 0,
     name: "",
     price: 0,
   });
 
   const [isLoading, setIsLoading] = useState(true);
-  
-  const user = useSelector((state: RootState) => state.user.user);
+  const [planStatus, setPlanStatus] = useState<string>("Approved");
 
+  const user = useSelector((state: RootState) => state.user.user);
 
   const currentPage = 1;
   const searchData = "";
-  const status = "Approved";
+  // const status = "Approved";
   const limit = 100;
   useEffect(() => {
-    if(user){
-
-      fetchApprovedInvesment(currentPage);
+    if (user) {
+      fetchApprovedInvesment(currentPage, planStatus);
     }
-  }, [user,currentPage]);
+  }, [user, currentPage, planStatus]);
 
-  const fetchApprovedInvesment = async (page: number) => {
+  const fetchApprovedInvesment = async (page: number, status: string) => {
     try {
       setIsLoading(true);
 
       const params: Record<string, string> = {
         page: String(page),
         limit: String(limit),
+        status: status,
       };
 
       // if (filterData) {
@@ -68,9 +66,9 @@ const ChangePlan = () => {
       if (searchData) {
         params.search = searchData;
       }
-      if (status) {
-        params.status = status;
-      }
+      // if (status) {
+      //   params.status = status;
+      // }
 
       const queryString = new URLSearchParams(params).toString();
 
@@ -79,17 +77,21 @@ const ChangePlan = () => {
         .then((response: AxiosResponse) => {
           console.log("Response:", response.data);
           const { investers } = response.data.data;
-        
 
           console.log(user?.id);
           console.log(investers);
           if (investers && investers.length > 0) {
-            const userPlan = investers.find((invester:InvestmentJoinedData) => invester.userId === Number(user?.id));
+            const userPlan = investers.find(
+              (invester: InvestmentJoinedData) =>
+                invester.userId === Number(user?.id)
+            );
             console.log(userPlan);
-    
+            setPlanStatus(userPlan?.status || "Pending");
+            console.log(planStatus);
+
             if (userPlan) {
               setSelectedPlan({
-                id :userPlan.id,
+                id: userPlan.id,
                 name: userPlan.planName || "",
                 price: userPlan.price || 0,
               });
@@ -99,10 +101,9 @@ const ChangePlan = () => {
                 name: "",
                 price: 0,
               });
+              setPlanStatus("Pending");
             }
           }
-
-          
         });
     } catch (error) {
       console.error("Error fetching approved investments:", error);
@@ -115,7 +116,6 @@ const ChangePlan = () => {
     return <LoadingSpinner />;
   }
 
- 
   const handleChange = () => {
     setOpen(true);
   };
@@ -133,16 +133,23 @@ const ChangePlan = () => {
         <p className="text-gray-500 text-sm">
           Information about your current plan
         </p>
-        <p className="text-red-600 font-semibold mt-2">Remaining: 27 Days</p>
+        {/* <p className="text-red-600 font-semibold mt-2">Remaining: 27 Days</p> */}
+        {planStatus === "Pending" && (
+          <p className="text-red-600 font-semibold mt-2">
+            Your plan is pending approval from the super admin.
+          </p>
+        )}
 
         <div className="flex items-center gap-3 mt-4">
           <Users className="w-10 h-10 text-blue-600" />
           <div>
             <p className="text-sm font-medium">
               Current Plan{" "}
-              <span className="text-blue-500">({selectedPlan.name})</span>
+              <span className="text-blue-500">
+                ({selectedPlan.name ? selectedPlan.name : "No plan selected"})
+              </span>
             </p>
-            <p className="font-semibold text-lg">${selectedPlan.price}/mo</p>
+            <p className="font-semibold text-lg">${selectedPlan.price}</p>
           </div>
         </div>
 
@@ -167,6 +174,7 @@ const ChangePlan = () => {
             selectedPlan={selectedPlan}
             setSelectedPlan={setSelectedPlan}
             onClose={handleCloseModal}
+            setPlanStatus={setPlanStatus}
           />
         )}
       </Modal>

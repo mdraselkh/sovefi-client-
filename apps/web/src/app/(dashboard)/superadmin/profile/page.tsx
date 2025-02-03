@@ -37,7 +37,7 @@ const Profile = () => {
           alt="profile"
           width={80}
           height={80}
-          className="w-28 h-28 object-cover"
+          className="w-20 h-20 sm:w-28 sm:h-28 object-cover"
         />
         <div className="flex flex-col items-start gap-1">
           <p className="text-2xl font-semibold text-[#020817]">
@@ -62,8 +62,8 @@ const Profile = () => {
           </button>
         </div>
       </div>
-      <div className="py-2 flex items-center justify-between ">
-        <div className="flex flex-col items-start gap-1">
+      <div className="py-4 flex flex-col sm:flex-row items-start justify-start gap-5 sm:justify-between">
+        <div className="flex flex-col items-start  gap-1">
           <h3 className="text-black font-semibold text-xl">About</h3>
           <p className="mt-2">
             Lorem ipsum dolor sit amet consectetur adipisicing elit. Sequi,
@@ -79,7 +79,7 @@ const Profile = () => {
             <CalendarDays /> Joined January 2025
           </p>
         </div>
-        <div className="flex flex-col items-center gap-10">
+        <div className="flex w-full flex-col items-start sm:items-end  gap-10">
           <div className="flex flex-col items-start gap-2 w-52">
             <h3 className="text-black font-semibold text-xl">Stats</h3>
             <div className="flex items-center justify-between w-full">
@@ -92,7 +92,7 @@ const Profile = () => {
               <p>Following</p> <p>01</p>
             </span>
           </div>
-          <div className="flex flex-col items-end justify-end w-full gap-2">
+          <div className="flex flex-col sm:items-end sm:justify-end w-full gap-2">
             <h3 className="text-black font-semibold text-xl">Contact</h3>
             <div className="flex items-center gap-2">
               <Link

@@ -128,7 +128,7 @@ const LoanChart: React.FC<LoanProps> = ({loanPost}) => {
   };
 
   return (
-    <div className="w-11/12 h-[500px] pb-14 pt-6 px-5 bg-white rounded shadow-md">
+    <div className="w-[500px] md:w-11/12 md:h-[500px] pb-14 pt-6 px-5 bg-white rounded shadow-md">
       <div className="flex items-center justify-between">
         <h2 className="text-lg font-semibold text-gray-800 mb-4">
           Loan Posted
@@ -147,7 +147,7 @@ const LoanChart: React.FC<LoanProps> = ({loanPost}) => {
           ))}
         </div>
       </div>
-      <div className="h-full px-10">
+      <div className="h-full px-2 sm:px-10">
 
       <Line data={chartData[activeTab]} options={options} />
       </div>

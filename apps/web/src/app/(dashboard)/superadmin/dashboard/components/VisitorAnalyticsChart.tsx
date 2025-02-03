@@ -58,7 +58,7 @@ const VisitorsAnalyticsChart: React.FC<VisitorsAnalyticsChartProps> = ({
   };
 
   return (
-    <div className="w-[50%] h-[450px] bg-white p-6 rounded-md shadow-sm">
+    <div className="w-[500px] md:w-[50%] h-[450px] bg-white p-6 rounded-md shadow-sm">
       <div className="flex justify-between items-center mb-4">
         <h2 className="text-lg font-semibold text-gray-800">
           Visitors Analytics

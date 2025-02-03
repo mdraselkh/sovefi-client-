@@ -61,11 +61,11 @@ const page = () => {
 
   return (
     <div>
-      <div className="flex items-center justify-between w-full gap-6 ">
-        <div className="w-[56%]">
+      <div className="flex flex-col md:flex-row items-center justify-between w-full gap-6 ">
+        <div className="w-full md:w-[56%]">
           <WithdrawGraph />
         </div>
-        <div className="w-[44%]">
+        <div className="w-full md:w-[44%]">
           <div className="w-full border rounded-xl p-6 bg-white">
             <div className="flex items-center justify-between w-full">
               <p className="text-xl font-semibold">Recent Withdrawals</p>

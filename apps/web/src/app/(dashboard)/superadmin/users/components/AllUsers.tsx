@@ -167,8 +167,8 @@ const AllUsers = ({
 
   return (
     <>
-      <div>
-        <div className="overflow-x-auto mt-10 border rounded-xl border-[#64748B]">
+      <div className="w-full overflow-x-auto">
+        <div className="overflow-x-auto w-full mt-10 border rounded-xl border-[#64748B]">
           <table className="min-w-full table-auto">
             <thead>
               <tr className="bg-gray-100 shadow-md border-b border-gray-200 text-[#64748B] text-lg">

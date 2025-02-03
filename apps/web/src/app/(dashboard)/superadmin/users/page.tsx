@@ -60,7 +60,7 @@ const Page = () => {
           Manage Users
         </h1>
 
-        <div className="flex items-center w-full justify-between mt-5">
+        <div className="flex flex-wrap items-center w-full justify-between mt-5">
           <div className="flex items-center gap-5">
             <button
               onClick={() => setActiveTab("allusers")}
@@ -148,7 +148,7 @@ const Page = () => {
           </div>
         </div>
 
-        <div>
+        {/* <div className="overflow-x-auto"> */}
           {activeTab === "allusers" && (
             <AllUsers
               searchData={searchData}
@@ -162,7 +162,7 @@ const Page = () => {
           {activeTab === "borrower" && (
             <Borrower searchData={searchData} filterData={filterData} />
           )}
-        </div>
+        {/* </div> */}
       </div>
       <Modal isOpen={open} onClose={handleCloseModal} title="Add User">
         <AddUserModal onClose={handleCloseModal} userUpdate={handleAddUser} />
