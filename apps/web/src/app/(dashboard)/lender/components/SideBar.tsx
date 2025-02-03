@@ -139,6 +139,8 @@ const SideBar: React.FC<{ user?: User | null }> = ({ user }) => {
     }
   };
 
+  console.log(loadedUser);
+
   return (
     <div className="p-5 h-full overflow-y-auto">
       <div className="w-full flex flex-col gap-3 items-center justify-center mb-5">
