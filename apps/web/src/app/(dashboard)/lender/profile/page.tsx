@@ -30,6 +30,8 @@ const Profile = () => {
       return <LoadingSpinner/>;
     }
 
+    console.log(loadUser);
+
   return (
     <div className="p-10 bg-white min-h-screen">
       <div className="flex items-start justify-center gap-5 py-4">

@@ -47,13 +47,14 @@ const SideBar: React.FC<{ user?: User | null }> = ({ user }) => {
     },
     {
       id: 3,
-      title: "Profile",
-      icon: "/profile-icon.png",
-      path: "/lender/profile",
+      title: "Inbox",
+      icon: "/inbox-icon.png",
+      path: "/lender/inbox",
     },
+    
     {
       id: 4,
-      title: "Investment",
+      title: "Investment Application",
       icon: "/invest-icon.png",
       children: [
         {
@@ -103,11 +104,12 @@ const SideBar: React.FC<{ user?: User | null }> = ({ user }) => {
       ],
     },
 
+    
     {
       id: 6,
-      title: "Inbox",
-      icon: "/inbox-icon.png",
-      path: "/superadmin/inbox",
+      title: "Profile",
+      icon: "/profile-icon.png",
+      path: "/lender/profile",
     },
     {
       id: 7,
@@ -136,6 +138,8 @@ const SideBar: React.FC<{ user?: User | null }> = ({ user }) => {
       router.push(path);
     }
   };
+
+  console.log(loadedUser);
 
   return (
     <div className="p-5 h-full overflow-y-auto">

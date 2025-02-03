@@ -141,7 +141,7 @@ const LendingCommunity = () => {
         });
     } else {
       toast.error("Please select a plan and price");
-      router.push('/sovefi-invest');
+      router.push("/sovefi-invest");
     }
   };
 
@@ -182,6 +182,28 @@ const LendingCommunity = () => {
           <h2 className="text-[#2563EB] text-center md:text-left text-xl sm:text-2xl md:text-3xl font-semibold">
             Please fill out the form below to join our lending community
           </h2>
+
+          {planName && price ? (
+            <div className="flex flex-col items-start gap-3">
+              <p className="text-xl font-medium">
+                {" "}
+                Selected Plan Name:{" "}
+                <span className="text-lg font-semibold">{planName}</span>
+              </p>
+              <p className="text-xl font-medium">
+                Selected Plan Price:{" "}
+                <span className="text-lg font-semibold">{price}K</span>
+              </p>
+            </div>
+          ) : (
+            <div className=" bg-white shadow-lg border border-gray-100 p-5 w-full flex items-start gap-5">
+              <Image src="/noteImg.png" alt="image" width={50} height={50} />
+              <div className="flex flex-col items-start gap-3">
+                <h3 className="text-text-blue text-2xl font-semibold">Note:</h3>
+                <p className="text-lg">Please select a plan to proceed</p>
+              </div>
+            </div>
+          )}
 
           <form
             className="flex flex-col items-start gap-6 w-full"
