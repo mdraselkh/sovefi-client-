@@ -29,25 +29,50 @@ export class AdminService {
     }
   }
 
-  async loanCount(date?: string) {
+  async loanCount(days?: number) {
     try {
-      let startDate: Date | undefined;
-      let endDate: Date | undefined;
+      const today = new Date();
+      const startDate = new Date();
+      startDate.setDate(today.getDate() - (days ?? 7)); // Default to last 7 days if no input
 
-      if (date) {
-        startDate = new Date(date);
-        endDate = new Date(date);
-        endDate.setDate(endDate.getDate() + 1);
-      }
-      const count = await this.prisma.loan.count({
+      const loans = await this.prisma.loan.groupBy({
+        by: ['createdAt'],
         where: {
           createdAt: {
             gte: startDate,
-            lte: endDate,
+            lte: today,
           },
         },
+        _count: {
+          id: true, // Count loans by ID
+        },
+        orderBy: {
+          createdAt: 'asc',
+        },
       });
-      return count;
+
+      // Format response
+      const labels: string[] = [];
+      const data: number[] = [];
+
+      for (let i = 0; i < (days ?? 7); i++) {
+        const date = new Date();
+        date.setDate(today.getDate() - i);
+        const dateString = date.toISOString().split('T')[0]; // Format as YYYY-MM-DD
+
+        labels.unshift(dateString);
+        const loanEntry = loans.find(
+          (loan) => loan.createdAt.toISOString().split('T')[0] === dateString,
+        );
+        data.unshift(loanEntry ? loanEntry._count.id : 0);
+      }
+
+      return {
+        day: {
+          labels,
+          data,
+        },
+      };
     } catch (error) {
       throw new BadRequestException(
         error?.meta?.cause || error?.message || 'Failed to count loans',
