@@ -16,7 +16,7 @@ export default function DashboardLayout({
 
   return (
     <div className="flex h-screen bg-gray-100">
-      <aside className="hidden lg:w-[430px] lg:flex bg-[#2563EB] shadow-md">
+      <aside className="hidden  lg:w-[430px] lg:flex bg-[#2563EB] shadow-md">
         <SideBar user={user} />
       </aside>
 

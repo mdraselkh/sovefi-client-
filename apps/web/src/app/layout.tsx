@@ -36,6 +36,7 @@ export default function MainLayout({
     <html lang="en">
       <Head>
         <link rel="icon" sizes="28x28" href="\favicon.ico" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
       <body>
         <Providers>

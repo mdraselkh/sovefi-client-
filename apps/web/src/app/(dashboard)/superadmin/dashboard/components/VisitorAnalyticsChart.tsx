@@ -14,22 +14,37 @@ import {
 ChartJS.register(ArcElement, Tooltip, Legend);
 
 interface VisitorsAnalyticsChartProps {
-  deviceData: {
-    mobile: number;
-    tablet: number;
-    desktop: number;
+  weeklyDeviceData: {
+    lastDayDesktop: number;
+    lastDayMobile: number;
+    lastDayTablet: number;
+  };
+  monthlyDeviceData: {
+    lastDayDesktop: number;
+    lastDayMobile: number;
+    lastDayTablet: number;
   };
 }
 
 const VisitorsAnalyticsChart: React.FC<VisitorsAnalyticsChartProps> = ({
-  deviceData,
+  weeklyDeviceData,
+  monthlyDeviceData,
 }) => {
   const [selectedPeriod, setSelectedPeriod] = useState<"monthly" | "weekly">(
     "monthly"
   );
 
+  const deviceData =
+    selectedPeriod === "monthly" ? monthlyDeviceData : weeklyDeviceData;
+
+  console.log(deviceData);
+
   const labels = ["Desktop", "Tablet", "Mobile"];
-  const values = [deviceData.desktop, deviceData.tablet, deviceData.mobile];
+  const values = [
+    deviceData.lastDayDesktop,
+    deviceData.lastDayTablet,
+    deviceData.lastDayMobile,
+  ];
 
   const data = {
     labels,
@@ -89,7 +104,10 @@ const VisitorsAnalyticsChart: React.FC<VisitorsAnalyticsChartProps> = ({
             ></span>
             <div className="flex items-center justify-between w-full">
               <p className="text-sm font-medium">{label}</p>
-              <p className="text-sm text-gray-500">{values[index]}%</p>
+              {/* <p className="text-sm text-gray-500">{values[index]}%</p> */}
+              <p className="text-sm text-gray-500">
+                {values[index] ? `${values[index]}%` : "0%"}
+              </p>
             </div>
           </div>
         ))}

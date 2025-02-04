@@ -201,7 +201,7 @@ const Page = () => {
         <h1 className="text-black text-xl font-semibold text-left">
           Pending Application
         </h1>
-        <div className="flex items-center justify-end gap-3">
+        <div className="flex mt-4 flex-col items-start sm:flex-row sm:items-center justify-end gap-3">
           {/* Search */}
           <div className="flex items-center gap-3 px-3 py-3 border rounded-md">
             <Image src="/search.png" alt="search icon" width={20} height={20} />
@@ -242,11 +242,11 @@ const Page = () => {
           </div>
         </div>
 
-        <div className="overflow-x-auto mt-10 border rounded-xl border-[#64748B]">
-          <table className="min-w-full table-auto ">
+        <div className="mt-10  overflow-x-autow-full  border rounded-xl border-[#64748B]">
+           <table className="min-w-full rounded-xl">
             <thead>
-              <tr className="bg-white  shadow-md border-b border-gray-50 w-full text-[#64748B] text-lg ">
-                <th className="px-8 py-6 text-left">Name</th>
+              <tr className="bg-white  shadow-md border-b border-gray-50  text-[#64748B] text-lg ">
+                <th className="px-8 py-6 text-left ">Name</th>
                 <th className="px-8 py-6 text-left">Address</th>
                 <th className="px-8 py-6 text-left">Contact</th>
                 <th className="px-8 py-6 text-left">Plan Type</th>
@@ -293,9 +293,7 @@ const Page = () => {
                       </span>
                     </td>
                     <td className="px-8 py-6 flex gap-3">
-                      {/* <button onClick={() => handleEdit(item.id)}>
-                      <Image src="/edit.svg" alt="edit" width={20} height={20} />
-                    </button> */}
+                     
                       <Select
                         value={item.status}
                         onValueChange={(value: string) =>
@@ -338,7 +336,7 @@ const Page = () => {
                 </tr>
               )}
             </tbody>
-          </table>
+          </table> 
         </div>
         <Pagination>
           <PaginationContent className="mt-8">
