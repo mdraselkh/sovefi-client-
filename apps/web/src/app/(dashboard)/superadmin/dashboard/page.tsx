@@ -24,50 +24,64 @@ const Dashboard = () => {
   });
   const [totalVisits, setTotalVisits] = useState(0);
   const [totalInvestor, setTotalInvestor] = useState(0);
-  const [dayLoanCount, setDayLoanCount] = useState(0);
-  const [weekLoanCount, setWeekLoanCount] = useState(0);
-  const [monthLoanCount, setMonthLoanCount] = useState(0);
+  const [dayLoanCount, setDayLoanCount] = useState({
+    labels: [],
+    data: [],
+  });
+  const [weekLoanCount, setWeekLoanCount] = useState({
+    labels: [],
+    data: [],
+  });
+  const [monthLoanCount, setMonthLoanCount] = useState({
+    labels: [],
+    data: [],
+  });
   const [loading, setLoading] = useState(true);
 
-  const weekly=7;
-  const monthly=30;
+  const weekly = 7;
+  const monthly = 30;
 
   useEffect(() => {
     const fetchStats = () => {
-      try{
+      try {
         setLoading(true);
         axiosInstance
-        .get(`/admin/device/${weekly}`)
-        .then((deviceResponse) => {
-          if (deviceResponse.data.success) {
-            setWeeklyDeviceData(deviceResponse.data.data);
-          }
-        })
-        .catch((error) => console.error("Error fetching wwekly device data:", error));
+          .get(`/admin/device/${weekly}`)
+          .then((deviceResponse) => {
+            if (deviceResponse.data.success) {
+              setWeeklyDeviceData(deviceResponse.data.data);
+            }
+          })
+          .catch((error) =>
+            console.error("Error fetching wwekly device data:", error)
+          );
 
         axiosInstance
-        .get(`/admin/device/${monthly}`)
-        .then((deviceResponse) => {
-          if (deviceResponse.data.success) {
-            setMonthlyDeviceData(deviceResponse.data.data);
-          }
-        })
-        .catch((error) => console.error("Error fetching monthly device data:", error));
+          .get(`/admin/device/${monthly}`)
+          .then((deviceResponse) => {
+            if (deviceResponse.data.success) {
+              setMonthlyDeviceData(deviceResponse.data.data);
+            }
+          })
+          .catch((error) =>
+            console.error("Error fetching monthly device data:", error)
+          );
 
-      axiosInstance
-        .get("/admin/count")
-        .then((visitResponse) => {
-          if (visitResponse.data.success) {
-            setTotalVisits(visitResponse.data.data.totalVisits);
-          }
-        })
-        .catch((error) => console.error("Error fetching total visits:", error));
-      }catch(error){
+        axiosInstance
+          .get("/admin/count")
+          .then((visitResponse) => {
+            if (visitResponse.data.success) {
+              setTotalVisits(visitResponse.data.data.totalVisits);
+            }
+          })
+          .catch((error) =>
+            console.error("Error fetching total visits:", error)
+          );
+      } catch (error) {
         console.error("Error fetching stats:", error);
-      }finally{
+      } finally {
         setLoading(false);
       }
-      
     };
 
     fetchStats();
@@ -90,27 +104,66 @@ const Dashboard = () => {
         setTotalInvestor(totalCount);
       })
       .catch((error) => console.error("Error fetching total investor:", error))
-      .finally(()=>{
+      .finally(() => {
         setLoading(false);
       });
   };
 
-  const day=7;
+  const day = 7;
+  const week = 28;
+  const month = 180;
   const fetchBorrower = async () => {
+    try {
     setLoading(true);
     axiosInstance
       .get(`/admin/loancount?date=${day}`)
       .then((response) => {
-
         console.log(response.data);
         // const { totalCount } = response.data.data;
-        setDayLoanCount(response.data.data);
+        setDayLoanCount({
+          
+            labels: response.data.data.day.labels,
+            data: response.data.data.day.data
+          
+        });
       })
-      .catch((error) => console.error("Error fetching total borrower:", error))
-      .finally(()=>{
-        setLoading(false);
-      });
+      .catch((error) => console.error("Error fetching total day loan post:", error));
+
+      axiosInstance
+      .get(`/admin/loancount?date=${week}`)
+      .then((response) => {
+        console.log(response.data);
+        // const { totalCount } = response.data.data;
+        setWeekLoanCount({
+          
+            labels: response.data.data.day.labels,
+            data: response.data.data.day.data
+          
+        });
+      })
+      .catch((error) => console.error("Error fetching total week loan post:", error));
+
+      axiosInstance
+      .get(`/admin/loancount?date=${month}`)
+      .then((response) => {
+        console.log(response.data);
+        // const { totalCount } = response.data.data;
+        setMonthLoanCount({
+          
+            labels: response.data.data.day.labels,
+            data: response.data.data.day.data
+          
+        });
+      })
+      .catch((error) => console.error("Error fetching total day loan post:", error));
+    } catch (error) {
+      console.error("Error fetching loan post:", error);
+    } finally {
+      setLoading(false);
+    }
   };
+
+  console.log(dayLoanCount);
 
   const fetchAllUsers = async (page: number) => {
     try {
@@ -133,14 +186,11 @@ const Dashboard = () => {
         });
     } catch (error: unknown) {
       if (axios.isAxiosError(error)) {
-        console.error(
-          "Error fetching user:",
-          error.response?.data
-        );
+        console.error("Error fetching user:", error.response?.data);
       } else {
         console.error("Unexpected error:", error);
       }
-    }finally{
+    } finally {
       setLoading(false);
     }
   };
@@ -183,8 +233,8 @@ const Dashboard = () => {
   console.log(weeklyDeviceData);
   console.log(monthlyDeviceData);
 
-  if(loading){
-    return <LoadingSpinner/>
+  if (loading) {
+    return <LoadingSpinner />;
   }
 
   return (
@@ -203,9 +253,12 @@ const Dashboard = () => {
           </div>
         ))}
       </div>
-      <LoanChart loanPost={dayLoanCount}/>
+      <LoanChart dayLoanCount={dayLoanCount} weekLoanCount={weekLoanCount} monthLoanCount={monthLoanCount} />
       <div className="flex flex-col md:flex-row w-[500px] md:w-full items-center md:items-start gap-5 my-5">
-        <VisitorsAnalyticsChart weeklyDeviceData={weeklyDeviceData} monthlyDeviceData={monthlyDeviceData} />
+        <VisitorsAnalyticsChart
+          weeklyDeviceData={weeklyDeviceData}
+          monthlyDeviceData={monthlyDeviceData}
+        />
         <ProfitChart />
       </div>
     </div>

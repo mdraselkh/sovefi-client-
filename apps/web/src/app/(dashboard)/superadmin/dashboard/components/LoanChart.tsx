@@ -25,65 +25,159 @@ ChartJS.register(
   Legend
 );
 
-interface LoanProps{
-  loanPost:number;
+interface LoanData {
+  labels: string[];
+  data: number[];
 }
 
-const LoanChart: React.FC<LoanProps> = ({loanPost}) => {
+interface LoanProps {
+  dayLoanCount: LoanData;
+  weekLoanCount: LoanData;
+  monthLoanCount: LoanData;
+}
+
+const LoanChart: React.FC<LoanProps> = ({
+  dayLoanCount,
+  weekLoanCount,
+  monthLoanCount,
+}) => {
   const [activeTab, setActiveTab] = useState<"day" | "week" | "month">("day");
-  console.log(loanPost);
+
+  const formatDate = (dateString: string): string => {
+    const date = new Date(dateString);
+    const options: Intl.DateTimeFormatOptions = {
+      month: "short",
+      day: "2-digit",
+    };
+    return date.toLocaleDateString("en-US", options);
+  };
+
+  const transformWeeklyData = (
+    labels: string[],
+    data: number[]
+  ): { labels: string[]; data: number[] } => {
+    const weeklyLabels: string[] = [];
+    const weeklyData: number[] = [];
+
+    for (let i = 0; i < labels.length; i += 7) {
+      const weekNumber = Math.floor(i / 7) + 1;
+      weeklyLabels.push(`Week ${weekNumber}`);
+
+      const weekData = data.slice(i, i + 7).reduce((sum, val) => sum + val, 0);
+      weeklyData.push(weekData);
+    }
+
+    return {
+      labels: weeklyLabels,
+      data: weeklyData,
+    };
+  };
+
+  const transformedWeekLoanCount = transformWeeklyData(
+    weekLoanCount.labels,
+    weekLoanCount.data
+  );
+
+  const formatMonth = (dateString: string): string => {
+    const date = new Date(dateString);
+    const options: Intl.DateTimeFormatOptions = { month: "short" };
+    return date.toLocaleDateString("en-US", options);
+  };
+
+  const transformMonthlyData = (
+    labels: string[],
+    data: number[]
+  ): { labels: string[]; data: number[] } => {
+    const monthlyLabels: string[] = [];
+    const monthlyData: number[] = [];
+
+    let currentMonth = "";
+    let monthDataSum = 0;
+
+    for (let i = 0; i < labels.length; i++) {
+      const month = formatMonth(labels[i]);
+
+      if (month !== currentMonth) {
+        if (currentMonth) {
+          monthlyLabels.push(currentMonth);
+          monthlyData.push(monthDataSum);
+        }
+        currentMonth = month;
+        monthDataSum = 0;
+      }
+
+      monthDataSum += data[i];
+    }
+
+    if (currentMonth) {
+      monthlyLabels.push(currentMonth);
+      monthlyData.push(monthDataSum);
+    }
+
+    return {
+      labels: monthlyLabels,
+      data: monthlyData,
+    };
+  };
+
+  const transformedMonthLoanCount = transformMonthlyData(
+    monthLoanCount.labels,
+    monthLoanCount.data
+  );
+
+  console.log(dayLoanCount, weekLoanCount, monthLoanCount);
 
   const chartData = {
     day: {
-      labels: ["Jan 3", "Jan 4", "Jan 5", "Jan 6", "Jan 7", "Jan 8", "Jan 9"],
+      labels: dayLoanCount.labels.map(formatDate),
       datasets: [
         {
           label: "Loans Posted",
-          data: [10, 20, 15, 30, 10, 5, 8],
+          data: dayLoanCount.data,
           fill: true,
           backgroundColor: "rgba(54, 162, 235, 0.4)",
           borderColor: "rgba(54, 162, 235, 1)",
           pointBorderColor: "rgba(54, 162, 235, 1)",
           pointBackgroundColor: "#fff",
-          pointRadius: 6, 
+          pointRadius: 6,
           pointHoverRadius: 8,
-          pointBorderWidth: 3, 
+          pointBorderWidth: 3,
           pointHoverBorderWidth: 3,
         },
       ],
     },
     week: {
-      labels: ["Week 1", "Week 2", "Week 3", "Week 4"],
+      labels: transformedWeekLoanCount.labels,
       datasets: [
         {
           label: "Loans Posted",
-          data: [40, 50, 25, 30],
+          data: transformedWeekLoanCount.data,
           fill: true,
           backgroundColor: "rgba(54, 162, 235, 0.4)",
           borderColor: "rgba(54, 162, 235, 1)",
           pointBorderColor: "rgba(54, 162, 235, 1)",
           pointBackgroundColor: "#fff",
-          pointRadius: 6, 
+          pointRadius: 6,
           pointHoverRadius: 8,
-          pointBorderWidth: 3, 
+          pointBorderWidth: 3,
           pointHoverBorderWidth: 3,
         },
       ],
     },
     month: {
-      labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul"],
+      labels: transformedMonthLoanCount.labels,
       datasets: [
         {
           label: "Loans Posted",
-          data: [30, 60, 55, 80, 45, 95, 70],
+          data: transformedMonthLoanCount.data,
           fill: true,
           backgroundColor: "rgba(54, 162, 235, 0.4)",
           borderColor: "rgba(54, 162, 235, 1)",
           pointBorderColor: "rgba(54, 162, 235, 1)",
           pointBackgroundColor: "#fff",
-          pointRadius: 6, 
+          pointRadius: 6,
           pointHoverRadius: 8,
-          pointBorderWidth: 3, 
+          pointBorderWidth: 3,
           pointHoverBorderWidth: 3,
         },
       ],
@@ -98,14 +192,16 @@ const LoanChart: React.FC<LoanProps> = ({loanPost}) => {
         position: "top" as const,
       },
       tooltip: {
+        enabled: true,
         callbacks: {
           label: (tooltipItem: TooltipItem<"line">) => {
-            const value = tooltipItem.raw as number; // Cast `raw` to number
+            const value = tooltipItem.raw as number;
             return ` ${value} Loans`;
           },
         },
       },
     },
+
     scales: {
       x: {
         grid: {
@@ -148,8 +244,7 @@ const LoanChart: React.FC<LoanProps> = ({loanPost}) => {
         </div>
       </div>
       <div className="h-full px-2 sm:px-10">
-
-      <Line data={chartData[activeTab]} options={options} />
+        <Line data={chartData[activeTab]} options={options} />
       </div>
     </div>
   );
