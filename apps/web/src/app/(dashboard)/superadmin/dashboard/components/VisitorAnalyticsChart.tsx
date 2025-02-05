@@ -16,13 +16,13 @@ ChartJS.register(ArcElement, Tooltip, Legend);
 interface VisitorsAnalyticsChartProps {
   weeklyDeviceData: {
     lastDayDesktop: number;
-    lastDayMobile: number;
-    lastDayTablet: number;
+    lastDaysMobile: number;
+    lastDaysTablet: number;
   };
   monthlyDeviceData: {
     lastDayDesktop: number;
-    lastDayMobile: number;
-    lastDayTablet: number;
+    lastDaysMobile: number;
+    lastDaysTablet: number;
   };
 }
 
@@ -42,9 +42,22 @@ const VisitorsAnalyticsChart: React.FC<VisitorsAnalyticsChartProps> = ({
   const labels = ["Desktop", "Tablet", "Mobile"];
   const values = [
     deviceData.lastDayDesktop,
-    deviceData.lastDayTablet,
-    deviceData.lastDayMobile,
+    deviceData.lastDaysTablet,
+    deviceData.lastDaysMobile,
   ];
+
+  const totalVisitors =
+  deviceData.lastDayDesktop +
+  deviceData.lastDaysMobile +
+  deviceData.lastDaysTablet;
+
+const percentages = totalVisitors
+  ? [
+      ((deviceData.lastDayDesktop / totalVisitors) * 100).toFixed(),
+      ((deviceData.lastDaysTablet / totalVisitors) * 100).toFixed(),
+      ((deviceData.lastDaysMobile / totalVisitors) * 100).toFixed(),
+    ]
+  : [0, 0, 0];
 
   const data = {
     labels,
@@ -106,7 +119,7 @@ const VisitorsAnalyticsChart: React.FC<VisitorsAnalyticsChartProps> = ({
               <p className="text-sm font-medium">{label}</p>
               {/* <p className="text-sm text-gray-500">{values[index]}%</p> */}
               <p className="text-sm text-gray-500">
-                {values[index] ? `${values[index]}%` : "0%"}
+                {percentages[index] ? `${percentages[index]}%` : "0%"}
               </p>
             </div>
           </div>

@@ -14,13 +14,13 @@ const Dashboard = () => {
   const limit = 1000;
   const [weeklyDeviceData, setWeeklyDeviceData] = useState({
     lastDayDesktop: 0,
-    lastDayMobile: 0,
-    lastDayTablet: 0,
+    lastDaysMobile: 0,
+    lastDaysTablet: 0,
   });
   const [monthlyDeviceData, setMonthlyDeviceData] = useState({
     lastDayDesktop: 0,
-    lastDayMobile: 0,
-    lastDayTablet: 0,
+    lastDaysMobile: 0,
+    lastDaysTablet: 0,
   });
   const [totalVisits, setTotalVisits] = useState(0);
   const [totalInvestor, setTotalInvestor] = useState(0);
