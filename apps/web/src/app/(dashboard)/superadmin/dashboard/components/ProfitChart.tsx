@@ -99,7 +99,7 @@ const ProfitChart: React.FC = () => {
   const { labels, datasets } = dataByPeriod[selectedPeriod];
 
   return (
-    <div className="w-[500px] md:w-[40%] h-[450px] bg-white px-6 py-10 rounded-md shadow-sm ">
+    <div className="sm:w-[500px] md:w-[40%] md:h-[450px] bg-white px-8 py-10 rounded-md shadow-sm ">
       <div className="flex justify-between items-center mb-12">
         <h2 className="text-lg font-semibold text-gray-800">{selectedPeriod === "thisWeek" ? "Profit This Week" : "Profit Last Week"}</h2>
         {/* ShadCN Select */}

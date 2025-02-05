@@ -55,7 +55,7 @@ const Page = () => {
 
   return (
     <>
-      <div className="bg-white py-10 px-10 rounded-xl">
+      <div className="bg-white p-4 md:p-10 rounded-xl">
         <h1 className="text-black text-xl font-semibold text-left">
           Manage Users
         </h1>
@@ -88,7 +88,7 @@ const Page = () => {
             </button>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap mt-4 2xl:mt-0 items-center gap-3">
             {/* Search */}
             <div className="flex items-center gap-3 px-3 py-3 border rounded-md">
               <Image

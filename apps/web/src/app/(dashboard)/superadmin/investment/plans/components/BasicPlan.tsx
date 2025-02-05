@@ -78,19 +78,19 @@ const BasicPlan: React.FC<BasicPlanProps> = ({
         <div className="overflow-x-auto mt-10 border rounded-xl border-[#64748B]">
           <table className="min-w-full table-auto">
             <thead>
-              <tr className="bg-gray-100 shadow-md border-b border-gray-200 text-[#64748B] text-lg">
-                <th className="px-8 py-6 text-left">Username</th>
-                <th className="px-8 py-6 text-left">Phone</th>
-                <th className="px-8 py-6 text-left">Plan Name</th>
-                <th className="px-8 py-6 text-left">Date Joined</th>
-                <th className="px-8 py-6 text-left">Action</th>
+              <tr className="bg-gray-100 shadow-md border-b border-gray-200 text-[#64748B] text-base md:text-lg">
+                <th className="md:px-4 md:py-6 p-2  text-left">Username</th>
+                <th className="md:px-4 md:py-6 p-2  text-left">Phone</th>
+                <th className="md:px-4 md:py-6 p-2  text-left">Plan Name</th>
+                <th className="md:px-4 md:py-6 p-2  text-left">Date Joined</th>
+                <th className="md:px-4 md:py-6 p-2  text-left">Action</th>
               </tr>
             </thead>
             <tbody>
               {approvedData.length > 0 ? (
                 approvedData.map((item) => (
                   <tr key={item.id} className="border-b">
-                    <td className="px-8 py-6 flex items-center gap-3">
+                    <td className="md:px-4 md:py-6 p-2 text-sm md:text-base  flex items-center gap-3">
                       <Image
                         src="/user-icon.png"
                         alt="profile"
@@ -105,9 +105,9 @@ const BasicPlan: React.FC<BasicPlanProps> = ({
                         <p className="text-[#64748B]">{item.email}</p>
                       </div>
                     </td>
-                    <td className="px-8 py-6 text-[#64748B]">{item.phone}</td>
+                    <td className="md:px-4 md:py-6 p-2 text-sm md:text-base  text-[#64748B]">{item.phone}</td>
 
-                    <td className="px-8 py-6">
+                    <td className="md:px-4 md:py-6 p-2 text-sm md:text-base ">
                       <span
                         className={`px-4 py-1 font-semibold rounded-r-full rounded-l-full capitalize ${
                           item.planName === "Basic Plan"
@@ -126,7 +126,7 @@ const BasicPlan: React.FC<BasicPlanProps> = ({
                         {item.planName}
                       </span>
                     </td>
-                    <td className="px-8 py-6 text-[#64748B]">
+                    <td className="md:px-4 md:py-6 p-2 text-sm md:text-base  text-[#64748B]">
                       {item?.createdAt
                         ? new Date(item.createdAt).toLocaleDateString("en-US", {
                             month: "short",
@@ -135,7 +135,7 @@ const BasicPlan: React.FC<BasicPlanProps> = ({
                           })
                         : "N/A"}
                     </td>
-                    <td className="px-8 py-6 flex gap-3">
+                    <td className="md:px-4 md:py-6 p-2  text-sm md:text-base flex gap-3 min-w-[180px]">
                       {/* <button onClick={() => handleEdit(item.id)}>
                       <Image
                         src="/edit.svg"

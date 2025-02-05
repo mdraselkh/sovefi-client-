@@ -10,25 +10,26 @@ export default function DashboardLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-
   const user = useSelector((state: RootState) => state.user.user);
 
-
   return (
-    <div className="flex h-screen bg-gray-100">
-      <aside className="hidden  lg:w-[430px] lg:flex bg-[#2563EB] shadow-md">
+    <div className="flex min-h-screen bg-gray-100">
+     
+      <div className="hidden lg:flex lg:w-[430px] min-h-screen bottom-0 fixed left-0 top-0 z-50 bg-[#2563EB] shadow-md">
         <SideBar user={user} />
-      </aside>
+      </div>
 
-      <div className="flex flex-col flex-1">
-        <header className=" bg-white shadow-md">
+      <div className="flex flex-col flex-1 lg:ml-[430px] min-h-screen w-full">
+      
+        <header className="sticky top-0 z-10 bg-white shadow-md">
           <DashboardNavbar />
         </header>
 
-        <main className="flex-1 overflow-y-auto p-6 bg-[#F3F4F6] relative">
+        <main className="flex-1 overflow-y-auto p-3 md:p-6 bg-[#F3F4F6] relative">
           {children}
-          <div className=" absolute z-30 container mx-auto w-auto md:w-full px-10 lg:px-0 my-8 flex items-end justify-end top-3/4 right-5">
-            <button className="rounded-full bg-[#4396C7] text-white p-4">
+
+          <div className="absolute z-20 container mx-auto w-auto md:w-full px-10 lg:px-0 my-8 flex items-end justify-end bottom-2 md:bottom-5 right-2">
+            <button className="rounded-full bg-[#4396C7] text-white p-2 sm:p-4">
               <Settings size={35} />
             </button>
           </div>

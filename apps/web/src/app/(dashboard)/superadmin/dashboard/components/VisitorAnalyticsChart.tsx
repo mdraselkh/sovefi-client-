@@ -47,17 +47,17 @@ const VisitorsAnalyticsChart: React.FC<VisitorsAnalyticsChartProps> = ({
   ];
 
   const totalVisitors =
-  deviceData.lastDayDesktop +
-  deviceData.lastDaysMobile +
-  deviceData.lastDaysTablet;
+    deviceData.lastDayDesktop +
+    deviceData.lastDaysMobile +
+    deviceData.lastDaysTablet;
 
-const percentages = totalVisitors
-  ? [
-      ((deviceData.lastDayDesktop / totalVisitors) * 100).toFixed(),
-      ((deviceData.lastDaysTablet / totalVisitors) * 100).toFixed(),
-      ((deviceData.lastDaysMobile / totalVisitors) * 100).toFixed(),
-    ]
-  : [0, 0, 0];
+  const percentages = totalVisitors
+    ? [
+        ((deviceData.lastDayDesktop / totalVisitors) * 100).toFixed(),
+        ((deviceData.lastDaysTablet / totalVisitors) * 100).toFixed(),
+        ((deviceData.lastDaysMobile / totalVisitors) * 100).toFixed(),
+      ]
+    : [0, 0, 0];
 
   const data = {
     labels,
@@ -86,7 +86,7 @@ const percentages = totalVisitors
   };
 
   return (
-    <div className="w-[500px] md:w-[50%] h-[450px] bg-white p-6 rounded-md shadow-sm">
+    <div className="sm:w-[500px] md:w-[50%] h-[450px] bg-white p-6 rounded-md shadow-sm">
       <div className="flex justify-between items-center mb-4">
         <h2 className="text-lg font-semibold text-gray-800">
           Visitors Analytics
@@ -103,9 +103,12 @@ const percentages = totalVisitors
           </SelectContent>
         </Select>
       </div>
-      <div className="relative flex items-center justify-center w-full h-[300px]">
-        <Doughnut data={data} options={options} />
+      <div className="flex items-start justify-start sm:items-center sm:justify-center w-full">
+        <div className="relative flex items-center justify-center  w-[300px] h-[300px]">
+          <Doughnut data={data} options={options} />
+        </div>
       </div>
+
       <div className="flex justify-between mt-4 w-full gap-6">
         {labels.map((label, index) => (
           <div key={index} className="flex items-center gap-2 w-1/3">

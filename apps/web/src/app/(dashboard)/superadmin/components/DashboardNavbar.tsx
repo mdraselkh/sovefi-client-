@@ -84,7 +84,7 @@ const DashboardNavbar = () => {
             onClick={() => setIsMobileOpen(false)}
           ></div>
 
-          <div className="fixed top-0 right-0 w-[60%] sm:w-[400px] bg-[#2563EB] h-full shadow-md z-50 transition-transform transform translate-x-0">
+          <div className="fixed top-0 right-0  sm:w-[400px] bg-[#2563EB] h-full shadow-md z-50 transition-transform transform translate-x-0">
             <SideBar user={user} />
             <button
               className="absolute top-4 right-4 text-white text-4xl"

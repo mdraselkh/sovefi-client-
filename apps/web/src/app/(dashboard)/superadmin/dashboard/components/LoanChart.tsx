@@ -224,12 +224,12 @@ const LoanChart: React.FC<LoanProps> = ({
   };
 
   return (
-    <div className="w-[500px] md:w-11/12 md:h-[500px] pb-14 pt-6 px-5 bg-white rounded shadow-md">
+    <div className="sm:w-[500px] md:w-11/12 md:h-[500px] pb-14 pt-6 px-2 sm:px-5 bg-white rounded shadow-md">
       <div className="flex items-center justify-between">
         <h2 className="text-lg font-semibold text-gray-800 mb-4">
           Loan Posted
         </h2>
-        <div className="flex items-center gap-3 bg-[#E2E8F0] rounded-md p-2">
+        <div className="flex items-center sm:gap-3 bg-[#E2E8F0] rounded-md p-1 sm:p-2">
           {["day", "week", "month"].map((tab) => (
             <button
               key={tab}
@@ -243,7 +243,7 @@ const LoanChart: React.FC<LoanProps> = ({
           ))}
         </div>
       </div>
-      <div className="h-full px-2 sm:px-10">
+      <div className="h-[300px] sm:h-full px-2 sm:px-10">
         <Line data={chartData[activeTab]} options={options} />
       </div>
     </div>

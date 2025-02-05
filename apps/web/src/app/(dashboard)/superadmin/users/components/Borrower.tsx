@@ -173,25 +173,25 @@ const Borrower = ({
         <div className="overflow-x-auto mt-10 border rounded-xl border-[#64748B]">
           <table className="min-w-full table-auto">
             <thead>
-              <tr className="bg-gray-100 shadow-md border-b border-gray-200 text-[#64748B] text-lg">
-                <th className="px-8 py-6 text-left">Username</th>
-                <th className="px-8 py-6 text-left">Role</th>
-                <th className="px-8 py-6 text-left">Last Active</th>
-                <th className="px-8 py-6 text-left">Date Joined</th>
-                <th className="px-8 py-6 text-left">Action</th>
+              <tr className="bg-gray-100 shadow-md border-b border-gray-200 text-[#64748B] text-base md:text-lg">
+                <th className="p-2 md:px-8 md:py-6 text-left">Username</th>
+                <th className="p-2 md:px-8 md:py-6 text-left">Role</th>
+                <th className="p-2 md:px-8 md:py-6 text-left">Last Active</th>
+                <th className="p-2 md:px-8 md:py-6 text-left">Date Joined</th>
+                <th className="p-2 md:px-8 md:py-6 text-left">Action</th>
               </tr>
             </thead>
             <tbody>
               {borrower.length > 0 ? (
                 borrower.map((item) => (
                   <tr key={item.id} className="border-b">
-                    <td className="px-8 py-6 flex items-center gap-3">
+                    <td className="md:px-8 md:py-6 p-2 min-w-[190px]   flex items-center gap-3 text-sm md:text-base">
                       <Image
                         src="/user-icon.png"
                         alt="profile"
                         width={40}
                         height={40}
-                        className="w-14 h-14"
+                        className="md:w-14 md:h-14"
                       />
                       <div className="flex flex-col items-start gap-1">
                         <p className="font-semibold text-[#020817]">
@@ -200,9 +200,9 @@ const Borrower = ({
                         <p className="text-[#64748B]">{item.email}</p>
                       </div>
                     </td>
-                    <td className="px-8 py-6">
+                    <td className="md:px-8 md:py-6 p-2">
                       <span
-                        className={`px-4 py-1 font-semibold rounded-r-full rounded-l-full ${
+                        className={`text-xs md:text-base px-4 py-1 font-semibold rounded-r-full rounded-l-full ${
                           item.role === "Lender"
                             ? "bg-[#DBEFE2] text-[#26AF4A]"
                             : item.role === "Borrower"
@@ -213,7 +213,7 @@ const Borrower = ({
                         {item.role}
                       </span>
                     </td>
-                    <td className="px-8 py-6 text-[#64748B]">
+                    <td className="md:px-8 md:py-6 p-2 text-nowrap text-[#64748B]">
                       {item.lastActive
                         ? new Date(item.lastActive).toLocaleString("en-US", {
                             month: "short",
@@ -225,7 +225,7 @@ const Borrower = ({
                           })
                         : "N/A"}
                     </td>
-                    <td className="px-8 py-6 text-[#64748B]">
+                    <td className="md:px-8 md:py-6 p-2 text-nowrap text-[#64748B]">
                       {item?.verifiedAt
                         ? new Date(item.verifiedAt).toLocaleDateString(
                             "en-US",
@@ -237,7 +237,7 @@ const Borrower = ({
                           )
                         : "N/A"}
                     </td>
-                    <td className="px-4 py-6 flex gap-3 ">
+                    <td className="md:px-8 md:py-6 p-2 min-w-[200px] flex gap-1 md:gap-3 ">
                       <Select
                         value={item.role}
                         onValueChange={(value: string) =>

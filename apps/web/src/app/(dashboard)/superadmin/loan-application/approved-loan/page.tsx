@@ -261,12 +261,12 @@ const Page = () => {
 
   return (
     <div>
-      <div className="bg-white py-10 px-10 rounded-xl ">
+      <div className="bg-white p-4 md:p-10 rounded-xl ">
         <h1 className="text-black text-xl font-semibold text-left">
           Approved Loan Application
         </h1>
 
-        <div className="flex items-center justify-end gap-3">
+        <div className="flex flex-wrap mt-5 lg:mt-0 items-center justify-end gap-3">
           {/* Search */}
           <div className="flex items-center gap-3 px-3 py-3 border rounded-md">
             <Image src="/search.png" alt="search icon" width={20} height={20} />
@@ -307,17 +307,17 @@ const Page = () => {
           </div>
         </div>
 
-        <div className="overflow-x-auto">
-          <div className=" mt-10 border rounded-xl border-[#64748B]">
+        <div className="">
+          <div className=" overflow-x-auto mt-10 border rounded-xl border-[#64748B]">
             <table className="min-w-full  table-auto">
               <thead>
-                <tr className="bg-gray-100 shadow-md border-b border-gray-200 text-[#64748B] text-lg">
-                  <th className="px-8 py-6 text-left min-w-8">Type</th>
-                  <th className="px-8 py-6 text-left min-w-8">Sent Date</th>
-                  <th className="px-8 py-6 text-left min-w-8">Name</th>
-                  <th className="px-8 py-6 text-left min-w-8">Amount</th>
-                  <th className="px-8 py-6 text-left min-w-8">Status</th>
-                  <th className="px-8 py-6 text-left min-w-8">Action</th>
+                <tr className="bg-gray-100 shadow-md border-b border-gray-200 text-[#64748B] text-base md:text-lg">
+                  <th className="md:px-4 md:py-6 p-2  text-left min-w-8">Type</th>
+                  <th className="md:px-4 md:py-6 p-2  text-left min-w-8">Sent Date</th>
+                  <th className="md:px-4 md:py-6 p-2  text-left min-w-8">Name</th>
+                  <th className="md:px-4 md:py-6 p-2  text-left min-w-8">Amount</th>
+                  <th className="md:px-4 md:py-6 p-2  text-left min-w-8">Status</th>
+                  <th className="md:px-4 md:py-6 p-2  text-left min-w-8">Action</th>
                 </tr>
               </thead>
               <tbody>
@@ -325,8 +325,8 @@ const Page = () => {
                 approvedLoanData.loans.length > 0 ? (
                   approvedLoanData.loans.map((item) => (
                     <tr key={item?.id} className="border-b">
-                      <td className="px-8 py-6  min-w-8">{item?.applicationType}</td>
-                      <td className="px-8 py-6 min-w-8">
+                      <td className="md:px-4 md:py-6 p-2   min-w-8">{item?.applicationType}</td>
+                      <td className="md:px-4 md:py-6 p-2 text-nowrap  min-w-8">
                         {item?.createdAt
                           ? new Date(item.createdAt).toLocaleDateString(
                               "en-US",
@@ -338,11 +338,11 @@ const Page = () => {
                             )
                           : "N/A"}
                       </td>
-                      <td className="px-8 py-6 min-w-8">
+                      <td className="md:px-4 md:py-6 p-2 text-nowrap min-w-8">
                         {item?.personalInfo?.fullName}
                       </td>
-                      <td className="px-8 py-6 min-w-8">${item?.amount}</td>
-                      <td className="px-8 py-6 min-w-8">
+                      <td className="md:px-4 md:py-6 p-2  min-w-8">${item?.amount}</td>
+                      <td className="md:px-4 md:py-6 p-2  min-w-8">
                         <span
                           className={`px-4 py-1 font-semibold rounded-r-full rounded-l-full ${
                             item.status === "Approved"
@@ -355,7 +355,7 @@ const Page = () => {
                           {item.status}
                         </span>
                       </td>
-                      <td className="px-8 py-6 flex gap-2 min-w-8">
+                      <td className="md:px-4 md:py-6 p-2  flex gap-2 min-w-[180px]">
                         {/* <button onClick={() => handleEdit(item.id)}>
                         <Image
                           src="/edit.svg"

@@ -138,12 +138,12 @@ const Page = () => {
   }
 
   return (
-    <div className="bg-white py-10 px-10 rounded-xl">
+    <div className="bg-white p-4 md:p-10 rounded-xl">
       <h1 className="text-black text-xl font-semibold text-left">
         Manage Plans
       </h1>
 
-      <div className="flex items-center w-full justify-between mt-5">
+      <div className="flex items-center flex-wrap  w-full justify-between mt-5">
         <div className="flex items-center gap-5">
           <button
             onClick={() => setActiveTab("basic-plan")}
@@ -187,7 +187,7 @@ const Page = () => {
           </button>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center flex-wrap mt-4 lg:mt-0 gap-3">
           {/* Search */}
           <div className="flex items-center gap-3 px-3 py-2 border rounded-md">
             <Image src="/search.png" alt="search icon" width={20} height={20} />
@@ -244,12 +244,12 @@ const Page = () => {
             <div className="overflow-x-auto mt-10 border rounded-xl border-[#64748B]">
               <table className="min-w-full table-auto">
                 <thead>
-                  <tr className="bg-gray-100 shadow-md border-b border-gray-200 text-[#64748B] text-lg">
-                    <th className="px-8 py-6 text-left">Username</th>
-                    <th className="px-8 py-6 text-left">Phone</th>
-                    <th className="px-8 py-6 text-left">Plan Name</th>
-                    <th className="px-8 py-6 text-left">Date Joined</th>
-                    <th className="px-8 py-6 text-left">Action</th>
+                  <tr className="bg-gray-100 shadow-md border-b border-gray-200 text-[#64748B] text-base md:text-lg">
+                    <th className="md:px-4 md:py-6 p-2  text-left">Username</th>
+                    <th className="md:px-4 md:py-6 p-2  text-left">Phone</th>
+                    <th className="md:px-4 md:py-6 p-2  text-left">Plan Name</th>
+                    <th className="md:px-4 md:py-6 p-2  text-left">Date Joined</th>
+                    <th className="md:px-4 md:py-6 p-2  text-left">Action</th>
                   </tr>
                 </thead>
                 <tbody>

@@ -197,11 +197,11 @@ const Page = () => {
 
   return (
     <>
-      <div className=" bg-white py-10 px-10 rounded-xl ">
+      <div className=" bg-white p-4 md:p-10  rounded-xl ">
         <h1 className="text-black text-xl font-semibold text-left">
           Pending Application
         </h1>
-        <div className="flex mt-4 flex-col items-start sm:flex-row sm:items-center justify-end gap-3">
+        <div className="flex items-end flex-wrap mt-5 lg:mt-0 justify-end gap-3">
           {/* Search */}
           <div className="flex items-center gap-3 px-3 py-3 border rounded-md">
             <Image src="/search.png" alt="search icon" width={20} height={20} />
@@ -242,23 +242,23 @@ const Page = () => {
           </div>
         </div>
 
-        <div className="mt-10  overflow-x-autow-full  border rounded-xl border-[#64748B]">
-           <table className="min-w-full rounded-xl">
+        <div className="mt-10  overflow-x-auto   border rounded-xl border-[#64748B]">
+           <table className="min-w-full ">
             <thead>
-              <tr className="bg-white  shadow-md border-b border-gray-50  text-[#64748B] text-lg ">
-                <th className="px-8 py-6 text-left ">Name</th>
-                <th className="px-8 py-6 text-left">Address</th>
-                <th className="px-8 py-6 text-left">Contact</th>
-                <th className="px-8 py-6 text-left">Plan Type</th>
-                <th className="px-8 py-6 text-left">Status</th>
-                <th className="px-8 py-6 text-left">Action</th>
+              <tr className="bg-white  shadow-md border-b border-gray-50  text-[#64748B] text-base md:text-lg ">
+                <th className="md:px-4 md:py-6 p-2 text-sm md:text-base text-left ">Name</th>
+                <th className="md:px-4 md:py-6 p-2 text-sm md:text-base text-left">Address</th>
+                <th className="md:px-4 md:py-6 p-2 text-sm md:text-base text-left">Contact</th>
+                <th className="md:px-4 md:py-6 p-2 text-sm md:text-base text-left">Plan Type</th>
+                <th className="md:px-4 md:py-6 p-2 text-sm md:text-base text-left">Status</th>
+                <th className="md:px-4 md:py-6 p-2 text-sm md:text-base text-left">Action</th>
               </tr>
             </thead>
             <tbody>
               {pendingData.length > 0 ? (
                 pendingData.map((item) => (
                   <tr key={item.id} className="border-b">
-                    <td className="px-8 py-6">
+                    <td className="md:px-4 md:py-6 p-2 text-sm md:text-base">
                       <div className="flex flex-col items-start gap-2">
                         <p className="font-semibold text-[#020817]">
                           {item.fullName}
@@ -266,18 +266,18 @@ const Page = () => {
                         <p className="text-[#64748B]">{item.email}</p>
                       </div>
                     </td>
-                    <td className="px-8 py-6">
+                    <td className="md:px-4 md:py-6 p-2 text-sm md:text-base">
                       {item.city},{item.streetAddress}
                     </td>
-                    <td className="px-8 py-6 text-[#020817] font-semibold">
+                    <td className="md:px-4 md:py-6 p-2 text-sm md:text-base text-[#020817] font-semibold">
                       <p>{item.phone}</p>
                     </td>
 
-                    <td className="px-8 py-6 text-[#020817] font-semibold">
+                    <td className="md:px-4 md:py-6 p-2 text-sm md:text-base text-nowrap text-[#020817] font-semibold">
                       <p>{item.planName}</p>
                     </td>
 
-                    <td className="px-8 py-6">
+                    <td className="md:px-4 md:py-6 p-2 text-sm md:text-base">
                       <span
                         className={`px-4 py-1 font-semibold rounded-r-full rounded-l-full ${
                           item.status === "Approved"
@@ -292,7 +292,7 @@ const Page = () => {
                         {item.status}
                       </span>
                     </td>
-                    <td className="px-8 py-6 flex gap-3">
+                    <td className="md:px-4 md:py-6 p-2 text-sm md:text-base flex gap-3 min-w-[180px]">
                      
                       <Select
                         value={item.status}
