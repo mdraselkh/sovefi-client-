@@ -73,6 +73,11 @@ const SideBar: React.FC<{ user?: User | null }> = ({ user }) => {
           title: "Approved Loan Application",
           path: "/superadmin/loan-application/approved-loan",
         },
+        {
+          id: 53,
+          title: "Rejected Loan Application",
+          path: "/superadmin/loan-application/rejected-loan",
+        },
       ],
     },
     {

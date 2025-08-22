@@ -30,7 +30,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { Button } from "@/components/ui/button";
-import { Calendar1Icon } from "lucide-react";
+import { Calendar1Icon, CircleX } from "lucide-react";
 import { Calendar } from "@/components/ui/calendar";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
@@ -116,6 +116,7 @@ const Page = () => {
   const [filterData, setFilterData] = useState<string | null>(null);
 
   const [date, setDate] = React.useState<Date>();
+  const [isRejectModalOpen, setIsRejectModalOpen] = useState(false);
 
   const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchData(e.target.value);
@@ -199,6 +200,10 @@ const Page = () => {
 
   const handleStatusChange = async (id: number, newStatus: string) => {
     try {
+      if (newStatus === "Rejected") {
+        setIsRejectModalOpen(true);
+      }
+
       axiosInstance
         .put(`/admin/loanstatus/${id}`, { status: newStatus })
         .then(() => {
@@ -326,7 +331,9 @@ const Page = () => {
                 pendingLoanData.loans.length > 0 ? (
                   pendingLoanData.loans.map((item) => (
                     <tr key={item?.id} className="border-b ">
-                      <td className="md:px-4 md:py-6 p-2">{item?.applicationType}</td>
+                      <td className="md:px-4 md:py-6 p-2">
+                        {item?.applicationType}
+                      </td>
                       <td className="md:px-4 md:py-6 p-2 text-nowrap">
                         {item?.createdAt
                           ? new Date(item.createdAt).toLocaleDateString(
@@ -419,7 +426,7 @@ const Page = () => {
                   onClick={() =>
                     currentPage > 1 && setCurrentPage(currentPage - 1)
                   }
-                  className={`cursor-pointer ${currentPage===1 ? 'opacity-45 cursor-not-allowed' : 'cursor-pointer'} `}
+                  className={`cursor-pointer ${currentPage === 1 ? "opacity-45 cursor-not-allowed" : "cursor-pointer"} `}
                 >
                   Prev
                 </PaginationPrevious>
@@ -443,7 +450,7 @@ const Page = () => {
                   onClick={() =>
                     currentPage < totalPages && setCurrentPage(currentPage + 1)
                   }
-                  className={` ${currentPage===totalPages ? 'opacity-45 cursor-not-allowed' : 'cursor-pointer'} `}
+                  className={` ${currentPage === totalPages ? "opacity-45 cursor-not-allowed" : "cursor-pointer"} `}
                 >
                   Next
                 </PaginationNext>
@@ -459,6 +466,43 @@ const Page = () => {
       >
         {selectedLoan && <ViewModal selectedLoan={selectedLoan} />}
       </Modal>
+      {isRejectModalOpen && (
+        <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50">
+          <div className="bg-white p-4 rounded-md shadow-lg w-[500px] h-[350px] relative">
+            {/* Close Button */}
+            <button
+              onClick={() => setIsRejectModalOpen(false)}
+              className="absolute top-2 right-2 text-gray-500 hover:text-red-500"
+            >
+              <CircleX/>
+            </button>
+
+            <h2 className="text-2xl text-center font-semibold mb-1">
+              Rejection Reason
+            </h2>
+            <p className="text-center text-gray-500 text-sm mb-5">
+              Type below the reason for rejection
+            </p>
+
+            <textarea
+              className="w-full py-2 px-3 border rounded-md"
+              placeholder="Type here"
+              rows={5}
+              // value={rejectReason}
+              // onChange={(e) => setRejectReason(e.target.value)}
+            />
+
+            <div className="flex justify-center mt-4">
+              <button
+                // onClick={handleRejectSubmit}
+                className="bg-red-500 text-white text-lg font-semibold w-36 px-4 py-3 rounded hover:bg-white hover:text-red-700 hover:border hover:border-red-700"
+              >
+                Submit
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
 };
